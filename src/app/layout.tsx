@@ -9,7 +9,7 @@ const GA_ID = "G-Z4YRFJKB9W";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Shop Hoa Tươi 1998 Flower - Giao Hoa Trong Ngày",
+  title: "Hoa Tươi 1998 Flower - Shop Hoa Tươi Tân Phú, Giao Hoa Trong Ngày",
   description:
     "Shop hoa tươi 1998 Flower đặt hoa online giao nhanh tận nơi trong nội thành. Giao Miễn Phí tại khu vực Tân Phú. Hotline: 0976 848 744",
   keywords: "hoa tươi, shop hoa tphcm, hoa sinh nhật, hoa khai trương, hoa tang lễ, lan hồ điệp, giao hoa nhanh, hoa tân phú",
@@ -20,17 +20,17 @@ export const metadata: Metadata = {
     shortcut: "/icon.png",
   },
   openGraph: {
-    title: "Shop Hoa Tươi 1998 Flower - Giao Hoa Trong Ngày",
+    title: "Hoa Tươi 1998 Flower - Shop Hoa Tươi Tân Phú, Giao Hoa Trong Ngày",
     description: "Đặt hoa online giao nhanh tận nơi. Freeship khu vực Tân Phú. Hotline: 0976 848 744",
     url: SITE_URL,
-    siteName: "1998 Flower",
+    siteName: "Hoa Tươi 1998 Flower",
     locale: "vi_VN",
     type: "website",
     images: [{ url: "/og-default.jpg", width: 1200, height: 630, alt: "1998 Flower - Shop Hoa Tươi Tân Phú" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shop Hoa Tươi 1998 Flower - Giao Hoa Trong Ngày",
+    title: "Hoa Tươi 1998 Flower - Shop Hoa Tươi Tân Phú, Giao Hoa Trong Ngày",
     description: "Đặt hoa online giao nhanh tận nơi. Freeship khu vực Tân Phú.",
     images: ["/og-default.jpg"],
   },
@@ -74,6 +74,17 @@ const florist: Record<string, unknown> = {
     : {}),
 };
 
+// Tên trang web hiển thị trên Google (site name): "Hoa Tươi 1998 Flower" thay vì tên miền.
+const webSite = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: "Hoa Tươi 1998 Flower",
+  alternateName: ["1998 Flower", "Hoa Tươi 1998 Flower Tân Phú"],
+  url: `${SITE_URL}/`,
+  inLanguage: "vi-VN",
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -86,6 +97,7 @@ export default function RootLayout({
         <link rel="preload" href="/fonts/be-vietnam-pro-vietnamese-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/be-vietnam-pro-latin-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(florist) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webSite) }} />
       </head>
       <body>
         {children}
