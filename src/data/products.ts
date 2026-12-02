@@ -354,11 +354,10 @@ export const products = {
 export const allProducts: Record<string, Product> = {};
 Object.values(products).forEach(arr => arr.forEach(p => { allProducts[p.slug] = p; }));
 
-// ===== KHUYẾN MÃI TOÀN SHOP: giảm thêm 5% cho tất cả sản phẩm =====
-// - Muốn đổi mức giảm: sửa SITE_DISCOUNT (0.05 = 5%). Đặt 0 để tắt khuyến mãi.
+// ===== KHUYẾN MÃI TOÀN SHOP: giảm đều 5% cho tất cả sản phẩm =====
+// - Muốn đổi mức giảm: sửa SITE_DISCOUNT (0.05 = 5%). Đặt 0 để tắt khuyến mãi (khi đó các mẫu sale cũ trả về giá gạch cũ).
 // - Giá ở các danh sách phía trên là GIÁ NIÊM YẾT; giá khách thấy = niêm yết × (1 - giảm), làm tròn xuống nghìn đồng.
-// - Mẫu chưa giảm: hiện giá niêm yết gạch ngang + nhãn "-5%".
-// - Mẫu đang giảm sẵn: giữ giá gạch cũ, giá mới giảm thêm 5% và nhãn tự tính lại.
+// - Mọi mẫu đều hiện: giá niêm yết gạch ngang + giá mới + nhãn "Giảm 5%".
 export const SITE_DISCOUNT = 0.05;
 const fmtVnd = (n: number) => n.toLocaleString("en-US") + "₫";
 if (SITE_DISCOUNT > 0) {
@@ -369,11 +368,9 @@ if (SITE_DISCOUNT > 0) {
       done.add(p);
       const base = priceOf(p);
       if (!base) return;
-      const now = Math.floor((base * (1 - SITE_DISCOUNT)) / 1000) * 1000;
-      const oldNum = p.old ? Number(p.old.replace(/\D/g, "")) : base;
-      p.old = p.old ?? fmtVnd(base);
-      p.price = fmtVnd(now);
-      p.disc = Math.round((1 - now / oldNum) * 100) + "%";
+      p.old = fmtVnd(base);
+      p.price = fmtVnd(Math.floor((base * (1 - SITE_DISCOUNT)) / 1000) * 1000);
+      p.disc = Math.round(SITE_DISCOUNT * 100) + "%";
     })
   );
 }

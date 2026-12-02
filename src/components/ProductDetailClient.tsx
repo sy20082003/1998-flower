@@ -18,7 +18,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
               className="discountBadge"
               style={{ position: "relative", display: "inline-block", marginBottom: 12 }}
             >
-              {product.disc}
+              Giảm {product.disc}
             </div>
           )}
           {/* Ảnh sản phẩm: tải ưu tiên vì là ảnh lớn đầu trang (giúp điểm tốc độ LCP) */}

@@ -11,7 +11,7 @@ export default function ProductCard({ product }: { product: Product }) {
   return (
     <>
       <div className="productCard">
-        {product.disc && <div className="discountBadge">{product.disc}</div>}
+        {product.disc && <div className="discountBadge">Giảm {product.disc}</div>}
         <Link href={`/san-pham/${product.slug}`}>
           {/* Ảnh sản phẩm: next/image tự nén, đổi cỡ theo màn hình và chỉ tải khi cuộn tới (nhanh hơn trên điện thoại) */}
           {product.image && (
