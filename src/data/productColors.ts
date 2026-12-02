@@ -76,7 +76,6 @@ export const productColors: Record<string, ColorKey[]> = {
   "net-xuan-thi": ["yellow"],
   "huong-tinh-say-dam": ["yellow"],
   "anh-sao-lap-lanh": ["red", "pink"],
-  "nong-nan-xuan-sac": ["red"],
   "doa-hong-kieu-sa": ["pink"],
   "yeu-thuong-tron-ven": ["pink"],
   "chuyen-tinh-lang-man": ["pink"],

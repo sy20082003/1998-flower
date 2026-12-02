@@ -67,7 +67,6 @@ const boSpThemProducts: Product[] = [
   { slug: "net-xuan-thi", name: "Nét Xuân Thì", price: "400,000₫", image: "/products/bo/net-xuan-thi.jpg", category: ["bo"] },
   { slug: "huong-tinh-say-dam", name: "Hương Tình Say Đắm", price: "350,000₫", image: "/products/bo/huong-tinh-say-dam.jpg", category: ["bo"] },
   { slug: "anh-sao-lap-lanh", name: "Ánh Sao Lấp Lánh", price: "350,000₫", image: "/products/bo/anh-sao-lap-lanh.jpg", category: ["bo"] },
-  { slug: "nong-nan-xuan-sac", name: "Nồng Nàn Xuân Sắc", price: "350,000₫", image: "/products/bo/nong-nan-xuan-sac.jpg", category: ["bo"] },
   { slug: "doa-hong-kieu-sa", name: "Đóa Hồng Kiêu Sa", price: "400,000₫", image: "/products/bo/doa-hong-kieu-sa.jpg", category: ["bo"] },
   { slug: "yeu-thuong-tron-ven", name: "Yêu Thương Trọn Vẹn", price: "550,000₫", image: "/products/bo/yeu-thuong-tron-ven.jpg", category: ["bo"] },
   { slug: "chuyen-tinh-lang-man", name: "Chuyện Tình Lãng Mạn", price: "350,000₫", image: "/products/bo/chuyen-tinh-lang-man.jpg", category: ["bo"] },
@@ -277,7 +276,6 @@ const womenDaySlugs: string[] = [
   "nang-hong-diu-em",          // Nắng Hồng Dịu Êm - 700,000₫
   "diu-dang-thang-nam",        // Dịu Dàng Tháng Năm - 600,000₫
   "anh-sao-lap-lanh",          // Ánh Sao Lấp Lánh - 350,000₫
-  "nong-nan-xuan-sac",         // Nồng Nàn Xuân Sắc - 350,000₫
   "tron-doi-ben-nhau",         // Trọn Đời Bên Nhau - 450,000₫
   "nang-tho",                  // Nàng Thơ - 500,000₫
   "yeu-thuong-vung-ve",        // Yêu Thương Vụng Về - 400,000₫
