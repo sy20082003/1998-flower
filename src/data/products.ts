@@ -353,3 +353,27 @@ export const products = {
 
 export const allProducts: Record<string, Product> = {};
 Object.values(products).forEach(arr => arr.forEach(p => { allProducts[p.slug] = p; }));
+
+// ===== KHUYẾN MÃI TOÀN SHOP: giảm thêm 5% cho tất cả sản phẩm =====
+// - Muốn đổi mức giảm: sửa SITE_DISCOUNT (0.05 = 5%). Đặt 0 để tắt khuyến mãi.
+// - Giá ở các danh sách phía trên là GIÁ NIÊM YẾT; giá khách thấy = niêm yết × (1 - giảm), làm tròn xuống nghìn đồng.
+// - Mẫu chưa giảm: hiện giá niêm yết gạch ngang + nhãn "-5%".
+// - Mẫu đang giảm sẵn: giữ giá gạch cũ, giá mới giảm thêm 5% và nhãn tự tính lại.
+export const SITE_DISCOUNT = 0.05;
+const fmtVnd = (n: number) => n.toLocaleString("en-US") + "₫";
+if (SITE_DISCOUNT > 0) {
+  const done = new Set<Product>();
+  Object.values(products).forEach((arr) =>
+    arr.forEach((p) => {
+      if (done.has(p)) return;
+      done.add(p);
+      const base = priceOf(p);
+      if (!base) return;
+      const now = Math.floor((base * (1 - SITE_DISCOUNT)) / 1000) * 1000;
+      const oldNum = p.old ? Number(p.old.replace(/\D/g, "")) : base;
+      p.old = p.old ?? fmtVnd(base);
+      p.price = fmtVnd(now);
+      p.disc = Math.round((1 - now / oldNum) * 100) + "%";
+    })
+  );
+}
