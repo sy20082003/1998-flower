@@ -214,6 +214,20 @@ export const productColors: Record<string, ColorKey[]> = {
   "diu-dang-nhu-gio": ["pink"],
   "chom-yeu": ["red", "pink"],
   "ngay-nang-dep": ["pink"],
+  "gio-hong-phan-ngot-ngao": ["pink", "white"],
+  "cau-vong-mua-he": ["blue", "yellow", "pink"],
+  "hong-do-chan-thanh": ["red", "white"],
+  "nang-vang-diu-dang": ["yellow", "white"],
+  "hong-ngot-ngao": ["pink", "white"],
+  "chanh-vang-tuoi-mat": ["yellow", "white"],
+  "bau-troi-xanh-tham": ["blue", "white"],
+  "rang-ro-ngay-sinh-nhat": ["pink", "yellow", "white"],
+  "cam-tu-cau-hong-mo": ["pink"],
+  "no-do-tinh-yeu": ["red", "white"],
+  "gio-vang-nang-mai": ["yellow", "white"],
+  "ngan-loi-yeu-thuong": ["pink"],
+  "trai-tim-hong-nhung": ["red"],
+  "gio-hong-tim-mong-mo": ["pink", "purple", "white"],
 };
 
 export function colorsOf(slug: string): ColorKey[] {
