@@ -205,9 +205,16 @@ const popularProducts: Product[] = [
 
 // "Sản Phẩm Mới" — nơi có NHIỀU sản phẩm nhất, gồm toàn bộ 53 bó hoa vừa thêm
 // (đây đúng nghĩa là hàng mới nhất của shop) + 1 sản phẩm mới có ảnh thật từ trước.
+// Mẫu mới nhất (hiện đầu tiên): muốn đẩy mẫu nào lên đầu "Sản Phẩm Mới", thêm slug vào ĐẦU danh sách này.
+const newestSlugs: string[] = [
+  "gio-hong-phan-ngot-ngao", "cau-vong-mua-he", "hong-do-chan-thanh", "nang-vang-diu-dang", "hong-ngot-ngao",
+  "chanh-vang-tuoi-mat", "bau-troi-xanh-tham", "rang-ro-ngay-sinh-nhat", "cam-tu-cau-hong-mo", "no-do-tinh-yeu",
+  "gio-vang-nang-mai", "ngan-loi-yeu-thuong", "trai-tim-hong-nhung", "gio-hong-tim-mong-mo",
+];
 const newProducts: Product[] = [
+  ...newestSlugs.map((slug) => boSpThemProducts.find((p) => p.slug === slug)).filter((p): p is Product => Boolean(p)),
   { slug: "mau-nang-nho", name: "Màu nắng nhỏ", price: "270,000₫", image: "/products/bo/mau-nang-nho-270k.jpg", category: ["new"] },
-  ...boSpThemProducts,
+  ...boSpThemProducts.filter((p) => !newestSlugs.includes(p.slug)),
 ];
 
 // "Hoa Sinh Nhật" — cũng là nơi có nhiều sản phẩm nhất (đứng thứ 2 sau Sản Phẩm Mới),
