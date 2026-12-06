@@ -93,9 +93,6 @@ export default function OrderModal({ productName, slug, price, image, onClose }:
         </p>
         {link && <div className="modalMsg" aria-label="Tin nhắn đặt hoa">{message}</div>}
 
-        <p>
-          Hoặc gọi hotline để được tư vấn miễn phí. Chúng tôi giao hoa nhanh trong <strong>90 phút</strong> tại TP HCM!
-        </p>
         <a href="tel:0976848744" className="modalPhone">Hotline: 0976 848 744</a>
         <a
           href={ZALO_URL}
@@ -104,6 +101,10 @@ export default function OrderModal({ productName, slug, price, image, onClose }:
           onClick={copyMessage}
           style={{ display: "block", marginTop: "10px", textAlign: "center" }}
         >
+          <span className="modalQrArrow">
+            Nhấn vào mã QR để liên hệ đặt hoa
+            <b aria-hidden="true">⬇</b>
+          </span>
           <Image
             src="/zaloqrcode.png"
             alt="QR Code Zalo"
