@@ -21,7 +21,7 @@ export const SITE = {
   social: {
     facebook: "https://www.facebook.com/hoatuoi1998flower",
     instagram: "https://www.instagram.com/_1998flower",
-    tiktok: "https://www.tiktok.com/@1998flower_",
+    tiktok: "https://www.tiktok.com/@1998flower_tanphu",
     zalo: "https://zalo.me/0976848744",
   },
   // ----- Điền thêm khi có thông tin (chưa điền thì tự bỏ qua, không đưa dữ liệu đoán vào Google) -----
