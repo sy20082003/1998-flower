@@ -39,11 +39,12 @@ export interface HeroSlide {
 
 export const heroSlides: HeroSlide[] = [
   {
-    // Banner Giáng sinh 24.12 (ảnh ngang tỉ lệ 3:1) -> hiện đủ ảnh, hai bên lấp bằng ảnh mờ; điện thoại dùng chung ảnh ngang.
-    // Hết Giáng sinh: xoá mục này (và 2 file giang-sinh-24-12*.webp trong public/banner).
+    // Banner Giáng sinh 24.12: ảnh ngang 3:1 cho máy tính (hiện đủ ảnh, hai bên lấp ảnh mờ) + ảnh dọc 4:5 cho điện thoại.
+    // Hết Giáng sinh: xoá mục này (và 4 file giang-sinh-24-12*.webp trong public/banner).
     image: "/banner/giang-sinh-24-12.webp",
     blur: "/banner/giang-sinh-24-12-bg.webp",
-    mobileBlur: "/banner/giang-sinh-24-12-bg.webp",
+    mobileImage: "/banner/giang-sinh-24-12-m.webp",
+    mobileBlur: "/banner/giang-sinh-24-12-m-bg.webp",
     fit: "contain",
     alt: "24.12 Giáng sinh an lành - đặt hoa tại 1998 Flower, 272 Nguyễn Sơn, Tân Phú, hotline 0976 848 744",
     href: "/danh-muc/bo-hoa",
