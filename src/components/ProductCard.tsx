@@ -39,7 +39,7 @@ export default function ProductCard({ product }: { product: Product }) {
       </div>
 
       {showModal && (
-        <OrderModal productName={product.name} onClose={() => setShowModal(false)} />
+        <OrderModal productName={product.name} slug={product.slug} price={product.price} image={product.image} onClose={() => setShowModal(false)} />
       )}
     </>
   );
