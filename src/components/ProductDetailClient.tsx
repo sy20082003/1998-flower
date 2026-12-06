@@ -74,7 +74,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
           </p>
 
           <button className="productDetailCta" onClick={() => setShowModal(true)}>
-            📞 Đặt Hoa Ngay — Gọi 0976 848 744
+            💬 Đặt Ngay - Zalo 0976 848 744
           </button>
           <p style={{ fontSize: 12, color: "#aaa", marginTop: 8 }}>
             📌 Lưu ý: Do hoa tươi theo mùa và tình trạng nhập mỗi ngày,
