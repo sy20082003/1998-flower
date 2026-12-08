@@ -41,8 +41,8 @@ export default function HomePage() {
       <HomeProducts
         sections={[
           { title: "🔥 Đang Giảm Giá", subtitle: "Ưu đãi có hạn — đặt ngay kẻo hết!", products: products.sale },
-          { title: "⭐ Đặt Nhiều Nhất", subtitle: "Những mẫu hoa được yêu thích nhất", products: products.popular },
           { title: "✨ Sản Phẩm Mới", subtitle: "Cập nhật mẫu hoa mới nhất từ FlowerCorner", products: products.newProducts },
+          { title: "⭐ Đặt Nhiều Nhất", subtitle: "Những mẫu hoa được yêu thích nhất", products: products.popular },
           { title: "🎂 Hoa Sinh Nhật", subtitle: "Mẫu hoa tặng sinh nhật đặc sắc", products: products.birthday },
           { title: "🏮 Hoa Khai Trương", subtitle: "Chúc mừng khai trương, phồn vinh thịnh vượng", products: products.opening },
           { title: "💐 Bó Hoa", subtitle: "Những bó hoa tươi được tuyển chọn kỹ lưỡng", products: products.bo },
