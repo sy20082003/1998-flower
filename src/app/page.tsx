@@ -40,7 +40,7 @@ export default function HomePage() {
       {/* PRODUCT SECTIONS (có bộ lọc màu + giá dùng chung) */}
       <HomeProducts
         sections={[
-          { title: "✨ Sản Phẩm Mới", subtitle: "Cập nhật mẫu hoa mới nhất từ FlowerCorner", products: products.newProducts },
+          { title: "✨ Sản Phẩm Mới", subtitle: "Những mẫu hoa mới nhất của shop", products: products.newProducts },
           { title: "⭐ Đặt Nhiều Nhất", subtitle: "Những mẫu hoa được yêu thích nhất", products: products.popular },
           { title: "🏮 Hoa Khai Trương", subtitle: "Chúc mừng khai trương, phồn vinh thịnh vượng", products: products.opening },
           { title: "🏵️ Kệ Hoa", subtitle: "Kệ hoa sang trọng cho khai trương và sự kiện", products: products.ke },
