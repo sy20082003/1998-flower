@@ -72,8 +72,6 @@ export const navGroups: NavGroup[] = [
       { slug: "lang-hoa", label: "Lẵng Hoa", title: "Lẵng Hoa", dataKey: "gio" },
       { slug: "gio-hoa", label: "Giỏ Hoa", title: "Giỏ Hoa", dataKey: "gio" },
       { slug: "ke-hoa", label: "Kệ Hoa", title: "Kệ Hoa", dataKey: "ke" },
-      { slug: "binh-hoa", label: "Bình Hoa", title: "Bình Hoa" },
-      { slug: "hop-hoa", label: "Hộp Hoa", title: "Hộp Hoa" },
     ],
   },
 ];
