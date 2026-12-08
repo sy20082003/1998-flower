@@ -246,7 +246,9 @@ const newProducts: Product[] = [
 
 // "Hoa Sinh Nhật" — cũng là nơi có nhiều sản phẩm nhất (đứng thứ 2 sau Sản Phẩm Mới),
 // dùng chung bộ ảnh bó hoa thật vì đều là mẫu phù hợp tặng sinh nhật.
-const birthdayProducts: Product[] = [...boSpThemProducts];
+// Sắp xếp: mẫu thêm sau (theo thứ tự trong newestSlugs) lên trên, mẫu cũ xuống dưới.
+const freshRank = (slug: string) => { const i = newestSlugs.indexOf(slug); return i === -1 ? 9999 : i; };
+const birthdayProducts: Product[] = [...boSpThemProducts].sort((a, b) => freshRank(a.slug) - freshRank(b.slug));
 
 const funeralProducts: Product[] = [
   // TODO: Thay ảnh/giá thật khi có. Đây là dữ liệu tạm để trang "Hoa Tang Lễ" hoạt động.
@@ -402,7 +404,13 @@ export const products = {
   funeral: [...funeralProducts, ...funeralSpThemProducts],
   graduation: graduationProducts,
   // Bó hoa: mẫu bó mới nằm đầu danh sách (bỏ trùng, không lẫn giỏ hoa mới)
-  bo: [...new Set([...newBouquetProducts, ...boProducts, ...saleProducts, ...boSpThemProducts.filter((p) => !newBasketSlugs.includes(p.slug))])],
+  // Thứ tự: mẫu mới nhất -> các đợt thêm sau -> bó cũ (boProducts, sale) ở phía sau
+  bo: [...new Set([
+    ...newBouquetProducts,
+    ...boSpThemProducts.filter((p) => !newBasketSlugs.includes(p.slug) && !boProducts.includes(p) && !saleProducts.includes(p)),
+    ...boProducts,
+    ...saleProducts,
+  ])],
 };
 
 export const allProducts: Record<string, Product> = {};
