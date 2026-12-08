@@ -40,7 +40,6 @@ export default function HomePage() {
       {/* PRODUCT SECTIONS (có bộ lọc màu + giá dùng chung) */}
       <HomeProducts
         sections={[
-          { title: "🔥 Đang Giảm Giá", subtitle: "Ưu đãi có hạn — đặt ngay kẻo hết!", products: products.sale },
           { title: "✨ Sản Phẩm Mới", subtitle: "Cập nhật mẫu hoa mới nhất từ FlowerCorner", products: products.newProducts },
           { title: "⭐ Đặt Nhiều Nhất", subtitle: "Những mẫu hoa được yêu thích nhất", products: products.popular },
           { title: "🎂 Hoa Sinh Nhật", subtitle: "Mẫu hoa tặng sinh nhật đặc sắc", products: products.birthday },
