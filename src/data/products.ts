@@ -48,6 +48,30 @@ const boProducts: Product[] = [
 ];
 
 const boSpThemProducts: Product[] = [
+  // ===== MẪU MỚI 07/12 (từ bảng giá 07.12) — nằm đầu danh sách =====
+  { slug: "nang-moc-diu-dang", name: "Nắng Mộc Dịu Dàng", price: "450,000₫", image: "/products/bo/nang-moc-diu-dang.jpg", category: ["bo"] },
+  { slug: "bau-troi-xanh-ngat", name: "Bầu Trời Xanh Ngát", price: "450,000₫", image: "/products/bo/bau-troi-xanh-ngat.jpg", category: ["bo"] },
+  { slug: "hong-dao-ngot-ngao", name: "Hồng Đào Ngọt Ngào", price: "490,000₫", image: "/products/bo/hong-dao-ngot-ngao.jpg", category: ["bo"] },
+  { slug: "nang-vang-am-ap", name: "Nắng Vàng Ấm Áp", price: "410,000₫", image: "/products/bo/nang-vang-am-ap.jpg", category: ["bo"] },
+  { slug: "ngay-em-rang-ro", name: "Ngày Em Rạng Rỡ", price: "390,000₫", image: "/products/bo/ngay-em-rang-ro.jpg", category: ["bo"] },
+  { slug: "hong-phan-nho-xinh", name: "Hồng Phấn Nhỏ Xinh", price: "260,000₫", image: "/products/bo/hong-phan-nho-xinh.jpg", category: ["bo"] },
+  { slug: "ban-mai-diu-em", name: "Ban Mai Dịu Êm", price: "450,000₫", image: "/products/bo/ban-mai-diu-em.jpg", category: ["bo"] },
+  { slug: "sac-hong-ruc-ro", name: "Sắc Hồng Rực Rỡ", price: "650,000₫", image: "/products/bo/sac-hong-ruc-ro.jpg", category: ["bo"] },
+  { slug: "lily-hong-tinh-khoi", name: "Lily Hồng Tinh Khôi", price: "520,000₫", image: "/products/bo/lily-hong-tinh-khoi.jpg", category: ["bo"] },
+  { slug: "mong-mo-xanh-hong", name: "Mộng Mơ Xanh Hồng", price: "520,000₫", image: "/products/bo/mong-mo-xanh-hong.jpg", category: ["bo"] },
+  { slug: "dai-duong-xanh-tham", name: "Đại Dương Xanh Thẳm", price: "580,000₫", image: "/products/bo/dai-duong-xanh-tham.jpg", category: ["bo"] },
+  { slug: "cam-chuong-thuong-me", name: "Cẩm Chướng Thương Mẹ", price: "460,000₫", image: "/products/bo/cam-chuong-thuong-me.jpg", category: ["bo"] },
+  { slug: "nang-xanh-thanh-lich", name: "Nàng Xanh Thanh Lịch", price: "520,000₫", image: "/products/bo/nang-xanh-thanh-lich.jpg", category: ["bo"] },
+  { slug: "do-tham-yeu-thuong", name: "Đỏ Thắm Yêu Thương", price: "480,000₫", image: "/products/bo/do-tham-yeu-thuong.jpg", category: ["bo"] },
+  { slug: "khu-vuon-ky-niem", name: "Khu Vườn Kỷ Niệm", price: "780,000₫", image: "/products/bo/khu-vuon-ky-niem.jpg", category: ["bo"] },
+  { slug: "gio-hoa-nang-vang", name: "Giỏ Hoa Nắng Vàng", price: "780,000₫", image: "/products/bo/gio-hoa-nang-vang.jpg", category: ["bo"] },
+  { slug: "gio-hoa-vang-diu-ngot", name: "Giỏ Hoa Vàng Dịu Ngọt", price: "580,000₫", image: "/products/bo/gio-hoa-vang-diu-ngot.jpg", category: ["bo"] },
+  { slug: "gio-hoa-hong-phan", name: "Giỏ Hoa Hồng Phấn", price: "780,000₫", image: "/products/bo/gio-hoa-hong-phan.jpg", category: ["bo"] },
+  { slug: "gio-hoa-hong-thuong-uyen", name: "Giỏ Hoa Hồng Thượng Uyển", price: "1,080,000₫", image: "/products/bo/gio-hoa-hong-thuong-uyen.jpg", category: ["bo"] },
+  { slug: "gio-hoa-vang-son", name: "Giỏ Hoa Vàng Son", price: "1,100,000₫", image: "/products/bo/gio-hoa-vang-son.jpg", category: ["bo"] },
+  { slug: "gio-hoa-tri-an", name: "Giỏ Hoa Tri Ân", price: "710,000₫", image: "/products/bo/gio-hoa-tri-an.jpg", category: ["bo"] },
+  { slug: "gio-hoa-hong-do-thinh-vuong", name: "Giỏ Hoa Hồng Đỏ Thịnh Vượng", price: "710,000₫", image: "/products/bo/gio-hoa-hong-do-thinh-vuong.jpg", category: ["bo"] },
+  // ===== các mẫu cũ =====
   { slug: "nang-hong-diu-em", name: "Nắng Hồng Dịu Êm", price: "700,000₫", image: "/products/bo/nang-hong-diu-em.jpg", category: ["bo"] },
   { slug: "huong-xua-nong-nan", name: "Hương Xưa Nồng Nàn", price: "700,000₫", image: "/products/bo/huong-xua-nong-nan.jpg", category: ["bo"] },
   { slug: "tinh-ca-mua-ha", name: "Tình Ca Mùa Hạ", price: "700,000₫", image: "/products/bo/tinh-ca-mua-ha.jpg", category: ["bo"] },
@@ -207,6 +231,9 @@ const popularProducts: Product[] = [
 // (đây đúng nghĩa là hàng mới nhất của shop) + 1 sản phẩm mới có ảnh thật từ trước.
 // Mẫu mới nhất (hiện đầu tiên): muốn đẩy mẫu nào lên đầu "Sản Phẩm Mới", thêm slug vào ĐẦU danh sách này.
 const newestSlugs: string[] = [
+  // Mẫu mới 07/12
+  "nang-moc-diu-dang", "bau-troi-xanh-ngat", "hong-dao-ngot-ngao", "nang-vang-am-ap", "ngay-em-rang-ro", "hong-phan-nho-xinh", "ban-mai-diu-em", "sac-hong-ruc-ro", "lily-hong-tinh-khoi", "mong-mo-xanh-hong", "dai-duong-xanh-tham", "cam-chuong-thuong-me", "nang-xanh-thanh-lich", "do-tham-yeu-thuong", "khu-vuon-ky-niem", "gio-hoa-nang-vang", "gio-hoa-vang-diu-ngot", "gio-hoa-hong-phan", "gio-hoa-hong-thuong-uyen", "gio-hoa-vang-son", "gio-hoa-tri-an", "gio-hoa-hong-do-thinh-vuong",
+  // Mẫu mới trước đó
   "gio-hong-phan-ngot-ngao", "cau-vong-mua-he", "hong-do-chan-thanh", "nang-vang-diu-dang", "hong-ngot-ngao",
   "chanh-vang-tuoi-mat", "bau-troi-xanh-tham", "rang-ro-ngay-sinh-nhat", "cam-tu-cau-hong-mo", "no-do-tinh-yeu",
   "gio-vang-nang-mai", "ngan-loi-yeu-thuong", "trai-tim-hong-nhung", "gio-hong-tim-mong-mo",
@@ -357,6 +384,10 @@ const graduationProducts: Product[] = (() => {
     .filter((p): p is Product => Boolean(p));
 })();
 
+const newBasketSlugs = ["gio-hoa-nang-vang", "gio-hoa-vang-diu-ngot", "gio-hoa-hong-phan", "gio-hoa-hong-thuong-uyen", "gio-hoa-vang-son", "gio-hoa-tri-an", "gio-hoa-hong-do-thinh-vuong"];
+const newBasketProducts: Product[] = boSpThemProducts.filter((p) => newBasketSlugs.includes(p.slug));
+const newBouquetProducts: Product[] = newProducts.filter((p) => !newBasketSlugs.includes(p.slug) && newestSlugs.includes(p.slug));
+
 export const products = {
   sale: saleProducts,
   popular: popularProducts,
@@ -365,11 +396,13 @@ export const products = {
   birthdayCheap: cheapBirthdayProducts,
   womenDay: womenDayProducts,
   opening: openingAll,
-  gio: [...gioProducts, ...boSpThemProducts.filter((p) => ["gio-hong-phan-ngot-ngao", "gio-vang-nang-mai", "gio-hong-tim-mong-mo"].includes(p.slug))],
+  // Giỏ hoa: mẫu giỏ mới nằm đầu danh sách
+  gio: [...newBasketProducts, ...gioProducts, ...boSpThemProducts.filter((p) => ["gio-hong-phan-ngot-ngao", "gio-vang-nang-mai", "gio-hong-tim-mong-mo"].includes(p.slug))],
   ke: keProducts,
   funeral: [...funeralProducts, ...funeralSpThemProducts],
   graduation: graduationProducts,
-  bo: [...boProducts, ...saleProducts, ...boSpThemProducts],
+  // Bó hoa: mẫu bó mới nằm đầu danh sách (bỏ trùng, không lẫn giỏ hoa mới)
+  bo: [...new Set([...newBouquetProducts, ...boProducts, ...saleProducts, ...boSpThemProducts.filter((p) => !newBasketSlugs.includes(p.slug))])],
 };
 
 export const allProducts: Record<string, Product> = {};
