@@ -22,7 +22,6 @@ const saleProducts: Product[] = [
   { slug: "ngot-ngao-cho-em", name: "Ngọt Ngào Cho Em",       price: "550,000₫", old: "600,000₫", disc: "9%",  image: "/products/bo/ngot-ngao-cho-em-550k.jpg",     category: ["sale"] },
   { slug: "hong-xinh-sizes",  name: "Hồng Xinh Size S",       price: "150,000₫", old: "200,000₫", disc: "30%",  image: "/products/bo/hong-xinh-sizes-150k.jpg",     category: ["sale"] },
   { slug: "sweetie-pie",      name: "Sweetie Pie💕",          price: "320,000₫", old: "385,000₫", disc: "20%", image: "/products/bo/sweetie-pie-320k.jpg",          category: ["sale"] },
-  { slug: "nang-nhe-ben-em",  name: "Nặng Nhẹ Bên Em ☀️",     price: "400,000₫", old: "448,000₫", disc: "12%", image: "/products/bo/nang-nhe-ben-em-400k.jpg",      category: ["sale"] },
   { slug: "nu-hoang-anh-do",  name: "Nữ Hoàng Ánh Đỏ",        price: "400,000₫", old: "440,000₫", disc: "10%", image: "/products/bo/nu-hoang-anh-do-400k.jpg",        category: ["sale"] },
   { slug: "kem-vali",         name: "Kem Vali 💛",            price: "450,000₫", old: "486,000₫", disc: "8%",  image: "/products/bo/kem-vali-450k.jpg",             category: ["sale", "popular"] },
 ];
@@ -89,7 +88,6 @@ const boSpThemProducts: Product[] = [
   { slug: "dieu-valse-tinh-yeu", name: "Điệu Valse Tình Yêu", price: "400,000₫", image: "/products/bo/dieu-valse-tinh-yeu.jpg", category: ["bo"] },
   { slug: "thanh-am-dieu-ky", name: "Thanh Âm Diệu Kỳ", price: "1,000,000₫", image: "/products/bo/thanh-am-dieu-ky.jpg", category: ["bo"] },
   { slug: "net-xuan-thi", name: "Nét Xuân Thì", price: "400,000₫", image: "/products/bo/net-xuan-thi.jpg", category: ["bo"] },
-  { slug: "huong-tinh-say-dam", name: "Hương Tình Say Đắm", price: "350,000₫", image: "/products/bo/huong-tinh-say-dam.jpg", category: ["bo"] },
   { slug: "anh-sao-lap-lanh", name: "Ánh Sao Lấp Lánh", price: "350,000₫", image: "/products/bo/anh-sao-lap-lanh.jpg", category: ["bo"] },
   { slug: "doa-hong-kieu-sa", name: "Đóa Hồng Kiêu Sa", price: "400,000₫", image: "/products/bo/doa-hong-kieu-sa.jpg", category: ["bo"] },
   { slug: "yeu-thuong-tron-ven", name: "Yêu Thương Trọn Vẹn", price: "550,000₫", image: "/products/bo/yeu-thuong-tron-ven.jpg", category: ["bo"] },
@@ -104,12 +102,10 @@ const boSpThemProducts: Product[] = [
   { slug: "nho-thuong-vo-bo", name: "Nhớ Thương Vô Bờ", price: "500,000₫", image: "/products/bo/nho-thuong-vo-bo.jpg", category: ["bo"] },
   { slug: "them-xuan-am", name: "Thềm Xuân Ấm", price: "500,000₫", image: "/products/bo/them-xuan-am.jpg", category: ["bo"] },
   { slug: "binh-minh-ruc-ro", name: "Bình Minh Rực Rỡ", price: "600,000₫", image: "/products/bo/binh-minh-ruc-ro.jpg", category: ["bo"] },
-  { slug: "duyen-dang-tu-nhien", name: "Duyên Dáng Tự Nhiên", price: "700,000₫", image: "/products/bo/duyen-dang-tu-nhien.jpg", category: ["bo"] },
   { slug: "ngay-nang-trong-veo", name: "Ngày Nắng Trong Veo", price: "1,800,000₫", image: "/products/bo/ngay-nang-trong-veo.jpg", category: ["bo"] },
   { slug: "hoa-tinh-nhan", name: "Hoa Tình Nhân", price: "400,000₫", image: "/products/bo/hoa-tinh-nhan.jpg", category: ["bo"] },
   { slug: "mo-ve-em", name: "Mơ Về Em", price: "400,000₫", image: "/products/bo/mo-ve-em.jpg", category: ["bo"] },
   { slug: "ruc-ro-sac-xuan", name: "Rực Rỡ Sắc Xuân", price: "550,000₫", image: "/products/bo/ruc-ro-sac-xuan.jpg", category: ["bo"] },
-  { slug: "yeu-tu-anh-nhin", name: "Yêu Từ Ánh Nhìn", price: "550,000₫", image: "/products/bo/yeu-tu-anh-nhin.jpg", category: ["bo"] },
   { slug: "tinh-yeu-bat-diet", name: "Tình Yêu Bất Diệt", price: "270,000₫", image: "/products/bo/tinh-yeu-bat-diet.jpg", category: ["bo"] },
   { slug: "nong-say-anh-mat", name: "Nồng Say Ánh Mắt", price: "400,000₫", image: "/products/bo/nong-say-anh-mat.jpg", category: ["bo"] },
   { slug: "xao-xuyen-con-tim", name: "Xao Xuyến Con Tim", price: "400,000₫", image: "/products/bo/xao-xuyen-con-tim.jpg", category: ["bo"] },
@@ -129,12 +125,10 @@ const boSpThemProducts: Product[] = [
   { slug: "hong-do-chan-thanh", name: "Hồng Đỏ Chân Thành", price: "350,000₫", image: "/products/bo/hong-do-chan-thanh.jpg", category: ["bo"] },
   { slug: "nang-vang-diu-dang", name: "Nắng Vàng Dịu Dàng", price: "400,000₫", image: "/products/bo/nang-vang-diu-dang.jpg", category: ["bo"] },
   { slug: "hong-ngot-ngao", name: "Hồng Ngọt Ngào", price: "400,000₫", image: "/products/bo/hong-ngot-ngao.jpg", category: ["bo"] },
-  { slug: "chanh-vang-tuoi-mat", name: "Chanh Vàng Tươi Mát", price: "400,000₫", image: "/products/bo/chanh-vang-tuoi-mat.jpg", category: ["bo"] },
   { slug: "bau-troi-xanh-tham", name: "Bầu Trời Xanh Thẳm", price: "550,000₫", image: "/products/bo/bau-troi-xanh-tham.jpg", category: ["bo"] },
   { slug: "rang-ro-ngay-sinh-nhat", name: "Rạng Rỡ Ngày Sinh Nhật", price: "550,000₫", image: "/products/bo/rang-ro-ngay-sinh-nhat.jpg", category: ["bo"] },
   { slug: "cam-tu-cau-hong-mo", name: "Cẩm Tú Cầu Hồng Mơ", price: "600,000₫", image: "/products/bo/cam-tu-cau-hong-mo.jpg", category: ["bo"] },
   { slug: "no-do-tinh-yeu", name: "Nơ Đỏ Tình Yêu", price: "650,000₫", image: "/products/bo/no-do-tinh-yeu.jpg", category: ["bo"] },
-  { slug: "gio-vang-nang-mai", name: "Giỏ Vàng Nắng Mai", price: "650,000₫", image: "/products/bo/gio-vang-nang-mai.jpg", category: ["bo"] },
   { slug: "ngan-loi-yeu-thuong", name: "Ngàn Lời Yêu Thương", price: "800,000₫", image: "/products/bo/ngan-loi-yeu-thuong.jpg", category: ["bo"] },
   { slug: "trai-tim-hong-nhung", name: "Trái Tim Hồng Nhung", price: "850,000₫", image: "/products/bo/trai-tim-hong-nhung.jpg", category: ["bo"] },
   { slug: "gio-hong-tim-mong-mo", name: "Giỏ Hồng Tím Mộng Mơ", price: "600,000₫", image: "/products/bo/gio-hong-tim-mong-mo.jpg", category: ["bo"] },
@@ -147,10 +141,8 @@ const openingProducts: Product[] = [
   { slug: "khai-hoan",       name: "Khải Hoàn",        price: "630,000₫",                                   image: "/products/gio/th-1.jpg", category: ["opening"] },
   { slug: "nhu-y-cat-tuong", name: "Như Ý Cát Tường",  price: "1,880,000₫", old: "2,100,000₫", disc: "12%", image: "/products/gio/th-2.jpg", category: ["opening"] },
   { slug: "vung-tin",        name: "Vững Tin",         price: "550,000₫",                                   image: "/products/gio/th-3.jpg", category: ["opening"] },
-  { slug: "good-luck",       name: "Good Luck",        price: "650,000₫",                                   image: "/products/gio/tv-1.jpg", category: ["opening"] },
   { slug: "van-su-may-man",  name: "Vạn Sự May Mắn",  price: "650,000₫",                                  image: "/products/gio/tv-2.jpg", category: ["opening"] },
   { slug: "nhat-ban-van-loi",name: "Nhất Bản Vạn Lợi", price: "500,000₫",                                 image: "/products/gio/tv-3.jpg", category: ["opening"] },
-  { slug: "doanh-du-dac-loi",name: "Doanh Dư Đắc Lợi", price: "1,050,000₫",                                 image: "/products/gio/tx-1.jpg", category: ["opening"] },
 ];
 
 const openingSpThemProducts: Product[] = [
@@ -161,7 +153,6 @@ const openingSpThemProducts: Product[] = [
   { slug: "kim-ngoc-man-duong", name: "Kim Ngọc Mãn Đường", price: "1,100,000₫", image: "/products/gio/kim-ngoc-man-duong.jpg", category: ["opening"] },
   { slug: "dai-cat-dai-loi", name: "Đại Cát Đại Lợi", price: "700,000₫", image: "/products/gio/dai-cat-dai-loi.jpg", category: ["opening"] },
   { slug: "phu-quy-vinh-hoa", name: "Phú Quý Vinh Hoa", price: "700,000₫", image: "/products/gio/phu-quy-vinh-hoa.jpg", category: ["opening"] },
-  { slug: "hong-phat-dai-cat", name: "Hồng Phát Đại Cát", price: "500,000₫", image: "/products/gio/hong-phat-dai-cat.jpg", category: ["opening"] },
   { slug: "cat-tuong-nhu-y", name: "Cát Tường Như Ý", price: "650,000₫", image: "/products/gio/cat-tuong-nhu-y.jpg", category: ["opening"] },
   { slug: "vuong-khi-xung-thien", name: "Vượng Khí Xung Thiên", price: "1,000,000₫", image: "/products/gio/vuong-khi-xung-thien.jpg", category: ["opening"] },
   { slug: "tai-loc-ven-toan", name: "Tài Lộc Vẹn Toàn", price: "1,250,000₫", image: "/products/gio/tai-loc-ven-toan.jpg", category: ["opening"] },
@@ -205,7 +196,6 @@ const openingSpThemProducts: Product[] = [
   { slug: "su-nghiep-vuon-xa", name: "Sự Nghiệp Vươn Xa", price: "1,200,000₫", image: "/products/ke/khai-truong/su-nghiep-vuon-xa.jpg", category: ["opening"] },
   { slug: "van-loc-quy-tong", name: "Vạn Lộc Quy Tông", price: "1,650,000₫", image: "/products/ke/khai-truong/van-loc-quy-tong.jpg", category: ["opening"] },
   { slug: "khai-van-hung-gia", name: "Khai Vận Hưng Gia", price: "950,000₫", image: "/products/ke/khai-truong/khai-van-hung-gia.jpg", category: ["opening"] },
-  { slug: "thinh-vuong-truong-ton", name: "Thịnh Vượng Trường Tồn", price: "1,400,000₫", image: "/products/ke/khai-truong/thinh-vuong-truong-ton.jpg", category: ["opening"] },
   { slug: "dac-thang-vinh-quang", name: "Đắc Thắng Vinh Quang", price: "1,200,000₫", image: "/products/ke/khai-truong/dac-thang-vinh-quang.jpg", category: ["opening"] },
   { slug: "hong-phuc-te-thien", name: "Hồng Phúc Tề Thiên", price: "1,400,000₫", image: "/products/ke/khai-truong/hong-phuc-te-thien.jpg", category: ["opening"] },
 ];
@@ -235,8 +225,8 @@ const newestSlugs: string[] = [
   "nang-moc-diu-dang", "bau-troi-xanh-ngat", "hong-dao-ngot-ngao", "nang-vang-am-ap", "ngay-em-rang-ro", "hong-phan-nho-xinh", "ban-mai-diu-em", "sac-hong-ruc-ro", "lily-hong-tinh-khoi", "mong-mo-xanh-hong", "dai-duong-xanh-tham", "cam-chuong-thuong-me", "nang-xanh-thanh-lich", "do-tham-yeu-thuong", "khu-vuon-ky-niem", "gio-hoa-nang-vang", "gio-hoa-vang-diu-ngot", "gio-hoa-hong-phan", "gio-hoa-hong-thuong-uyen", "gio-hoa-vang-son", "gio-hoa-tri-an", "gio-hoa-hong-do-thinh-vuong",
   // Mẫu mới trước đó
   "gio-hong-phan-ngot-ngao", "cau-vong-mua-he", "hong-do-chan-thanh", "nang-vang-diu-dang", "hong-ngot-ngao",
-  "chanh-vang-tuoi-mat", "bau-troi-xanh-tham", "rang-ro-ngay-sinh-nhat", "cam-tu-cau-hong-mo", "no-do-tinh-yeu",
-  "gio-vang-nang-mai", "ngan-loi-yeu-thuong", "trai-tim-hong-nhung", "gio-hong-tim-mong-mo",
+  "bau-troi-xanh-tham", "rang-ro-ngay-sinh-nhat", "cam-tu-cau-hong-mo", "no-do-tinh-yeu",
+  "ngan-loi-yeu-thuong", "trai-tim-hong-nhung", "gio-hong-tim-mong-mo",
 ];
 const newProducts: Product[] = [
   ...newestSlugs.map((slug) => boSpThemProducts.find((p) => p.slug === slug)).filter((p): p is Product => Boolean(p)),
@@ -254,15 +244,11 @@ const funeralProducts: Product[] = [
   // TODO: Thay ảnh/giá thật khi có. Đây là dữ liệu tạm để trang "Hoa Tang Lễ" hoạt động.
   { slug: "tang-le-tuong-niem01", name: "Kệ Hoa Tưởng Niệm 01", price: "2,800,000₫", image: "/products/ke/tang/hoatang01-2tr8.jpg", category: ["funeral"] },
   { slug: "tang-le-tuong-niem02", name: "Kệ Hoa Tưởng Niệm 02", price: "1,800,000₫", image: "/products/ke/tang/hoatang02-1tr8.jpg", category: ["funeral"] },
-  { slug: "tang-le-tuong-niem03", name: "Kệ Hoa Tưởng Niệm 03", price: "1,600,000₫", image: "/products/ke/tang/hoatang03-1tr6.jpg", category: ["funeral"] },
-  { slug: "tang-le-tuong-niem04", name: "Kệ Hoa Tưởng Niệm 04", price: "1,950,000₫", image: "/products/ke/tang/hoatang04-1tr6.jpg", category: ["funeral"] },
   { slug: "tang-le-tuong-niem05", name: "Kệ Hoa Tưởng Niệm 05", price: "1,150,000₫", image: "/products/ke/tang/hoatang05-1tr8.jpg", category: ["funeral"] },
   { slug: "tang-le-tuong-niem06", name: "Kệ Hoa Tưởng Niệm 06", price: "1,650,000₫", image: "/products/ke/tang/hoatang06-1tr.jpg", category: ["funeral"] },
   { slug: "tang-le-tuong-niem07", name: "Kệ Hoa Tưởng Niệm 07", price: "1,150,000₫", image: "/products/ke/tang/hoatang07-2tr.jpg", category: ["funeral"] },
   { slug: "tang-le-tuong-niem08", name: "Kệ Hoa Tưởng Niệm 08", price: "1,800,000₫", image: "/products/ke/tang/hoatang08-1tr8.jpg", category: ["funeral"] },
   { slug: "tang-le-tuong-niem09", name: "Kệ Hoa Tưởng Niệm 09", price: "1,980,000₫", image: "/products/ke/tang/hoatang09-1tr1.jpg", category: ["funeral"] },
-  { slug: "tang-le-tuong-niem10", name: "Kệ Hoa Tưởng Niệm 10", price: "1,150,000₫", image: "/products/ke/tang/hoatang10-1tr1.jpg", category: ["funeral"] },
-  { slug: "tang-le-tuong-niem11", name: "Kệ Hoa Tưởng Niệm 11", price: "1,200,000₫", image: "/products/ke/tang/hoatang11-1tr2.jpg", category: ["funeral"] },
   { slug: "tang-le-tuong-niem12", name: "Kệ Hoa Tưởng Niệm 12", price: "1,200,000₫", image: "/products/ke/tang/hoatang12-1tr2.jpg", category: ["funeral"] },
   { slug: "tang-le-tuong-niem13", name: "Kệ Hoa Tưởng Niệm 13", price: "1,200,000₫", image: "/products/ke/tang/hoatang13-1tr2.jpg", category: ["funeral"] },
 ];
@@ -399,7 +385,7 @@ export const products = {
   womenDay: womenDayProducts,
   opening: openingAll,
   // Giỏ hoa: mẫu giỏ mới nằm đầu danh sách
-  gio: [...newBasketProducts, ...gioProducts, ...boSpThemProducts.filter((p) => ["gio-hong-phan-ngot-ngao", "gio-vang-nang-mai", "gio-hong-tim-mong-mo"].includes(p.slug))],
+  gio: [...newBasketProducts, ...gioProducts, ...boSpThemProducts.filter((p) => ["gio-hong-phan-ngot-ngao", "gio-hong-tim-mong-mo"].includes(p.slug))],
   ke: keProducts,
   funeral: [...funeralProducts, ...funeralSpThemProducts],
   graduation: graduationProducts,
