@@ -3,6 +3,7 @@ import { allProducts, products } from "@/data/products";
 import { allCategories, canonicalSlug } from "@/data/categories";
 import { AREAS } from "@/data/areas";
 import { SITE_URL } from "@/lib/site";
+import { INFO_PAGES } from "@/data/infoPages";
 
 // Sơ đồ trang web: trang chủ + các danh mục CÓ sản phẩm (và là trang chính, không trùng nội dung) + tất cả sản phẩm.
 // Không đưa vào: trang tìm kiếm, trang /donhang, danh mục trống, danh mục trùng nội dung với trang khác.
@@ -33,5 +34,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  return [{ url: SITE_URL, lastModified: now, changeFrequency: "daily", priority: 1 }, ...areas, ...categories, ...items];
+  const info = INFO_PAGES.map((p) => ({
+    url: `${SITE_URL}/thong-tin/${p.slug}`,
+    lastModified: now,
+    changeFrequency: "yearly" as const,
+    priority: 0.3,
+  }));
+
+  return [{ url: SITE_URL, lastModified: now, changeFrequency: "daily", priority: 1 }, ...areas, ...categories, ...items, ...info];
 }

@@ -1,3 +1,4 @@
+import { INFO_PAGES } from "@/data/infoPages";
 import Link from "next/link";
 import { AREAS } from "@/data/areas";
 
@@ -24,19 +25,15 @@ export default function Footer() {
           </div>
           <div className="footerCol">
             <h4>Chăm Sóc Khách Hàng</h4>
-            <a href="#">Giới Thiệu</a>
-            <a href="#">Liên Hệ</a>
-            <a href="#">Chính Sách Vận Chuyển</a>
-            <a href="#">Câu Hỏi Thường Gặp</a>
-            <a href="#">Bảo Mật Thông Tin</a>
-            <a href="#">Chính Sách Hoàn Tiền</a>
-            <a href="#">Xử Lý Khiếu Nại</a>
+            {INFO_PAGES.map((p) => (
+              <Link key={p.slug} href={`/thong-tin/${p.slug}`}>{p.label}</Link>
+            ))}
           </div>
           <div className="footerCol">
             <h4>Theo Dõi Chúng Tôi</h4>
             <div className="socialLinks">
               <a className="socialLink" href="https://www.facebook.com/hoatuoi1998flower" target="_blank" rel="noreferrer">Facebook</a>
-              <a className="socialLink" href="https://www.instagram.com/_1998flower?fbclid=IwY2xjawSX6qdleHRuA2FlbQIxMABicmlkETE4Q3IxMlFyejdUeUNsWDEwc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHuR0RD8zBkF3306jzHgnlUoJ6DoIj0l1_I4Esop7Fw2LOXoG0FMXhVQKSgTh_aem_1to7aKoHP_RKOdRCxt-SBw" target="_blank" rel="noreferrer">Instagram</a>
+              <a className="socialLink" href="https://www.instagram.com/_1998flower" target="_blank" rel="noreferrer">Instagram</a>
               <a className="socialLink" href="https://www.tiktok.com/@1998flower_tanphu" target="_blank" rel="noreferrer">Tiktok</a>
               <a className="socialLink" href="https://zalo.me/0976848744" target="_blank" rel="noreferrer">Zalo</a>
             </div>
@@ -54,7 +51,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="footerBottom">
-          © 2024 shophoa1998flower.com — Hoa Tươi Tân Phú 1998 Flower.
+          © {new Date().getFullYear()} shophoa1998flower.com — Hoa Tươi Tân Phú 1998 Flower.
         </div>
       </footer>
 
