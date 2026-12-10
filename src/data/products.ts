@@ -242,15 +242,15 @@ const birthdayProducts: Product[] = [...boSpThemProducts].sort((a, b) => freshRa
 
 const funeralProducts: Product[] = [
   // TODO: Thay ảnh/giá thật khi có. Đây là dữ liệu tạm để trang "Hoa Tang Lễ" hoạt động.
-  { slug: "tang-le-tuong-niem01", name: "Kệ Hoa Tưởng Niệm 01", price: "2,800,000₫", image: "/products/ke/tang/hoatang01-2tr8.jpg", category: ["funeral"] },
-  { slug: "tang-le-tuong-niem02", name: "Kệ Hoa Tưởng Niệm 02", price: "1,800,000₫", image: "/products/ke/tang/hoatang02-1tr8.jpg", category: ["funeral"] },
-  { slug: "tang-le-tuong-niem05", name: "Kệ Hoa Tưởng Niệm 05", price: "1,150,000₫", image: "/products/ke/tang/hoatang05-1tr8.jpg", category: ["funeral"] },
-  { slug: "tang-le-tuong-niem06", name: "Kệ Hoa Tưởng Niệm 06", price: "1,650,000₫", image: "/products/ke/tang/hoatang06-1tr.jpg", category: ["funeral"] },
-  { slug: "tang-le-tuong-niem07", name: "Kệ Hoa Tưởng Niệm 07", price: "1,150,000₫", image: "/products/ke/tang/hoatang07-2tr.jpg", category: ["funeral"] },
-  { slug: "tang-le-tuong-niem08", name: "Kệ Hoa Tưởng Niệm 08", price: "1,800,000₫", image: "/products/ke/tang/hoatang08-1tr8.jpg", category: ["funeral"] },
-  { slug: "tang-le-tuong-niem09", name: "Kệ Hoa Tưởng Niệm 09", price: "1,980,000₫", image: "/products/ke/tang/hoatang09-1tr1.jpg", category: ["funeral"] },
-  { slug: "tang-le-tuong-niem12", name: "Kệ Hoa Tưởng Niệm 12", price: "1,200,000₫", image: "/products/ke/tang/hoatang12-1tr2.jpg", category: ["funeral"] },
-  { slug: "tang-le-tuong-niem13", name: "Kệ Hoa Tưởng Niệm 13", price: "1,200,000₫", image: "/products/ke/tang/hoatang13-1tr2.jpg", category: ["funeral"] },
+  { slug: "tang-le-tuong-niem01", name: "Hương Hồn Thanh Tịnh", price: "2,800,000₫", image: "/products/ke/tang/hoatang01-2tr8.jpg", category: ["funeral"] },
+  { slug: "tang-le-tuong-niem02", name: "Lòng Thành Tiễn Biệt", price: "1,800,000₫", image: "/products/ke/tang/hoatang02-1tr8.jpg", category: ["funeral"] },
+  { slug: "tang-le-tuong-niem05", name: "Nghĩa Tình Vĩnh Biệt", price: "1,150,000₫", image: "/products/ke/tang/hoatang05-1tr8.jpg", category: ["funeral"] },
+  { slug: "tang-le-tuong-niem06", name: "Tiếc Thương Vô Hạn", price: "1,650,000₫", image: "/products/ke/tang/hoatang06-1tr.jpg", category: ["funeral"] },
+  { slug: "tang-le-tuong-niem07", name: "Một Đời Kính Nhớ", price: "1,150,000₫", image: "/products/ke/tang/hoatang07-2tr.jpg", category: ["funeral"] },
+  { slug: "tang-le-tuong-niem08", name: "Muôn Vàn Tiếc Nhớ", price: "1,800,000₫", image: "/products/ke/tang/hoatang08-1tr8.jpg", category: ["funeral"] },
+  { slug: "tang-le-tuong-niem09", name: "Công Ơn Nhớ Mãi", price: "1,980,000₫", image: "/products/ke/tang/hoatang09-1tr1.jpg", category: ["funeral"] },
+  { slug: "tang-le-tuong-niem12", name: "Thanh Thản Về Trời", price: "1,200,000₫", image: "/products/ke/tang/hoatang12-1tr2.jpg", category: ["funeral"] },
+  { slug: "tang-le-tuong-niem13", name: "Bình Yên Nơi Xa", price: "1,200,000₫", image: "/products/ke/tang/hoatang13-1tr2.jpg", category: ["funeral"] },
 ];
 
 const funeralSpThemProducts: Product[] = [
