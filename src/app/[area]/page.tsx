@@ -133,7 +133,7 @@ export default function AreaPage({ params }: Props) {
               </tbody>
             </table>
           </div>
-          <p className="areaNote">Phí giao tính theo nơi nhận hoa. Shop hiện giao hoa tại ba khu vực trên.</p>
+          <p className="areaNote">Shop freeship giao hoa tại cả ba khu vực trên, bạn chỉ trả tiền hoa.</p>
 
           <h3 className="areaH3">Các tuyến đường giao hoa chính tại {area.name}</h3>
           <ul className="areaChips">

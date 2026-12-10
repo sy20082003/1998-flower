@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Hoa Tươi 1998 Flower - Shop Hoa Tươi Tân Phú, Giao Hoa Trong Ngày",
   description:
-    "Shop hoa tươi 1998 Flower đặt hoa online giao nhanh tận nơi trong nội thành. Giao Miễn Phí tại khu vực Tân Phú. Hotline: 0976 848 744",
+    "Shop hoa tươi 1998 Flower đặt hoa online giao nhanh tận nơi trong nội thành. Freeship Tân Phú, Tân Bình, Bình Tân. Hotline: 0976 848 744",
   keywords: "hoa tươi, shop hoa tphcm, hoa sinh nhật, hoa khai trương, hoa tang lễ, lan hồ điệp, giao hoa nhanh, hoa tân phú",
   alternates: { canonical: "/" },
   icons: {
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Hoa Tươi 1998 Flower - Shop Hoa Tươi Tân Phú, Giao Hoa Trong Ngày",
-    description: "Đặt hoa online giao nhanh tận nơi. Freeship khu vực Tân Phú. Hotline: 0976 848 744",
+    description: "Đặt hoa online giao nhanh tận nơi. Freeship Tân Phú, Tân Bình, Bình Tân. Hotline: 0976 848 744",
     url: SITE_URL,
     siteName: "Hoa Tươi 1998 Flower",
     locale: "vi_VN",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Hoa Tươi 1998 Flower - Shop Hoa Tươi Tân Phú, Giao Hoa Trong Ngày",
-    description: "Đặt hoa online giao nhanh tận nơi. Freeship khu vực Tân Phú.",
+    description: "Đặt hoa online giao nhanh tận nơi. Freeship Tân Phú, Tân Bình, Bình Tân.",
     images: ["/og-default.jpg"],
   },
 };

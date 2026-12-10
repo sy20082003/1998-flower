@@ -409,6 +409,21 @@ export const allProducts: Record<string, Product> = {};
 // - Mọi mẫu đều hiện: giá niêm yết gạch ngang + giá mới + nhãn "Giảm 5%".
 export const SITE_DISCOUNT = 0.05;
 const fmtVnd = (n: number) => n.toLocaleString("en-US") + "₫";
+// Phụ thu cộng thẳng vào GIÁ NIÊM YẾT của mọi sản phẩm (đã bao gồm freeship). Sửa số này để đổi / đặt 0 để tắt.
+export const PRICE_RAISE = 30000;
+if (PRICE_RAISE > 0) {
+  const raised = new Set<Product>();
+  Object.values(products).forEach((arr) =>
+    arr.forEach((p) => {
+      if (raised.has(p)) return;
+      raised.add(p);
+      const n = priceOf(p);
+      if (!n) return;
+      p.price = fmtVnd(n + PRICE_RAISE);
+      if (p.old) { const o = Number(p.old.replace(/\D/g, "")); if (o) p.old = fmtVnd(o + PRICE_RAISE); }
+    })
+  );
+}
 if (SITE_DISCOUNT > 0) {
   const done = new Set<Product>();
   Object.values(products).forEach((arr) =>
