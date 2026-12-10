@@ -202,7 +202,7 @@ export default function Header() {
             </div>
           ))}
           <div className="navItem navSale">
-            <a href="tel:0976848744">🔥 Freeship Tân Phú · Tân Bình · Bình Tân!</a>
+            <a href="tel:0976848744">🔥 Freeship toàn TP.HCM!</a>
           </div>
         </div>
       </nav>
@@ -290,7 +290,7 @@ export default function Header() {
 
           <a href="tel:0976848744" className="mobileHotlineBanner" onClick={closeMenu}>
             <span aria-hidden="true">📞</span>
-            <span>Freeship Tân Phú, Tân Bình, Bình Tân — Gọi ngay 0976 848 744</span>
+            <span>Freeship toàn TP.HCM — Gọi ngay 0976 848 744</span>
           </a>
         </div>
       </aside>

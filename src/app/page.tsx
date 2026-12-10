@@ -20,7 +20,7 @@ export default function HomePage() {
             <span className="badge">🚀 Giao nhanh nội thành</span>
             <span className="badge">🎀 Tặng kèm thiệp + banner + túi giấy</span>
             <span className="badge">📸 Gửi hình trước khi giao</span>
-            <span className="badge">🚛 Freeship Tân Phú · Tân Bình · Bình Tân</span>
+            <span className="badge">🚛 Freeship toàn TP.HCM</span>
           </div>
         </>
       ) : (
@@ -31,7 +31,7 @@ export default function HomePage() {
           <span className="badge">🚀 Giao nhanh nội thành</span>
           <span className="badge">🎀 Tặng kèm thiệp + banner + túi giấy</span>
           <span className="badge">📸 Gửi hình trước khi giao</span>
-          <span className="badge">🚛 Freeship Tân Phú · Tân Bình · Bình Tân</span>
+          <span className="badge">🚛 Freeship toàn TP.HCM</span>
         </div>
         <a href="tel:0976848744" className="btnPrimary">☎ Đặt Hoa Ngay — 0976 848 744</a>
       </section>
