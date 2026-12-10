@@ -6,7 +6,7 @@ export default function Footer() {
     <>
       <div className="benefits">
         <div className="benefitsInner">
-          <div className="benefitItem"><span className="benefitIcon">⚡</span> Giao hoa trong 90 phút</div>
+          <div className="benefitItem"><span className="benefitIcon">⚡</span> Giao hoa trong 60 phút</div>
           <div className="benefitItem"><span className="benefitIcon">🌸</span> Hoa tươi nhập về trong ngày</div>
           <div className="benefitItem"><span className="benefitIcon">🎨</span> Thiết kế theo yêu cầu</div>
           <div className="benefitItem"><span className="benefitIcon">💳</span> Hỗ trợ thanh toán chuyển khoản</div>

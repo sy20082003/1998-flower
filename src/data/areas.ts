@@ -40,7 +40,7 @@ export const AREAS: Area[] = [
       "Shop hoa tươi 1998 Flower tại 272 Nguyễn Sơn, Tân Phú, mở 6h–22h cả tuần. Giao hoa freeship khu vực Tân Phú, tặng thiệp. Gọi 0976 848 744.",
     intro: [
       "1998 Flower là tiệm hoa tươi nằm ngay tại 272 Nguyễn Sơn, Phú Thọ Hòa, Tân Phú, TP.HCM. Cửa hàng mở cửa từ 6h đến 22h tất cả các ngày trong tuần, nên bạn có thể ghé xem hoa, chọn mẫu, hoặc đặt giao tận nơi vào buổi sáng sớm lẫn buổi tối.",
-      "Với khách ở Tân Phú, shop giao hoa miễn phí (freeship): bạn chỉ trả tiền hoa, từ một bó nhỏ giá 150.000đ cho tới giỏ hoa, kệ hoa lớn. Đơn đặt trực tiếp thường được giao trong khoảng 90 phút; bạn gửi địa chỉ, giờ muốn nhận và lời chúc, shop sẽ gửi hình hoa thực tế để bạn duyệt trước khi giao.",
+      "Với khách ở Tân Phú, shop giao hoa miễn phí (freeship): bạn chỉ trả tiền hoa, từ một bó nhỏ giá 150.000đ cho tới giỏ hoa, kệ hoa lớn. Đơn đặt trực tiếp thường được giao trong khoảng 60 phút; bạn gửi địa chỉ, giờ muốn nhận và lời chúc, shop sẽ gửi hình hoa thực tế để bạn duyệt trước khi giao.",
       "Khu vực giao hoa miễn phí gồm các tuyến đường quen thuộc của Tân Phú như Lũy Bán Bích, Tân Kỳ Tân Quý, Thoại Ngọc Hầu, Nguyễn Sơn, Hòa Bình, Vườn Lài, Lê Trọng Tấn cùng các khu dân cư, chung cư, văn phòng và trường học lân cận.",
     ],
     streets: ["Lũy Bán Bích", "Tân Kỳ Tân Quý", "Thoại Ngọc Hầu", "Nguyễn Sơn", "Hòa Bình", "Vườn Lài", "Lê Trọng Tấn"],
@@ -58,7 +58,7 @@ export const AREAS: Area[] = [
       },
       {
         q: "Đặt hoa gấp thì bao lâu nhận được?",
-        a: "Đơn đặt trực tiếp qua điện thoại hoặc Zalo thường được giao trong khoảng 90 phút. Nếu cần hoa đúng giờ (ví dụ đúng lúc tiệc sinh nhật), hãy báo giờ muốn nhận khi đặt; vào các dịp lễ, Tết nên đặt sớm hơn để shop sắp xếp kịp.",
+        a: "Đơn đặt trực tiếp qua điện thoại hoặc Zalo thường được giao trong khoảng 60 phút. Nếu cần hoa đúng giờ (ví dụ đúng lúc tiệc sinh nhật), hãy báo giờ muốn nhận khi đặt; vào các dịp lễ, Tết nên đặt sớm hơn để shop sắp xếp kịp.",
       },
       {
         q: "Tặng hoa sinh nhật có kèm thiệp và banner chúc mừng không?",

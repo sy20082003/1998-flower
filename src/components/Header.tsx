@@ -93,7 +93,7 @@ export default function Header() {
   return (
     <>
       <div className="topbar">
-        🌸 1998 Flower — Giao hoa trong <strong>90 phút</strong> tại TP HCM &nbsp;|&nbsp;
+        🌸 1998 Flower — Giao hoa trong <strong>60 phút</strong> tại TP HCM &nbsp;|&nbsp;
         Hotline: <a href="tel:0976848744">0976 848 744</a>
       </div>
 

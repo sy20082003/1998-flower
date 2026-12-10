@@ -58,7 +58,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
           </div>
 
           <div className="detailBadges">
-            <span className="detailBadge">🚚 Giao trong 90 phút</span>
+            <span className="detailBadge">🚚 Giao trong 60 phút</span>
             <span className="detailBadge">🌸 Hoa tươi trong ngày</span>
             <span className="detailBadge">🎀 Tặng kèm thiệp + banner + túi giấy</span>
           </div>
@@ -69,7 +69,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
             niệm, khai trương và nhiều dịp khác.
           </p>
           <p>
-            ⚡ 1998 Flower cam kết giao hoa <strong>đúng giờ trong 90 phút. Chụp ảnh hoa
+            ⚡ 1998 Flower cam kết giao hoa <strong>đúng giờ trong 60 phút. Chụp ảnh hoa
             gửi khách trước khi giao theo yêu cầu.</strong>
           </p>
 
