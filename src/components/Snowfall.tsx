@@ -1,5 +1,13 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { products } from "@/data/products";
+
+// Trang hoa tang lễ (danh mục + từng sản phẩm tang lễ) KHÔNG hiện tuyết cho phù hợp.
+const FUNERAL_SLUGS = new Set(products.funeral.map((p) => p.slug));
+const noSnowPath = (path: string) =>
+  path.startsWith("/danh-muc/hoa-tang-le") ||
+  (path.startsWith("/san-pham/") && FUNERAL_SLUGS.has(path.slice("/san-pham/".length).replace(/\/$/, "")));
 
 // Hiệu ứng tuyết rơi nhẹ (Giáng sinh).
 // - Muốn tắt hẳn: xoá <Snowfall /> trong src/app/layout.tsx.
@@ -12,8 +20,11 @@ type Flake = { x: number; y: number; r: number; vy: number; ph: number; sw: numb
 
 export default function Snowfall() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const pathname = usePathname() || "";
+  const noSnow = noSnowPath(pathname);
 
   useEffect(() => {
+    if (noSnow) return;
     if (Date.now() > SNOW_UNTIL.getTime()) return;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const canvas = ref.current;
@@ -81,8 +92,9 @@ export default function Snowfall() {
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, []);
+  }, [noSnow]);
 
+  if (noSnow) return null;
   return (
     <canvas
       ref={ref}
