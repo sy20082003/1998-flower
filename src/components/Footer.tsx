@@ -1,5 +1,6 @@
 import { INFO_PAGES } from "@/data/infoPages";
 import Link from "next/link";
+import ChatBubble from "@/components/ChatBubble";
 import { AREAS } from "@/data/areas";
 
 export default function Footer() {
@@ -57,6 +58,7 @@ export default function Footer() {
 
       {/* Sticky hotline buttons */}
       <div className="stickyHotline">
+        <ChatBubble />
         <a href="https://zalo.me/0976848744" className="hotlineBtn zaloBtn" target="_blank" rel="noreferrer">Zalo</a>
         <a href="https://www.facebook.com/hoatuoi1998flower" className="hotlineBtn zaloBtn" target="_blank" rel="noreferrer">Facebook</a>
         <a href="tel:0976848744" className="hotlineBtn">Hotline 0976 848 744</a>
