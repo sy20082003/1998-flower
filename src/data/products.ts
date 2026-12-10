@@ -400,7 +400,8 @@ export const products = {
 };
 
 export const allProducts: Record<string, Product> = {};
-Object.values(products).forEach(arr => arr.forEach(p => { allProducts[p.slug] = p; }));
+// Thứ tự: "Sản Phẩm Mới" nạp trước -> kết quả tìm kiếm cũng hiện mẫu mới lên đầu.
+[products.newProducts, ...Object.values(products)].forEach(arr => arr.forEach(p => { if (!allProducts[p.slug]) allProducts[p.slug] = p; }));
 
 // ===== KHUYẾN MÃI TOÀN SHOP: giảm đều 5% cho tất cả sản phẩm =====
 // - Muốn đổi mức giảm: sửa SITE_DISCOUNT (0.05 = 5%). Đặt 0 để tắt khuyến mãi (khi đó các mẫu sale cũ trả về giá gạch cũ).
