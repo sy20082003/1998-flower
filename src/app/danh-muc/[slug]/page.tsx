@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import ProductSection from "@/components/ProductSection";
 import { products } from "@/data/products";
 import { allCategories, canonicalSlug, categoryBySlug } from "@/data/categories";
+import { categoryLanding } from "@/data/categoryLanding";
 import { SITE, clip } from "@/lib/site";
 
 interface Props {
@@ -23,9 +24,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const list = products as Record<string, unknown[]>;
   const hasProducts = !!category.dataKey && (list[category.dataKey]?.length ?? 0) > 0;
   const canonical = canonicalSlug(category.slug); // danh mục trùng nội dung thì trỏ về trang chính
-  const title = clip(`${category.title} | Shop Hoa Tươi 1998 Flower`, 60);
+  const landing = categoryLanding[category.slug];
+  const title = clip(landing?.seoTitle ?? `${category.title} | Shop Hoa Tươi 1998 Flower`, 60);
   const description = clip(
-    `Xem các mẫu ${category.title} đẹp, giá tốt tại 1998 Flower: hoa tươi giao nhanh trong ngày tại Tân Phú, TP.HCM. Hotline ${SITE.phoneDisplay}.`,
+    landing?.seoDescription ??
+      `Xem các mẫu ${category.title} đẹp, giá tốt tại 1998 Flower: freeship Tân Phú, Tân Bình, Bình Tân, giao trong 1 tiếng. Hotline ${SITE.phoneDisplay}.`,
     155
   );
   return {
@@ -58,6 +61,19 @@ export default function CategoryPage({ params }: Props) {
       ? products[category.dataKey as keyof typeof products]
       : [];
 
+  const landing = categoryLanding[category.slug];
+  const faqJsonLd = landing
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: landing.faq.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      }
+    : null;
+
   return (
     <>
       <Header />
@@ -67,6 +83,22 @@ export default function CategoryPage({ params }: Props) {
           <Link href="/">Trang chủ</Link> <span>/</span> <span>{category.title}</span>
         </div>
       </div>
+
+      {landing && (
+        <section className="catLanding">
+          <h1 className="catLandingTitle">{landing.heading}</h1>
+          <p className="catLandingIntro">{landing.intro}</p>
+          <div className="catLandingPromises">
+            {landing.promises.map((p) => (
+              <span key={p} className="badge">{p}</span>
+            ))}
+          </div>
+          <div className="catLandingCta">
+            <a href={`tel:${SITE.phone}`} className="btnPrimary">☎ Gọi Ngay {SITE.phoneDisplay}</a>
+            <a href={SITE.social.zalo} target="_blank" rel="noopener noreferrer" className="btnZalo">💬 Nhắn Zalo</a>
+          </div>
+        </section>
+      )}
 
       {categoryProducts.length > 0 ? (
         <ProductSection
@@ -78,6 +110,21 @@ export default function CategoryPage({ params }: Props) {
         />
       ) : (
         <EmptyState title={category.title} />
+      )}
+
+      {landing && (
+        <section className="catFaq">
+          <h2 className="sectionTitle">Câu hỏi thường gặp</h2>
+          {landing.faq.map((f) => (
+            <details key={f.q} className="catFaqItem">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+          {faqJsonLd && (
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+          )}
+        </section>
       )}
 
       <Footer />

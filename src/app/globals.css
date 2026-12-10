@@ -944,3 +944,31 @@ a { text-decoration: none; color: inherit; }
 .modalQrArrow{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;font-weight:700;color:var(--green);margin-bottom:4px}
 .modalQrArrow b{font-size:26px;line-height:1;animation:qrArrowBounce 1s ease-in-out infinite}
 @keyframes qrArrowBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* ── TRANG ĐÍCH DANH MỤC (Hoa Tang Lễ…) ── */
+.catLanding {
+  max-width: 900px; margin: 0 auto; padding: 28px 20px 8px; text-align: center;
+}
+.catLandingTitle {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 4.5vw, 36px); color: var(--dark); line-height: 1.25; margin-bottom: 10px;
+}
+.catLandingIntro { color: var(--mid); font-size: 15px; line-height: 1.6; margin-bottom: 18px; }
+.catLandingPromises { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+.catLandingCta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.btnZalo {
+  display: inline-block; background: #0068ff; color: #fff;
+  padding: 13px 32px; border-radius: 28px; font-size: 15px; font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0,104,255,.35); transition: transform .2s;
+}
+.btnZalo:hover { transform: translateY(-2px); }
+.catFaq { max-width: 800px; margin: 0 auto; padding: 32px 20px 48px; }
+.catFaqItem {
+  background: var(--white); border: 1px solid var(--light); border-radius: var(--radius);
+  padding: 14px 18px; margin-top: 10px;
+}
+.catFaqItem summary { cursor: pointer; font-weight: 600; color: var(--dark); }
+.catFaqItem p { margin-top: 10px; color: var(--mid); line-height: 1.6; }
+@media (max-width: 600px) {
+  .catLandingCta a { width: 100%; text-align: center; }
+}
