@@ -1,3 +1,4 @@
+import { colorsOf } from "./productColors";
 // src/data/products.ts
 
 export interface Product {
@@ -376,6 +377,43 @@ const newBasketSlugs = ["gio-hoa-nang-vang", "gio-hoa-vang-diu-ngot", "gio-hoa-h
 const newBasketProducts: Product[] = boSpThemProducts.filter((p) => newBasketSlugs.includes(p.slug));
 const newBouquetProducts: Product[] = newProducts.filter((p) => !newBasketSlugs.includes(p.slug) && newestSlugs.includes(p.slug));
 
+// Xếp xen kẽ màu: các mẫu liền nhau không cùng tông màu chính (giữ nguyên thứ tự ưu tiên trong từng màu).
+// "avoid" = màu của mẫu đứng ngay trước (để nối các nhóm với nhau mà vẫn xen kẽ).
+const interleaveByColor = (items: Product[], avoid = ""): Product[] => {
+  const groups = new Map<string, Product[]>();
+  items.forEach((p) => {
+    const c = colorsOf(p.slug)[0] ?? "none";
+    if (!groups.has(c)) groups.set(c, []);
+    groups.get(c)!.push(p);
+  });
+  const out: Product[] = [];
+  let last = avoid;
+  while (out.length < items.length) {
+    const left = [...groups.entries()].filter(([, a]) => a.length);
+    const pick = left.filter(([c]) => c !== last).sort((a, b) => b[1].length - a[1].length)[0] ?? left[0];
+    out.push(pick[1].shift()!);
+    last = pick[0];
+  }
+  return out;
+};
+// Nối nhiều nhóm theo thứ tự ưu tiên: nhóm đứng trước nằm trên, mỗi nhóm xen kẽ màu.
+const chainByColor = (tiers: Product[][]): Product[] => {
+  const out: Product[] = [];
+  tiers.forEach((t) => {
+    const last = out.length ? colorsOf(out[out.length - 1].slug)[0] ?? "" : "";
+    out.push(...interleaveByColor(t, last));
+  });
+  return out;
+};
+const isBasket = (p: Product) => p.image.startsWith("/products/gio/");
+const extraBaskets: Product[] = boSpThemProducts.filter((p) => ["gio-hong-phan-ngot-ngao", "gio-hong-tim-mong-mo"].includes(p.slug));
+// Giỏ khai trương: giỏ mới nhất (07/12) -> giỏ thêm sau -> giỏ cũ; kệ hoa để cuối.
+const openingOrdered: Product[] = [
+  ...chainByColor([newBasketProducts, openingSpThemProducts.filter(isBasket), openingProducts.filter(isBasket)]),
+  ...openingAll.filter((p) => !isBasket(p)),
+];
+const gioOrdered: Product[] = chainByColor([newBasketProducts, extraBaskets, openingSpThemProducts.filter(isBasket), openingProducts.filter(isBasket)]);
+
 export const products = {
   sale: saleProducts,
   popular: popularProducts,
@@ -383,9 +421,9 @@ export const products = {
   birthday: birthdayProducts,
   birthdayCheap: cheapBirthdayProducts,
   womenDay: womenDayProducts,
-  opening: openingAll,
+  opening: openingOrdered,
   // Giỏ hoa: mẫu giỏ mới nằm đầu danh sách
-  gio: [...newBasketProducts, ...gioProducts, ...boSpThemProducts.filter((p) => ["gio-hong-phan-ngot-ngao", "gio-hong-tim-mong-mo"].includes(p.slug))],
+  gio: gioOrdered,
   ke: keProducts,
   funeral: [...funeralProducts, ...funeralSpThemProducts],
   graduation: graduationProducts,
