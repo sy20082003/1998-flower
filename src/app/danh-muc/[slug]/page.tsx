@@ -100,7 +100,25 @@ export default function CategoryPage({ params }: Props) {
         </section>
       )}
 
-      {categoryProducts.length > 0 ? (
+      {category.slug === "hoa-khai-truong" ? (
+        // Hoa Khai Trương: tách 2 mục — Kệ hoa ở trên, Giỏ hoa ở dưới
+        <>
+          <ProductSection
+            key="ke-khai-truong"
+            title="Kệ Hoa Khai Trương"
+            subtitle="Kệ hoa chúc mừng khai trương sang trọng, giao tận nơi"
+            products={products.openingKe}
+            filterable
+          />
+          <ProductSection
+            key="gio-khai-truong"
+            title="Giỏ Hoa Khai Trương"
+            subtitle="Giỏ hoa để bàn, quầy lễ tân và quà chúc mừng khai trương"
+            products={products.openingGio}
+            filterable
+          />
+        </>
+      ) : categoryProducts.length > 0 ? (
         <ProductSection
           key={category.slug}
           title={category.title}

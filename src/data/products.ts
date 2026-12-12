@@ -407,11 +407,11 @@ const chainByColor = (tiers: Product[][]): Product[] => {
 };
 const isBasket = (p: Product) => p.image.startsWith("/products/gio/");
 const extraBaskets: Product[] = boSpThemProducts.filter((p) => ["gio-hong-phan-ngot-ngao", "gio-hong-tim-mong-mo"].includes(p.slug));
-// Giỏ khai trương: giỏ mới nhất (07/12) -> giỏ thêm sau -> giỏ cũ; kệ hoa để cuối.
-const openingOrdered: Product[] = [
-  ...chainByColor([newBasketProducts, openingSpThemProducts.filter(isBasket), openingProducts.filter(isBasket)]),
-  ...openingAll.filter((p) => !isBasket(p)),
-];
+// Giỏ khai trương: giỏ mới nhất (07/12) -> giỏ thêm sau -> giỏ cũ (xen kẽ màu).
+const openingGio: Product[] = chainByColor([newBasketProducts, openingSpThemProducts.filter(isBasket), openingProducts.filter(isBasket)]);
+const openingKe: Product[] = openingAll.filter((p) => !isBasket(p));
+// Hoa khai trương: KỆ nằm trên, GIỎ nằm dưới (trang danh mục tách thành 2 mục riêng).
+const openingOrdered: Product[] = [...openingKe, ...openingGio];
 const gioOrdered: Product[] = chainByColor([newBasketProducts, extraBaskets, openingSpThemProducts.filter(isBasket), openingProducts.filter(isBasket)]);
 
 export const products = {
@@ -422,6 +422,8 @@ export const products = {
   birthdayCheap: cheapBirthdayProducts,
   womenDay: womenDayProducts,
   opening: openingOrdered,
+  openingKe,
+  openingGio,
   // Giỏ hoa: mẫu giỏ mới nằm đầu danh sách
   gio: gioOrdered,
   ke: keProducts,
