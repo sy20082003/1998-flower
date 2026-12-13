@@ -8,6 +8,11 @@ const nextConfig = {
         source: '/donhang/:path*',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
       },
+      {
+        // Thiệp QR là thiệp riêng của khách, trang quản lý thiệp là nội bộ
+        source: '/:path(thiep|quan-ly-thiep)/:rest*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
+      },
     ];
   },
 };

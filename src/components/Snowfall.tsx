@@ -7,6 +7,8 @@ import { products } from "@/data/products";
 const FUNERAL_SLUGS = new Set(products.funeral.map((p) => p.slug));
 const noSnowPath = (path: string) =>
   path.startsWith("/danh-muc/hoa-tang-le") ||
+  path.startsWith("/thiep/") || // trang thiệp QR có pháo giấy riêng
+  path.startsWith("/quan-ly-thiep") ||
   (path.startsWith("/san-pham/") && FUNERAL_SLUGS.has(path.slice("/san-pham/".length).replace(/\/$/, "")));
 
 // Hiệu ứng tuyết rơi nhẹ (Giáng sinh).
