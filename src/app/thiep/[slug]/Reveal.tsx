@@ -3,24 +3,26 @@
 import '../thiep.css';
 import { useEffect, useState } from 'react';
 
-const PALETTE = ['#f9a8c9', '#ffd36e', '#d4607a', '#ffffff', '#ff8fab', '#b9f6ca', '#f9e8ec'];
+// Màu cánh hoa: trắng, hồng phấn, hồng đào, kem
+const PETAL_COLORS = ['#ffffff', '#fff1f4', '#fde2ea', '#f9c9d7', '#f5b3c6', '#fff5ea'];
 
-type Piece = { left: number; delay: number; dur: number; color: string; dx: number; rot: number };
+type Petal = { left: number; delay: number; dur: number; size: number; color: string; dx: number; rot: number };
 
-function makeConfetti(n = 70): Piece[] {
+function makePetals(n = 46): Petal[] {
   return Array.from({ length: n }, () => ({
     left: Math.random() * 100,
-    delay: Math.random() * 0.8,
-    dur: 2.6 + Math.random() * 2.2,
-    color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
-    dx: (Math.random() - 0.5) * 240,
-    rot: (Math.random() - 0.5) * 1080,
+    delay: Math.random() * 4,
+    dur: 6 + Math.random() * 4,
+    size: 12 + Math.random() * 12,
+    color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)],
+    dx: (Math.random() - 0.5) * 220,
+    rot: (Math.random() - 0.5) * 720,
   }));
 }
 
 export default function Reveal({ title, message, imageUrl }: { title: string; message: string; imageUrl: string }) {
   const [stage, setStage] = useState<'closed' | 'opening' | 'open'>('closed');
-  const [confetti, setConfetti] = useState<Piece[]>([]);
+  const [petals, setPetals] = useState<Petal[]>([]);
   const [saving, setSaving] = useState(false);
 
   // Tải sẵn ảnh trong lúc khách còn nhìn phong bì
@@ -34,7 +36,7 @@ export default function Reveal({ title, message, imageUrl }: { title: string; me
     setStage('opening');
     setTimeout(() => {
       setStage('open');
-      setConfetti(makeConfetti());
+      setPetals(makePetals());
     }, 750);
   }
 
@@ -73,7 +75,6 @@ export default function Reveal({ title, message, imageUrl }: { title: string; me
           >
             <span className="body" />
             <span className="flap" />
-            <span className="seal">♥</span>
           </button>
           <span className="tap">Chạm vào phong bì để mở</span>
         </div>
@@ -85,7 +86,7 @@ export default function Reveal({ title, message, imageUrl }: { title: string; me
             <button className="btn primary" onClick={save} disabled={saving}>
               {saving ? 'Đang lưu…' : 'Lưu thiệp về máy'}
             </button>
-            <button className="btn" onClick={() => { setConfetti([]); setStage('closed'); }}>Mở lại</button>
+            <button className="btn" onClick={() => { setPetals([]); setStage('closed'); }}>Mở lại</button>
           </div>
           <small>Hoặc nhấn giữ vào ảnh để lưu</small>
           <a className="tq-brand" href="/">
@@ -95,14 +96,16 @@ export default function Reveal({ title, message, imageUrl }: { title: string; me
         </div>
       )}
 
-      {confetti.length > 0 && (
-        <div className="confetti" aria-hidden="true">
-          {confetti.map((p, i) => (
+      {petals.length > 0 && (
+        <div className="petals" aria-hidden="true">
+          {petals.map((p, i) => (
             <i
               key={i}
               style={{
                 left: `${p.left}%`,
-                background: p.color,
+                width: `${p.size}px`,
+                height: `${p.size * 0.8}px`,
+                background: `radial-gradient(circle at 30% 30%, #ffffff, ${p.color})`,
                 animationDuration: `${p.dur}s`,
                 animationDelay: `${p.delay}s`,
                 ['--dx' as string]: `${p.dx}px`,

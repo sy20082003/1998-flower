@@ -120,31 +120,25 @@ label.lbl { display: block; font-size: 14px; font-weight: 600; margin: 14px 0 6p
   border: 0; padding: 0; background: none; perspective: 900px;
   animation: float 3.2s ease-in-out infinite;
 }
+/* Phong bì trắng, không dấu niêm phong */
 .envelope .body {
   position: absolute; inset: 0; border-radius: 10px;
-  background: linear-gradient(160deg, #fff6f9, #f6d6e5);
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .6);
+  background: linear-gradient(160deg, #ffffff, #f1eeea);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(0, 0, 0, .04);
 }
 .envelope .body::before, .envelope .body::after {
   content: ''; position: absolute; bottom: 0; width: 50%; height: 100%;
-  background: linear-gradient(0deg, #f3c9dc, #f9e1ec);
+  background: linear-gradient(0deg, #ebe6e0, #f8f6f3);
 }
 .envelope .body::before { left: 0; clip-path: polygon(0 0, 100% 100%, 0 100%); border-bottom-left-radius: 10px; }
 .envelope .body::after { right: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); border-bottom-right-radius: 10px; }
 .envelope .flap {
   position: absolute; left: 0; right: 0; top: 0; height: 58%; z-index: 3;
-  background: linear-gradient(180deg, #f9e1ec, #efbcd3);
+  background: linear-gradient(180deg, #ffffff, #e7e1da);
   clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .7s ease;
-}
-.envelope .seal {
-  position: absolute; left: 50%; top: 58%; z-index: 4; width: 54px; height: 54px; margin: -27px 0 0 -27px;
-  border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f06a9f, #b8235f);
-  box-shadow: 0 6px 14px rgba(120, 10, 50, .45); display: grid; place-items: center;
-  font-family: 'Playfair Display', Georgia, serif; font-size: 26px; color: #ffe6f0; transition: opacity .3s;
 }
 .envelope.opening { animation: none; }
 .envelope.opening .flap { transform: rotateX(180deg); }
-.envelope.opening .seal { opacity: 0; }
 .tap { font-size: 15px; letter-spacing: .02em; opacity: .9; animation: pulse 1.8s ease-in-out infinite; }
 
 .card-view { display: grid; justify-items: center; gap: 18px; animation: rise .9s cubic-bezier(.2, .8, .2, 1) both; }
@@ -158,10 +152,14 @@ label.lbl { display: block; font-size: 14px; font-weight: 600; margin: 14px 0 6p
 .card-view .btn.primary { background: #fff; color: #241a2b; border-color: #fff; }
 .card-view small { opacity: .6; font-size: 13px; }
 
-.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
-.confetti i {
-  position: absolute; top: -20px; width: 9px; height: 14px; border-radius: 2px; opacity: .95;
-  animation: fall linear forwards;
+/* Cánh hoa rơi khi mở thiệp: vừa rơi vừa đung đưa, xoay lật nhẹ */
+.petals { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+.petals i {
+  position: absolute; top: -40px; display: block;
+  border-radius: 150% 0 150% 0;
+  box-shadow: inset -2px -2px 4px rgba(190, 80, 110, .18);
+  opacity: 0;
+  animation: petal ease-in-out forwards;
 }
 
 .notfound { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 24px; background: #22161c; color: #fff; }
@@ -170,7 +168,15 @@ label.lbl { display: block; font-size: 14px; font-weight: 600; margin: 14px 0 6p
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-10px) rotate(1deg); } }
 @keyframes pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 @keyframes rise { from { opacity: 0; transform: translateY(40px) scale(.92); } to { opacity: 1; transform: none; } }
-@keyframes fall { to { transform: translate3d(var(--dx), 110vh, 0) rotate(var(--rot)); } }
+@keyframes petal {
+  0%   { opacity: 0;   transform: translate3d(0, 0, 0) rotate(0deg) rotateY(0deg); }
+  8%   { opacity: .95; }
+  25%  { transform: translate3d(calc(var(--dx) * .55), 28vh, 0) rotate(calc(var(--rot) * .25)) rotateY(140deg); }
+  50%  { transform: translate3d(calc(var(--dx) * -.15), 56vh, 0) rotate(calc(var(--rot) * .5)) rotateY(20deg); }
+  75%  { transform: translate3d(calc(var(--dx) * .7), 84vh, 0) rotate(calc(var(--rot) * .75)) rotateY(160deg); }
+  90%  { opacity: .9; }
+  100% { opacity: 0;   transform: translate3d(var(--dx), 112vh, 0) rotate(var(--rot)) rotateY(40deg); }
+}
 
 /* Logo shop dưới tấm thiệp */
 .tq-brand { display: grid; justify-items: center; gap: 4px; margin-top: 8px; opacity: .85; font-size: 13px; color: #fff; }
