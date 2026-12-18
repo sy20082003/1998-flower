@@ -69,6 +69,17 @@ export default function ProductPage({ params }: Props) {
       availability: "https://schema.org/InStock",
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@type": "Florist", name: SITE.fullName },
+      // Miễn phí giao hoa trong TP.HCM, giao trong ngày
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "VND" },
+        shippingDestination: { "@type": "DefinedRegion", addressCountry: "VN" },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
+          transitTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
+        },
+      },
     },
   };
   const breadcrumbLd = {
