@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Product } from "@/data/products";
 import OrderModal from "./OrderModal";
+import OrderForm from "./OrderForm";
 
 export default function ProductDetailClient({ product }: { product: Product }) {
   const [showModal, setShowModal] = useState(false);
@@ -57,6 +58,8 @@ export default function ProductDetailClient({ product }: { product: Product }) {
             {product.old && <span className="detailPriceOld">{product.old}</span>}
           </div>
 
+          <div className="detailStock">✅ Còn hàng · Đặt online, giao trong 60 phút</div>
+
           <div className="detailBadges">
             <span className="detailBadge">🚚 Giao trong 60 phút</span>
             <span className="detailBadge">🌸 Hoa tươi trong ngày</span>
@@ -73,13 +76,19 @@ export default function ProductDetailClient({ product }: { product: Product }) {
             gửi khách trước khi giao theo yêu cầu.</strong>
           </p>
 
-          <button className="productDetailCta" onClick={() => setShowModal(true)}>
-            💬 Đặt Ngay - Zalo 0976 848 744
-          </button>
+          {/* Nút mua chính: kéo xuống form đặt hàng ngay trên trang (Google yêu cầu khách mua được trên web) */}
+          <div className="detailCtas">
+            <a href="#dat-hang" className="productDetailCta">🛒 Đặt hàng ngay</a>
+            <button type="button" className="detailZaloBtn" onClick={() => setShowModal(true)}>
+              💬 Hoặc nhắn Zalo 0976 848 744
+            </button>
+          </div>
           <p style={{ fontSize: 12, color: "#aaa", marginTop: 8 }}>
             📌 Lưu ý: Do hoa tươi theo mùa và tình trạng nhập mỗi ngày,
             sản phẩm thực tế có thể <strong>giống mẫu khoảng 90%</strong>. Shop cam kết phối hoa <strong>đúng tone màu, kiểu dáng và tổng thể thiết kế như hình</strong>, đảm bảo thành phẩm đẹp và hài hòa nhất khi giao đến khách hàng. 💐
           </p>
+
+          <OrderForm product={product} />
         </div>
       </div>
 

@@ -32,8 +32,12 @@ export default function ProductCard({ product }: { product: Product }) {
             <span className="priceCurrent">{product.price}</span>
             {product.old && <span className="priceOld">{product.old}</span>}
           </div>
-          <button className="btnOrder" onClick={() => setShowModal(true)}>
+          {/* Mở trang sản phẩm ngay tại form đặt hàng */}
+          <Link href={`/san-pham/${product.slug}#dat-hang`} className="btnOrder">
             ĐẶT HÀNG
+          </Link>
+          <button type="button" className="btnZaloSmall" onClick={() => setShowModal(true)}>
+            💬 Zalo
           </button>
         </div>
       </div>
