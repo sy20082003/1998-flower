@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Product } from "@/data/products";
@@ -8,6 +8,18 @@ import OrderForm from "./OrderForm";
 
 export default function ProductDetailClient({ product }: { product: Product }) {
   const [showModal, setShowModal] = useState(false);
+  // Form đặt hàng thu gọn: chỉ xổ ra khi khách bấm "Đặt hàng ngay" (hoặc vào từ nút ĐẶT HÀNG ở thẻ sản phẩm: link có #dat-hang)
+  const [orderOpen, setOrderOpen] = useState(false);
+  const openOrder = () => setOrderOpen(true);
+
+  useEffect(() => {
+    if (window.location.hash === "#dat-hang") setOrderOpen(true);
+  }, []);
+  useEffect(() => {
+    if (!orderOpen) return;
+    const t = window.setTimeout(() => document.getElementById("dat-hang")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+    return () => window.clearTimeout(t);
+  }, [orderOpen]);
 
   return (
     <>
@@ -58,7 +70,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
             {product.old && <span className="detailPriceOld">{product.old}</span>}
           </div>
 
-          <div className="detailStock">✅ Còn hàng · Đặt online, giao trong 60 phút</div>
+          <div className="detailStock">✅ Đặt online, giao trong 60 phút</div>
 
           <div className="detailBadges">
             <span className="detailBadge">🚚 Giao trong 60 phút</span>
@@ -78,7 +90,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
 
           {/* Nút mua chính: kéo xuống form đặt hàng ngay trên trang (Google yêu cầu khách mua được trên web) */}
           <div className="detailCtas">
-            <a href="#dat-hang" className="productDetailCta">🛒 Đặt hàng ngay</a>
+            <a href="#dat-hang" className="productDetailCta" onClick={(e) => { e.preventDefault(); openOrder(); }}>🛒 Đặt hàng ngay</a>
             <button type="button" className="detailZaloBtn" onClick={() => setShowModal(true)}>
               💬 Hoặc nhắn Zalo 0976 848 744
             </button>
@@ -88,7 +100,9 @@ export default function ProductDetailClient({ product }: { product: Product }) {
             sản phẩm thực tế có thể <strong>giống mẫu khoảng 90%</strong>. Shop cam kết phối hoa <strong>đúng tone màu, kiểu dáng và tổng thể thiết kế như hình</strong>, đảm bảo thành phẩm đẹp và hài hòa nhất khi giao đến khách hàng. 💐
           </p>
 
-          <OrderForm product={product} />
+          <div hidden={!orderOpen}>
+            <OrderForm product={product} />
+          </div>
         </div>
       </div>
 

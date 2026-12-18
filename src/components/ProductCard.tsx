@@ -1,13 +1,9 @@
 "use client";
-import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Product } from "@/data/products";
-import OrderModal from "./OrderModal";
 
 export default function ProductCard({ product }: { product: Product }) {
-  const [showModal, setShowModal] = useState(false);
-
   return (
     <>
       <div className="productCard">
@@ -36,15 +32,8 @@ export default function ProductCard({ product }: { product: Product }) {
           <Link href={`/san-pham/${product.slug}#dat-hang`} className="btnOrder">
             ĐẶT HÀNG
           </Link>
-          <button type="button" className="btnZaloSmall" onClick={() => setShowModal(true)}>
-            💬 Zalo
-          </button>
         </div>
       </div>
-
-      {showModal && (
-        <OrderModal productName={product.name} slug={product.slug} price={product.price} image={product.image} onClose={() => setShowModal(false)} />
-      )}
     </>
   );
 }
