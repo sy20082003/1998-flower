@@ -44,9 +44,9 @@ function fileName(s: string) {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '') || 'thiep';
 }
 
-/** QR kèm khung trắng, tên thiệp và dòng "Quét mã để mở thiệp" — để in lên thiệp giấy / hộp hoa. */
+/** QR kèm khung trắng, tên thiệp và dòng "Quét mã để mở bất ngờ !" — để in lên thiệp giấy / hộp hoa. */
 async function framedQR(url: string, title: string, color: string) {
-  const W = 1200, H = 1440;
+  const W = 1200, H = 1370;
   const c = document.createElement('canvas');
   c.width = W;
   c.height = H;
@@ -65,10 +65,7 @@ async function framedQR(url: string, title: string, color: string) {
   x.fillText(t, W / 2, 1210);
   x.fillStyle = '#6f6477';
   x.font = '400 42px "Be Vietnam Pro", system-ui, sans-serif';
-  x.fillText('Quét mã để mở thiệp', W / 2, 1300);
-  x.fillStyle = '#d4607a';
-  x.font = '600 34px "Be Vietnam Pro", system-ui, sans-serif';
-  x.fillText('1998 Flower · shophoa1998flower.com', W / 2, 1380);
+  x.fillText('Quét mã để mở bất ngờ !', W / 2, 1300);
   return c.toDataURL('image/png');
 }
 
