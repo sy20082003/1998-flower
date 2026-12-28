@@ -5,9 +5,11 @@ import Image from "next/image";
 import { Product } from "@/data/products";
 import OrderModal from "./OrderModal";
 import OrderForm from "./OrderForm";
+import ImageZoom from "./ImageZoom";
 
 export default function ProductDetailClient({ product }: { product: Product }) {
   const [showModal, setShowModal] = useState(false);
+  const [zoom, setZoom] = useState(false); // đang xem ảnh lớn
   // Form đặt hàng thu gọn: chỉ xổ ra khi khách bấm "Đặt hàng ngay" (hoặc vào từ nút ĐẶT HÀNG ở thẻ sản phẩm: link có #dat-hang)
   const [orderOpen, setOrderOpen] = useState(false);
   const openOrder = () => setOrderOpen(true);
@@ -37,6 +39,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
           {/* Ảnh sản phẩm: tải ưu tiên vì là ảnh lớn đầu trang (giúp điểm tốc độ LCP) */}
           {product.image && (
             <div className="product-detail-image" style={{ textAlign: "center", marginBottom: "20px" }}>
+              <button type="button" className="zoomOpen" onClick={() => setZoom(true)} aria-label={`Xem ảnh lớn ${product.name}`}>
               <Image
                 src={product.image}
                 alt={product.name}
@@ -53,6 +56,12 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                   boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
                 }}
               />
+              <span className="zoomHint" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.500 4.500M11 8.500v5M8.500 11h5" /></svg>
+                Xem ảnh lớn
+              </span>
+              </button>
+              {zoom && <ImageZoom src={product.image} alt={product.name} onClose={() => setZoom(false)} />}
             </div>
           )}
         </div>
