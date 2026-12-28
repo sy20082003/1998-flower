@@ -59,9 +59,22 @@ export default function Footer() {
       {/* Sticky hotline buttons */}
       <div className="stickyHotline">
         <ChatBubble />
-        <a href="https://zalo.me/0976848744" className="hotlineBtn zaloBtn" target="_blank" rel="noreferrer">Zalo</a>
-        <a href="https://www.facebook.com/hoatuoi1998flower" className="hotlineBtn zaloBtn" target="_blank" rel="noreferrer">Facebook</a>
-        <a href="tel:0976848744" className="hotlineBtn">Hotline 0976 848 744</a>
+        <a href="https://zalo.me/0976848744" className="floatBtn floatZalo" target="_blank" rel="noreferrer" aria-label="Nhắn Zalo cho shop">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/icons/zalo.png" alt="" width={40} height={40} />
+          <span className="floatTip" aria-hidden="true">Zalo: 0976 848 744</span>
+        </a>
+        <a href="https://www.facebook.com/hoatuoi1998flower" className="floatBtn floatFb" target="_blank" rel="noreferrer" aria-label="Facebook của shop">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/icons/facebook.png" alt="" width={52} height={52} />
+          <span className="floatTip" aria-hidden="true">facebook.com/hoatuoi1998flower</span>
+        </a>
+        <a href="tel:0976848744" className="floatBtn floatCall" aria-label="Gọi hotline 0976 848 744">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+            <path d="M6.6 2.5c.5-.2 1.1 0 1.4.5l1.9 3.3c.3.5.2 1.1-.2 1.5L8.2 9.4c1.2 2.8 3.5 5.100 6.400 6.400l1.500-1.500c.4-.4 1-.5 1.500-.2l3.300 1.900c.5.3.7.9.5 1.400l-1 2.900c-.2.7-.9 1.200-1.600 1.200C10.300 21.500 2.500 13.700 2.500 5.200c0-.700.500-1.400 1.200-1.600z" />
+          </svg>
+          <span className="floatTip" aria-hidden="true">Gọi: 0976 848 744</span>
+        </a>
       </div>
     </>
   );
