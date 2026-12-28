@@ -1044,5 +1044,15 @@ a { text-decoration: none; color: inherit; }
 .orderSuccess a { color: var(--pink); }
 .orderSuccess .productDetailCta { color: #fff; }
 .orderSuccessIcon { font-size: 56px; }
+.orderPayHint { font-size: 13px; color: #666; margin: 6px 0 0; }
+.transferBox { background: #fff; border: 1px solid #f3d9df; border-radius: 10px; padding: 18px 14px; display: flex; flex-direction: column; gap: 8px; }
+.transferBox h2 { font-size: 20px; color: var(--green); }
+.transferBox img { width: 260px; height: 260px; max-width: 100%; margin: 0 auto; }
+.transferSave { align-self: center; padding: 10px 20px; border: 1px solid var(--pink); border-radius: 8px; font-weight: 600; }
+.transferHint { font-size: 13px; color: #666; line-height: 1.5; }
+.transferRow { display: flex; align-items: center; gap: 10px; text-align: left; border-top: 1px solid #f6e6ea; padding-top: 8px; min-height: 44px; }
+.transferRow span { flex: 0 0 104px; font-size: 14px; color: #666; }
+.transferRow b { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.transferRow button { flex: none; min-height: 36px; padding: 0 12px; border: 1px solid #e5c3cb; border-radius: 6px; background: #fff; color: var(--pink); cursor: pointer; font-size: 13px; }
 .orderSuccessBox { background: #fff; border: 1px solid #f3d9df; border-radius: 10px; padding: 14px; line-height: 1.8; }
 @media (max-width: 640px) { .orderGrid { grid-template-columns: 1fr; } .orderTotal { margin-left: 0; } }

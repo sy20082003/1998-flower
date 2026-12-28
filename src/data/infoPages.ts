@@ -77,7 +77,7 @@ export const INFO_PAGES: InfoPage[] = [
       {
         heading: "Thời gian giao hàng",
         paragraphs: [
-          "Đơn hàng được giao trong 60 phút kể từ khi shop xác nhận đơn và nhận thanh toán.",
+          "Đơn hàng được giao trong 60 phút kể từ khi shop xác nhận đơn (với đơn chuyển khoản: kể từ khi shop nhận được tiền).",
           "Nếu cần nhận hoa đúng giờ (ví dụ đúng lúc tiệc sinh nhật, lễ khai trương, lễ viếng), bạn báo giờ muốn nhận khi đặt hàng. Vào dịp lễ, Tết, đơn hàng nhiều, bạn nên đặt sớm hơn để shop sắp xếp kịp. Nếu có thay đổi về thời gian, shop sẽ báo bạn trước khi chốt đơn.",
         ],
       },
@@ -85,7 +85,7 @@ export const INFO_PAGES: InfoPage[] = [
         heading: "Quy trình giao hoa",
         bullets: [
           "Bạn chọn mẫu, gửi địa chỉ, giờ nhận và lời chúc qua điện thoại, Zalo hoặc Facebook.",
-          "Shop xác nhận đơn, bạn thanh toán chuyển khoản.",
+          "Shop xác nhận đơn. Bạn chuyển khoản trước hoặc trả tiền mặt khi nhận hoa (COD).",
           "Shop cắm hoa và gửi ảnh thực tế để bạn duyệt.",
           "Shop giao hoa tận nơi và báo lại khi người nhận đã nhận hoa.",
         ],
@@ -108,7 +108,7 @@ export const INFO_PAGES: InfoPage[] = [
       { heading: "Đặt hoa như thế nào?", paragraphs: ["Bạn chọn mẫu trên website rồi gọi hoặc nhắn Zalo 0976 848 744, gửi tên mẫu, địa chỉ, giờ nhận và lời chúc. Shop sẽ xác nhận và báo giá cuối cùng."] },
       { heading: "Bao lâu thì nhận được hoa?", paragraphs: ["Shop giao trong 60 phút sau khi xác nhận đơn. Nếu cần hoa đúng giờ, bạn báo giờ muốn nhận khi đặt."] },
       { heading: "Có mất phí giao hàng không?", paragraphs: ["Không. Shop freeship toàn TP.HCM, bạn chỉ trả tiền hoa."] },
-      { heading: "Thanh toán bằng cách nào?", paragraphs: ["Shop nhận thanh toán chuyển khoản. Bạn nhắn Zalo để nhận thông tin tài khoản khi chốt đơn."] },
+      { heading: "Thanh toán bằng cách nào?", paragraphs: ["Shop nhận tiền mặt khi giao hoa (COD) và chuyển khoản. Bạn chọn cách thanh toán khi đặt hàng trên website."] },
       { heading: "Hoa nhận được có giống ảnh trên web không?", paragraphs: ["Shop cắm theo mẫu bạn chọn và gửi ảnh hoa thực tế để bạn duyệt trước khi giao. Do hoa tươi theo mùa, một số loại hoa có thể được thay bằng loại tương đương về màu sắc và giá trị; shop sẽ báo bạn trước."] },
       { heading: "Có ghi thiệp, băng chữ theo yêu cầu không?", paragraphs: ["Có. Mỗi đơn hoa được tặng kèm thiệp và banner ghi lời chúc hoặc lời chia buồn theo nội dung bạn gửi."] },
     ],

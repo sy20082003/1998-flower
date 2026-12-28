@@ -15,17 +15,19 @@ export default function OrdersBoard({ initial }: { initial: WebOrder[] }) {
   const [filter, setFilter] = useState<'all' | OrderStatus>('new');
   const [busy, setBusy] = useState('');
 
-  async function setStatus(id: string, status: OrderStatus) {
+  async function update(id: string, patch: { status?: OrderStatus; paid?: boolean }) {
     setBusy(id);
     const res = await fetch(`/api/dat-hang/${id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status }),
+      body: JSON.stringify(patch),
     });
     setBusy('');
-    if (res.ok) setOrders((list) => list.map((o) => (o.id === id ? { ...o, status } : o)));
+    if (res.ok) setOrders((list) => list.map((o) => (o.id === id ? { ...o, ...patch } : o)));
     else alert('Chưa cập nhật được, thử lại nhé');
   }
+
+  const setStatus = (id: string, status: OrderStatus) => update(id, { status });
 
   async function remove(id: string) {
     if (!confirm(`Xoá hẳn đơn ${id}? Không khôi phục được.`)) return;
@@ -72,9 +74,19 @@ export default function OrdersBoard({ initial }: { initial: WebOrder[] }) {
           <div>🕒 {o.deliveryTime}</div>
           {o.cardMessage && <div>💌 Thiệp: {o.cardMessage}</div>}
           {o.note && <div>📝 {o.note}</div>}
-          <div>💳 {PAY[o.payMethod] || o.payMethod}</div>
+          <div>
+            💳 {PAY[o.payMethod] || o.payMethod}
+            {o.payMethod === 'transfer' && (
+              <> · <b style={{ color: o.paid ? '#2e7d32' : '#c62828' }}>{o.paid ? 'Đã nhận tiền' : 'Chưa nhận tiền'}</b> · Nội dung: {o.id.replace('-', '')}</>
+            )}
+          </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
             <a className="btn" href={`https://zalo.me/${tel(o.customerPhone).replace(/^\+?84/, '0')}`} target="_blank" rel="noopener noreferrer">Zalo khách</a>
+            {o.payMethod === 'transfer' && (
+              <button className="btn" disabled={busy === o.id} onClick={() => update(o.id, { paid: !o.paid })}>
+                {o.paid ? 'Bỏ đã nhận tiền' : 'Đã nhận tiền'}
+              </button>
+            )}
             {o.status !== 'done' && <button className="btn primary" disabled={busy === o.id} onClick={() => setStatus(o.id, 'done')}>Đã xử lý</button>}
             {o.status !== 'new' && <button className="btn" disabled={busy === o.id} onClick={() => setStatus(o.id, 'new')}>Về mới</button>}
             {o.status !== 'cancel' && <button className="btn" disabled={busy === o.id} onClick={() => setStatus(o.id, 'cancel')}>Huỷ</button>}

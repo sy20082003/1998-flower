@@ -138,13 +138,18 @@ export default function OrderForm({ product }: { product: Product }) {
         <div className="orderChoices">
           <label className={pay === "cod" ? "on" : ""}>
             <input type="radio" name="pay" checked={pay === "cod"} onChange={() => setPay("cod")} />
-            Tiền mặt khi nhận
+            Tiền mặt khi nhận (COD)
           </label>
           <label className={pay === "transfer" ? "on" : ""}>
             <input type="radio" name="pay" checked={pay === "transfer"} onChange={() => setPay("transfer")} />
-            Chuyển khoản
+            Chuyển khoản QR
           </label>
         </div>
+        <p className="orderPayHint">
+          {pay === "cod"
+            ? "Người nhận hoa trả tiền mặt cho shipper. Nếu bạn đặt tặng người khác, nên chọn chuyển khoản."
+            : "Sau khi bấm đặt hàng, thông tin chuyển khoản sẽ được gửi cho bạn kèm mã đơn."}
+        </p>
       </div>
 
       {/* Ô ẩn chống spam: người thật không thấy, không điền */}
