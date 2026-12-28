@@ -45,9 +45,30 @@ export default function TransferBox({ qr, bankName, account, holder, amount, mem
 
   return (
     <section className="transferBox">
-      <h2>Quét mã để chuyển khoản</h2>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={qr} alt={`Mã QR chuyển khoản ${bankName}`} width={260} height={260} />
+      <div className="transferHead">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logoweb.png" alt="Shop Hoa Tươi 1998 Flower" />
+      </div>
+      <h2>Quét mã để thanh toán</h2>
+      <div className="transferQr">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={qr} alt={`Mã VietQR chuyển khoản ${bankName}`} width={260} height={260} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="transferQrIcon" src="/payment/vietqr-icon.png" alt="" />
+      </div>
+      <div className="transferBrands">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/payment/vietqr.png" alt="VietQR" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/payment/napas.png" alt="Napas" />
+        {bankName === "ACB" ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="transferBank" src="/payment/acb.png" alt="ACB" />
+        ) : (
+          <b>{bankName}</b>
+        )}
+      </div>
+      <p className="transferHint">Mã chuẩn VietQR, quét được bằng app ngân hàng tại Việt Nam.</p>
       <a className="transferSave" href={qr} download={`QR-${memo}.png`}>Lưu ảnh QR</a>
       <p className="transferHint">
         Đang dùng điện thoại? Lưu hoặc chụp màn hình mã này, rồi mở app ngân hàng và chọn quét QR từ ảnh.

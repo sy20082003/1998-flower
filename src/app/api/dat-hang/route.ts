@@ -33,7 +33,8 @@ export async function POST(req: Request) {
   const quantity = Math.min(20, Math.max(1, Math.floor(Number(body.quantity) || 1)));
   // Giá luôn lấy từ dữ liệu website, không tin giá gửi lên từ trình duyệt
   const unit = priceNumber(product.price);
-  const payMethod: PayMethod = body.payMethod === 'transfer' ? 'transfer' : 'cod';
+  // Shop chỉ nhận chuyển khoản (đã bỏ COD). Đơn COD cũ vẫn xem được ở /quan-ly-don
+  const payMethod: PayMethod = 'transfer';
 
   const order: WebOrder = {
     id: newOrderId(),

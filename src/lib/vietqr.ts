@@ -83,4 +83,4 @@ export function vietQrPayload(bank: Pick<BankInfo, 'bin' | 'account'>, amount: n
 }
 
 export const vietQrImage = (bank: BankInfo, amount: number, memo: string) =>
-  QRCode.toDataURL(vietQrPayload(bank, amount, memo), { width: 600, margin: 3, errorCorrectionLevel: 'M' });
+  QRCode.toDataURL(vietQrPayload(bank, amount, memo), { width: 600, margin: 3, errorCorrectionLevel: 'H' });

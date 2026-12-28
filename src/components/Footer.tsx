@@ -11,7 +11,7 @@ export default function Footer() {
           <div className="benefitItem"><span className="benefitIcon">⚡</span> Giao hoa trong 60 phút</div>
           <div className="benefitItem"><span className="benefitIcon">🌸</span> Hoa tươi nhập về trong ngày</div>
           <div className="benefitItem"><span className="benefitIcon">🎨</span> Thiết kế theo yêu cầu</div>
-          <div className="benefitItem"><span className="benefitIcon">💳</span> Thanh toán COD hoặc chuyển khoản</div>
+          <div className="benefitItem"><span className="benefitIcon">💳</span> Thanh toán chuyển khoản QR</div>
           <div className="benefitItem"><span className="benefitIcon">📍</span> ĐC: 272 Nguyễn Sơn, Phú Thọ Hòa, Tân Phú, TP.HCM</div>
         </div>
       </div>
