@@ -1,0 +1,59 @@
+/* Tờ in: bill giao hoa A6 (.bill, .sheet6, .cb) và hoá đơn A5 (.inv) */
+.bill *,.sheet6 *,.inv *{margin:0}
+.bill{width:105mm;height:148mm;box-sizing:border-box;margin:0 auto;padding:7mm 8mm;background:#fff;color:#000;font-family:'Be Vietnam Pro',sans-serif;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;gap:3.5mm;overflow:hidden}
+.bill-placed{font-size:8pt;color:#444;line-height:1.1}
+.bill-done,.cb-done{display:flex;justify-content:flex-end;align-items:center;white-space:nowrap;font-weight:600}
+.bill-done{gap:2mm;font-size:9pt;margin-top:auto} /* ô vuông nằm sát đáy tờ */
+.bill-sq{display:inline-block;width:6mm;height:6mm;box-sizing:border-box;border:1.2pt solid #000;border-radius:.6mm;flex:0 0 auto}
+.bill-when{display:flex;justify-content:space-between;align-items:center;gap:4mm;font-size:38pt;font-weight:800;line-height:1;padding:2.5mm 0;border-top:1.2pt solid #000;border-bottom:1.2pt solid #000}
+.bill-fp{display:flex;justify-content:space-between;align-items:baseline;gap:4mm}
+.bill-flower{flex:1;font-size:18pt;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.bill-price{font-size:26pt;font-weight:800;line-height:1.1;white-space:nowrap}
+.bill-who{font-size:15pt;font-weight:500;line-height:1.25;overflow-wrap:anywhere}
+.bill-blk{border-top:.5pt dashed #777;padding-top:2mm}
+.bill-lbl{font-size:7pt;letter-spacing:.1em;text-transform:uppercase;color:#555;margin-bottom:.6mm}
+.bill-text{font-size:13pt;line-height:1.3;overflow-wrap:anywhere;white-space:pre-line}
+.bill-empty{text-align:center;padding:6mm 0;color:#444;background:#fff;border-radius:6px}
+.sheet6{width:105mm;height:148mm;box-sizing:border-box;margin:0 auto;padding:5mm;background:#fff;color:#000;font-family:'Be Vietnam Pro',sans-serif;overflow:hidden}
+.cb{padding:1.8mm 0 2mm;border-bottom:.6pt dashed #777;break-inside:avoid;color:#000;font-family:'Be Vietnam Pro',sans-serif}
+.cb:last-child{border-bottom:0}
+.cb-placed{font-size:6.5pt;color:#444;line-height:1.1}
+.cb-done{gap:1.5mm;font-size:8pt;margin-top:1.2mm}
+.cb-sq{display:inline-block;width:4.5mm;height:4.5mm;box-sizing:border-box;border:1pt solid #000;border-radius:.5mm;flex:0 0 auto}
+.cb-when{display:flex;justify-content:space-between;align-items:center;gap:3mm;font-size:21pt;font-weight:800;line-height:1.05;padding:.8mm 0;border-top:.9pt solid #000;border-bottom:.9pt solid #000;margin-top:.8mm}
+.cb-fp{display:flex;justify-content:space-between;align-items:baseline;gap:3mm;margin-top:1mm}
+.cb-flower{flex:1;font-size:11pt;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.cb-price{font-size:14pt;font-weight:800;white-space:nowrap}
+.cb-who{font-size:10pt;font-weight:500;margin-top:.4mm;overflow-wrap:anywhere}
+.cb-line{font-size:8.5pt;line-height:1.25;margin-top:.5mm;overflow-wrap:anywhere;white-space:pre-line}
+.cb-lbl{font-weight:700}
+.inv{width:132mm;margin:0 auto;color:#1d1a1f;background:#fff;font-family:'Be Vietnam Pro',sans-serif;font-size:10.5pt;line-height:1.4}
+.inv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:6mm;border-bottom:1.5pt solid #1d1a1f;padding-bottom:3mm}
+.inv-shop b{font-family:'Playfair Display',serif;font-size:17pt;display:block;line-height:1.1}
+.inv-logo{display:block;height:16mm;width:auto;max-width:64mm;margin:0 0 1.5mm -.5mm}
+.inv-shop div{font-size:9pt;color:#4a4450}
+.inv-no{text-align:right;font-size:9pt;color:#4a4450;white-space:nowrap}
+.inv-no strong{display:block;font-size:12pt;color:#1d1a1f;letter-spacing:.04em}
+.inv h2{text-align:center;font-family:'Playfair Display',serif;font-size:15pt;margin:4mm 0 3mm;letter-spacing:.06em}
+.inv-info{display:grid;grid-template-columns:auto 1fr;gap:1mm 3mm;font-size:10pt;margin-bottom:3mm}
+.inv-info span{color:#4a4450;white-space:nowrap}
+.inv table{width:100%;border-collapse:collapse;font-size:10pt;margin-top:2mm}
+.inv th{background:#f1ecef;text-align:left;padding:1.8mm 2mm;border:.5pt solid #bdb4ba;font-weight:700}
+.inv td{padding:1.8mm 2mm;border:.5pt solid #bdb4ba;vertical-align:top}
+.inv .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.inv .c{text-align:center}
+.inv-sum{margin-left:auto;width:72mm;margin-top:2mm;font-size:10pt}
+.inv-sum div{display:flex;justify-content:space-between;padding:1mm 2mm}
+.inv-sum .big{border-top:1pt solid #1d1a1f;font-weight:700;font-size:12pt;margin-top:1mm;padding-top:1.5mm}
+.inv-words{font-style:italic;font-size:9.5pt;margin-top:2mm}
+.inv-card{border:.8pt dashed #8a7f88;border-radius:2mm;padding:2mm 3mm;margin-top:3mm;font-size:10pt}
+.inv-card b{display:block;font-size:8.5pt;color:#4a4450;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5mm}
+.inv-sign{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin-top:5mm;font-size:9.5pt}
+.inv-sign i{display:block;font-size:8.5pt;color:#4a4450;margin-bottom:14mm}
+.inv-foot{text-align:center;font-size:9pt;color:#4a4450;margin-top:4mm;border-top:.5pt solid #bdb4ba;padding-top:2mm}
+.inv-stamp{display:inline-block;border:1.2pt solid #1f7a4d;color:#1f7a4d;font-weight:700;padding:.5mm 2.5mm;border-radius:1.5mm;font-size:9pt;margin-left:2mm;transform:rotate(-3deg)}
+@media print{
+  .inv{width:auto}
+  .bill,.sheet6{height:147.5mm;margin:0;break-after:page}
+  .bill:last-child,.sheet6:last-child{break-after:auto}
+}

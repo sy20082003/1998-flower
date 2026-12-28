@@ -1,22 +1,26 @@
 // Hàm dùng chung cho: (1) bill tổng hợp đơn theo ngày, (2) nhắc trước giờ giao.
 // Không đụng tới Firebase hay giao diện, nên dễ kiểm tra riêng.
 
-export const SRC = { facebook: "Facebook", zalo: "Zalo", ngoai: "Khách ngoài" };
-const pad = n => String(n).padStart(2, "0");
-export const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const moneyFull = n => (Number(n) || 0).toLocaleString("vi-VN") + "đ";
+import { SRC, pad, type LedgerOrder } from './types';
+
+type Orders = LedgerOrder[];
+type Day = { orders: Orders; dateKey: string };
+export type Stage = 'pre' | 'now';
+export type RemindEvent = { o: LedgerOrder; stage: Stage; key: string };
+export const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => (({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }) as Record<string, string>)[c]);
+const moneyFull = (n: number) => (Number(n) || 0).toLocaleString("vi-VN") + "đ";
 
 /** "2026-11-03T12:30" (giờ địa phương) -> mili-giây; NaN nếu sai định dạng */
-export function parseLocal(s) {
+export function parseLocal(s: string) {
   const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(s || "");
   return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime() : NaN;
 }
 
 /** "2026-11-03T12:30" -> "12h30" */
-export const fmtHour = s => (s && s.length >= 16 ? `${s.slice(11, 13)}h${s.slice(14, 16)}` : "--h--");
+export const fmtHour = (s: string) => (s && s.length >= 16 ? `${s.slice(11, 13)}h${s.slice(14, 16)}` : "--h--");
 
 /** Giá viết tắt kiểu cửa hàng: 500000 -> 500k, 1200000 -> 1tr2, 1250000 -> 1tr25 */
-export function shortMoney(n) {
+export function shortMoney(n: number) {
   n = Math.round(Number(n) || 0);
   if (n <= 0) return "0đ";
   if (n % 1000 !== 0) return moneyFull(n);
@@ -26,20 +30,20 @@ export function shortMoney(n) {
   return m + "tr" + String(rest).padStart(3, "0").replace(/0+$/, "");
 }
 
-const dayKeyOf = s => (s ? s.slice(0, 10) : "");
+const dayKeyOf = (s: string) => (s ? s.slice(0, 10) : "");
 
 /** Các đơn giao trong ngày (dateKey dạng YYYY-MM-DD), xếp theo giờ giao */
-export function ordersOfDay(orders, dateKey) {
+export function ordersOfDay(orders: Orders, dateKey: string) {
   return orders
     .filter(o => dayKeyOf(o.giao) === dateKey)
     .sort((a, b) => (a.giao || "").localeCompare(b.giao || ""));
 }
 
 /** "Facebook: Hoài Vy" / "Zalo: Đức Trọng" / "Khách ngoài: ..." */
-export const who = o => `${SRC[o.nguon] || "Khác"}: ${o.nguoiDat || "—"}`;
+export const who = (o: LedgerOrder) => `${SRC[o.nguon] || "Khác"}: ${o.nguoiDat || "—"}`;
 
 /** "2026-11-02T20:05" -> "02/11/2026 · 20:05" */
-const fmtPlaced = s => (s && s.length >= 16 ? `${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(0, 4)} · ${s.slice(11, 16)}` : "");
+const fmtPlaced = (s: string) => (s && s.length >= 16 ? `${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(0, 4)} · ${s.slice(11, 16)}` : "");
 
 /**
  * HTML các tờ bill của một ngày: MỖI ĐƠN MỘT TỜ khổ A6 (105 x 148mm), xếp theo giờ giao.
@@ -48,7 +52,7 @@ const fmtPlaced = s => (s && s.length >= 16 ? `${s.slice(8, 10)}/${s.slice(5, 7)
  * -> ô vuông trống "Đã xong đơn" ở dưới cùng để tự tích tay.
  * Mục nào đơn không có thì bỏ qua.
  */
-export function buildBill({ orders, dateKey }) {
+export function buildBill({ orders, dateKey }: Day) {
   const list = ordersOfDay(orders, dateKey);
   if (!list.length) return `<div class="bill-empty">Không có đơn nào giao trong ngày này.</div>`;
   const [, m, d] = dateKey.split("-");
@@ -61,6 +65,8 @@ export function buildBill({ orders, dateKey }) {
   <div class="bill-who">${esc(who(o))}</div>${o.inChu ? `
   <div class="bill-blk"><div class="bill-lbl">Nội dung in</div><div class="bill-text">${esc(o.inChu)}</div></div>` : ""}${o.diaChi ? `
   <div class="bill-blk"><div class="bill-lbl">Địa chỉ giao</div><div class="bill-text">${esc(o.diaChi)}</div></div>` : ""}
+${o.ghiChu ? `
+  <div class="bill-blk"><div class="bill-lbl">Khách dặn</div><div class="bill-text">${esc(o.ghiChu)}</div></div>` : ""}
   <div class="bill-done"><i class="bill-sq"></i>Đã xong đơn</div>
 </div>`;
   }).join("");
@@ -70,11 +76,11 @@ export function buildBill({ orders, dateKey }) {
  * Kiểu NHIỀU ĐƠN TRÊN MỘT TỜ A6: mỗi đơn là một khối nhỏ (cùng bố cục với tờ lớn nhưng cỡ chữ nhỏ hơn).
  * Trả về mảng HTML, mỗi phần tử một đơn, đã xếp theo giờ giao.
  */
-export function buildBlocks({ orders, dateKey }) {
+export function buildBlocks({ orders, dateKey }: Day) {
   const [, m, d] = dateKey.split("-");
   return ordersOfDay(orders, dateKey).map(o => {
     const placed = fmtPlaced(o.gioDat);
-    return `<div class="cb">${placed ? `<div class="cb-placed">Ngày đặt: ${placed}</div>` : ""}<div class="cb-when"><span>${d}/${m}</span><span>${fmtHour(o.giao)}</span></div><div class="cb-fp"><div class="cb-flower">${esc(o.loaiHoa)}</div><b class="cb-price">${shortMoney(o.gia)}</b></div><div class="cb-who">${esc(who(o))}</div>${o.inChu ? `<div class="cb-line"><span class="cb-lbl">Nội dung in:</span> ${esc(o.inChu)}</div>` : ""}${o.diaChi ? `<div class="cb-line"><span class="cb-lbl">Địa chỉ giao:</span> ${esc(o.diaChi)}</div>` : ""}<div class="cb-done"><i class="cb-sq"></i>Đã xong đơn</div></div>`;
+    return `<div class="cb">${placed ? `<div class="cb-placed">Ngày đặt: ${placed}</div>` : ""}<div class="cb-when"><span>${d}/${m}</span><span>${fmtHour(o.giao)}</span></div><div class="cb-fp"><div class="cb-flower">${esc(o.loaiHoa)}</div><b class="cb-price">${shortMoney(o.gia)}</b></div><div class="cb-who">${esc(who(o))}</div>${o.inChu ? `<div class="cb-line"><span class="cb-lbl">Nội dung in:</span> ${esc(o.inChu)}</div>` : ""}${o.diaChi ? `<div class="cb-line"><span class="cb-lbl">Địa chỉ giao:</span> ${esc(o.diaChi)}</div>` : ""}${o.ghiChu ? `<div class="cb-line"><span class="cb-lbl">Khách dặn:</span> ${esc(o.ghiChu)}</div>` : ""}<div class="cb-done"><i class="cb-sq"></i>Đã xong đơn</div></div>`;
   });
 }
 
@@ -83,9 +89,9 @@ export function buildBlocks({ orders, dateKey }) {
  * heights: chiều cao từng khối (mm). Trả về mảng các tờ, mỗi tờ là mảng chỉ số khối.
  * Khối cao hơn cả tờ vẫn được đặt riêng một tờ.
  */
-export function paginate(heights, capacity) {
-  const pages = [];
-  let cur = [], used = 0;
+export function paginate(heights: number[], capacity: number) {
+  const pages: number[][] = [];
+  let cur: number[] = [], used = 0;
   heights.forEach((h, i) => {
     if (cur.length && used + h > capacity) { pages.push(cur); cur = []; used = 0; }
     cur.push(i); used += h;
@@ -95,7 +101,7 @@ export function paginate(heights, capacity) {
 }
 
 /** Ghép các khối thành các tờ A6 (mỗi tờ cao 148mm, trừ lề trên/dưới 5mm = 138mm, chừa 1mm cho chắc) */
-export function composeSheets(blocks, heights, capacity = 137) {
+export function composeSheets(blocks: string[], heights: number[], capacity = 137) {
   return paginate(heights, capacity)
     .map(idxs => `<div class="sheet6">${idxs.map(i => blocks[i]).join("")}</div>`)
     .join("");
@@ -109,8 +115,8 @@ export function composeSheets(blocks, heights, capacity = 137) {
  *  - "now": đã tới giờ giao (và chưa quá graceMin phút, mặc định 10 phút).
  * Trả về [{ o, stage, key }] xếp theo giờ giao. Đơn đã giao hoặc không có giờ giao thì bỏ qua.
  */
-export function reminderEvents(orders, nowMs, leadMin = 30, graceMin = 10) {
-  const ev = [];
+export function reminderEvents(orders: Orders, nowMs: number, leadMin = 30, graceMin = 10) {
+  const ev: RemindEvent[] = [];
   for (const o of orders) {
     if (o.daGiao || !o.giao) continue;
     const t = parseLocal(o.giao);
@@ -123,9 +129,9 @@ export function reminderEvents(orders, nowMs, leadMin = 30, graceMin = 10) {
 }
 
 /** Khoá để mỗi lần nhắc chỉ báo 1 lần; đổi giờ giao thì được báo lại. Khoá "pre" giữ nguyên dạng cũ. */
-export const reminderKey = (o, stage = "pre") => (stage === "pre" ? `${o.id}|${o.giao}` : `${o.id}|${o.giao}|${stage}`);
+export const reminderKey = (o: LedgerOrder, stage: Stage = "pre") => (stage === "pre" ? `${o.id}|${o.giao}` : `${o.id}|${o.giao}|${stage}`);
 
-export function reminderText(o, nowMs, stage = "pre") {
+export function reminderText(o: LedgerOrder, nowMs: number, stage: Stage = "pre") {
   const body = `${o.loaiHoa} · ${shortMoney(o.gia)} · ${who(o)}`;
   if (stage === "now") {
     const late = Math.max(0, Math.floor((nowMs - parseLocal(o.giao)) / 60000));

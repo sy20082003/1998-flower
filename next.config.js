@@ -1,11 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
+  async redirects() {
+    // Sổ đơn hoa cũ đã gộp vào trang Quản lý đơn
+    return ['/donhang', '/donhang/:path*'].map((source) => ({ source, destination: '/quan-ly-don', permanent: false }));
+  },
   async headers() {
     return [
       {
-        // Sổ đơn hàng là trang nội bộ: không cho Google lập chỉ mục / lưu bản sao
-        source: '/donhang/:path*',
+        // Quản lý đơn là trang nội bộ: không cho Google lập chỉ mục / lưu bản sao
+        source: '/quan-ly-don',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
       },
       {
