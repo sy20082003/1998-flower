@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-export default function Login() {
+export default function Login({ title = 'Thiệp QR', hint = 'Đăng nhập để tải thiệp và lấy mã QR.' }: { title?: string; hint?: string }) {
   const router = useRouter();
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -26,9 +26,9 @@ export default function Login() {
   return (
     <main className="tq login">
       <form onSubmit={submit}>
-        <h1>Thiệp QR</h1>
+        <h1>{title}</h1>
         <p>1998 Flower</p>
-        <p>Đăng nhập để tải thiệp và lấy mã QR.</p>
+        <p>{hint}</p>
         <label className="lbl" htmlFor="pw">Mật khẩu</label>
         <input
           id="pw"

@@ -1,0 +1,108 @@
+/* Trang quản lý đơn /quan-ly-don. Tên lớp bắt đầu bằng od- để không đụng phần còn lại của web. */
+.od {
+  --od-ink: #17231c;
+  --od-soft: #5a675f;
+  --od-line: #dfe5e1;
+  --od-green: #2f6146;
+  --od-tint: #eef4f0;
+  --od-due: #b3261e;
+  --od-due-tint: #fdeeec;
+  min-height: 100svh; background: #f5f7f6; color: var(--od-ink); font-size: 15px; line-height: 1.5;
+}
+.od button { font: inherit; cursor: pointer; }
+.od :focus-visible { outline: 3px solid #8fbfa5; outline-offset: 2px; }
+.od-wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* Thanh trên */
+.od-top { background: #fff; border-bottom: 1px solid var(--od-line); }
+.od-top .od-wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+.od-top img { display: block; height: 38px; width: auto; }
+.od-nav { display: flex; gap: 4px; margin-left: auto; }
+.od-nav a { padding: 10px 14px; border-radius: 6px; color: var(--od-soft); font-weight: 500; white-space: nowrap; }
+.od-nav a:hover { background: var(--od-tint); color: var(--od-ink); }
+.od-nav a[aria-current] { color: var(--od-green); font-weight: 600; }
+
+/* Tiêu đề + công cụ */
+.od-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 28px 0 18px; }
+.od-head h1 { font-size: 26px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; }
+.od-tools { display: flex; gap: 8px; }
+.od-note { margin-bottom: 16px; padding: 12px 16px; border-radius: 6px; background: var(--od-tint); color: var(--od-green); font-weight: 500; }
+.od-note.bad { background: var(--od-due-tint); color: var(--od-due); }
+
+.od-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 16px;
+  border: 1px solid #c9d3cd; border-radius: 6px; background: #fff; color: var(--od-ink); font-weight: 500; white-space: nowrap;
+}
+.od-btn:hover { border-color: var(--od-green); }
+.od-btn.main { background: var(--od-green); border-color: var(--od-green); color: #fff; font-weight: 600; }
+.od-btn.main:hover { background: #244d37; }
+.od button:disabled { opacity: .5; cursor: default; }
+.od-link { min-height: 40px; padding: 0 8px; border: 0; background: none; color: var(--od-soft); font-size: 14px; }
+.od-link:hover { color: var(--od-ink); text-decoration: underline; text-underline-offset: 3px; }
+.od-link.del:hover { color: var(--od-due); }
+
+/* Bộ lọc */
+.od-tabs { display: flex; gap: 28px; border-bottom: 1px solid var(--od-line); margin-bottom: 20px; overflow-x: auto; }
+.od-tabs button { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--od-soft); font-weight: 500; white-space: nowrap; }
+.od-tabs button:hover { color: var(--od-ink); }
+.od-tabs button[aria-pressed="true"] { border-color: var(--od-green); color: var(--od-ink); font-weight: 600; }
+.od-tabs span { min-width: 24px; padding: 1px 7px; border-radius: 12px; background: #e4eae6; font-size: 13px; text-align: center; font-variant-numeric: tabular-nums; }
+.od-tabs .hot { background: var(--od-green); color: #fff; }
+
+/* Không có đơn */
+.od-empty { padding: 64px 20px; border: 1px dashed #c9d3cd; border-radius: 8px; text-align: center; color: var(--od-soft); }
+.od-empty b { display: block; margin-bottom: 4px; color: var(--od-ink); font-size: 18px; font-weight: 600; }
+
+/* Phiếu đơn */
+.od-list { display: grid; gap: 16px; padding-bottom: 60px; }
+.od-order { background: #fff; border: 1px solid var(--od-line); border-radius: 8px; overflow: hidden; }
+.od-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 12px 20px; border-bottom: 1px solid var(--od-line); }
+.od-bar b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.od-bar time { color: var(--od-soft); font-size: 14px; }
+.od-pay { margin-left: auto; padding: 4px 12px; border-radius: 4px; font-size: 14px; font-weight: 600; background: #e9ecea; color: var(--od-soft); }
+.od-pay.yes { background: #dcefe3; color: #1f5437; }
+.od-pay.no { background: var(--od-due-tint); color: var(--od-due); }
+
+.od-body { display: grid; grid-template-columns: 1.05fr 1.25fr 1fr; }
+.od-body > div { padding: 18px 20px; min-width: 0; }
+.od-body > div + div { border-left: 1px solid var(--od-line); }
+.od-item { display: flex; gap: 14px; }
+.od-item img { flex: none; width: 84px; height: 104px; object-fit: cover; border-radius: 6px; background: var(--od-tint); }
+.od-item a { font-weight: 600; }
+.od-item a:hover { color: var(--od-green); }
+.od-item p { color: var(--od-soft); }
+.od-sum { margin-top: 6px; font-size: 20px; font-weight: 600; color: var(--od-ink) !important; font-variant-numeric: tabular-nums; }
+.od-time { font-size: 17px; font-weight: 600; color: var(--od-green); }
+.od-addr { margin: 2px 0 10px; overflow-wrap: anywhere; }
+.od dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
+.od dt { color: var(--od-soft); }
+.od dd { min-width: 0; overflow-wrap: anywhere; }
+.od dd a { color: var(--od-green); font-weight: 500; white-space: nowrap; }
+.od dd a:hover { text-decoration: underline; }
+.od-text h3 { font-size: 14px; font-weight: 500; color: var(--od-soft); }
+.od-text p { overflow-wrap: anywhere; }
+.od-text p + h3 { margin-top: 12px; }
+.od-none { color: var(--od-soft); }
+
+.od-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--od-line); background: #fafbfa; }
+.od-more { display: flex; flex-wrap: wrap; margin-left: auto; }
+
+@media (max-width: 860px) {
+  .od-body { grid-template-columns: 1fr; }
+  .od-body > div + div { border-left: 0; border-top: 1px solid var(--od-line); }
+}
+@media (max-width: 560px) {
+  .od-wrap { padding: 0 14px; }
+  .od-top .od-wrap { gap: 10px; }
+  .od-top img { height: 30px; }
+  .od-nav a { padding: 10px 7px; font-size: 14px; }
+  .od-head { padding: 20px 0 10px; }
+  .od-head h1 { font-size: 22px; }
+  .od-tools { width: 100%; }
+  .od-tools .od-btn { flex: 1; }
+  .od-tabs { gap: 14px; }
+  .od-tabs button { gap: 5px; font-size: 14px; }
+  .od-bar, .od-body > div, .od-acts { padding-left: 14px; padding-right: 14px; }
+  .od-acts > .od-btn { flex: 1; }
+  .od-more { margin: 0; width: 100%; justify-content: space-between; }
+}

@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import { del, list, put } from '@vercel/blob';
+import { sendTelegram } from './telegram';
 import { transferMemo } from './vietqr';
 
 // Đơn đặt hoa khách gửi từ website (form "Đặt hàng" trên trang sản phẩm).
@@ -117,9 +118,7 @@ export const PAY_LABEL: Record<PayMethod, string> = {
 
 /** Báo đơn mới qua Telegram nếu đã đặt TELEGRAM_BOT_TOKEN và TELEGRAM_CHAT_ID trên Vercel (không bắt buộc). */
 export async function notifyShop(o: WebOrder) {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chat = process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chat) return;
+  if (!process.env.TELEGRAM_BOT_TOKEN && !process.env.TELEGRAM_CHAT_ID) return;
   const text = [
     `🌸 ĐƠN WEB MỚI ${o.id}`,
     `${o.product.name} x${o.quantity} = ${fmtVnd(o.total)}`,
@@ -132,11 +131,7 @@ export async function notifyShop(o: WebOrder) {
     `Thanh toán: ${PAY_LABEL[o.payMethod]}`,
     o.payMethod === 'transfer' && `Nội dung CK: ${transferMemo(o.id)}`,
   ].filter(Boolean).join('\n');
-  try {
-    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: chat, text }),
-    });
-  } catch { /* không chặn đơn nếu Telegram lỗi */ }
+  // Telegram lỗi thì vẫn nhận đơn, chỉ ghi lại lý do trong Logs của Vercel
+  const error = await sendTelegram(text);
+  if (error) console.error('Báo Telegram lỗi', o.id, error);
 }

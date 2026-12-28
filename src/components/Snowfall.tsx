@@ -10,6 +10,7 @@ const noSnowPath = (path: string) =>
   path.startsWith("/thiep/") || // trang thiệp QR có pháo giấy riêng
   path.startsWith("/dat-hang-thanh-cong") || // không để tuyết che mã QR thanh toán
   path.startsWith("/quan-ly-thiep") ||
+  path.startsWith("/quan-ly-don") ||
   (path.startsWith("/san-pham/") && FUNERAL_SLUGS.has(path.slice("/san-pham/".length).replace(/\/$/, "")));
 
 // Hiệu ứng tuyết rơi nhẹ (Giáng sinh).
