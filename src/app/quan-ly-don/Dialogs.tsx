@@ -56,7 +56,9 @@ const BLANK = (): LedgerBody => {
   };
 };
 
-export function OrderForm({ order, onSave, onClose }: { order: LedgerOrder | null; onSave: (body: LedgerBody) => void; onClose: () => void }) {
+export function OrderForm({ order, onSave, onDelete, onClose }: {
+  order: LedgerOrder | null; onSave: (body: LedgerBody) => void; onDelete?: () => void; onClose: () => void;
+}) {
   const [o, setO] = useState<LedgerBody>(() => {
     if (!order) return BLANK();
     const { id: _id, ...body } = order;
@@ -64,6 +66,8 @@ export function OrderForm({ order, onSave, onClose }: { order: LedgerOrder | nul
     return { ...BLANK(), ...body, gioDat: body.gioDat || now, giao: body.giao || now };
   });
   const [touched, setTouched] = useState(!!order); // đã tự chỉnh giờ giao chưa
+  // Sửa đơn có sẵn chi tiết thì mở luôn phần này
+  const [extra] = useState(() => !!order && (order.coc > 0 || !!order.ghiChu || (!!order.nguoiNhan && order.nguoiNhan !== order.nguoiDat)));
   const [dirty, setDirty] = useState(false);
   const [error, setError] = useState('');
   const set = (p: Partial<LedgerBody>) => { setO((x) => ({ ...x, ...p })); setDirty(true); };
@@ -78,7 +82,7 @@ export function OrderForm({ order, onSave, onClose }: { order: LedgerOrder | nul
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    const miss = [!o.nguoiDat.trim() && 'tên người đặt', !o.loaiHoa.trim() && 'loại hoa', !o.gia && 'giá'].filter(Boolean);
+    const miss = [!o.nguoiDat.trim() && 'tên khách', !o.loaiHoa.trim() && 'loại hoa', !o.gia && 'giá'].filter(Boolean);
     if (miss.length) return setError(`Còn thiếu: ${miss.join(', ')}.`);
     if (o.coc > o.gia) return setError('Tiền cọc lớn hơn giá đơn. Kiểm tra lại hai số này.');
     const body = { ...o };
@@ -94,28 +98,34 @@ export function OrderForm({ order, onSave, onClose }: { order: LedgerOrder | nul
   return (
     <Dialog title={order ? 'Sửa đơn' : 'Thêm đơn'} onClose={close}>
       <form className="od-form" onSubmit={submit} noValidate>
-        <label>Tên người đặt<input {...text('nguoiDat')} autoFocus /></label>
-        <label>SĐT người đặt<input {...text('sdtDat')} type="tel" /></label>
+        <label>Tên khách<input {...text('nguoiDat')} autoFocus /></label>
+        <label>SĐT khách<input {...text('sdtDat')} type="tel" /></label>
         <fieldset className="od-pick full">
           <legend>Nguồn khách</legend>
           {Object.entries(SRC).filter(([k]) => k !== 'web' || o.nguon === 'web').map(([k, name]) => (
             <label key={k}><input type="radio" name="nguon" checked={o.nguon === k} onChange={() => set({ nguon: k as LedgerBody['nguon'] })} />{name}</label>
           ))}
         </fieldset>
-        <label className="full">Loại hoa<input {...text('loaiHoa')} placeholder="Bó hồng đỏ 20 bông" /></label>
+        <label>Loại hoa<input {...text('loaiHoa')} placeholder="Bó hồng đỏ 20 bông" /></label>
         <label>Giá (đ)<input {...cash('gia')} placeholder="450.000" /></label>
-        <label>Đã cọc (đ)<input {...cash('coc')} placeholder="0" /></label>
-        <p className="od-rest full">Còn phải thu <b>{money(rest)}</b></p>
-        <DateTime label="Giờ đặt" value={o.gioDat} onChange={(v) => set(touched ? { gioDat: v } : { gioDat: v, giao: v })} />
         <DateTime label="Giờ giao" value={o.giao} onChange={(v) => { setTouched(true); set({ giao: v }); }} />
-        <label>Tên người nhận<input {...text('nguoiNhan')} /></label>
-        <label>SĐT người nhận<input {...text('sdt')} type="tel" /></label>
-        <label className="full">Địa chỉ giao<input {...text('diaChi')} placeholder="Số nhà, đường, phường, quận" /></label>
+        <label className="full">Địa chỉ giao<input {...text('diaChi')} placeholder="Bỏ trống nếu khách lấy tại tiệm" /></label>
         <label className="full">Nội dung in chữ<textarea rows={2} value={o.inChu} onChange={(e) => set({ inChu: e.target.value })} placeholder="Chúc mừng sinh nhật mẹ yêu" /></label>
-        <label className="full">Khách dặn<textarea rows={2} value={o.ghiChu || ''} onChange={(e) => set({ ghiChu: e.target.value })} placeholder="Đổi màu giấy gói, gọi trước khi giao" /></label>
         <label className="od-check full"><input type="checkbox" checked={o.daThanhToan} onChange={(e) => set({ daThanhToan: e.target.checked })} />Khách đã trả đủ tiền</label>
+        <details className="od-extra full" open={extra}>
+          <summary>Thêm chi tiết: cọc, người nhận, ghi chú</summary>
+          <div className="od-form">
+            <label>Đã cọc (đ)<input {...cash('coc')} placeholder="0" /></label>
+            <p className="od-rest">Còn phải thu <b>{money(rest)}</b></p>
+            <label>Người nhận, nếu khác khách đặt<input {...text('nguoiNhan')} /></label>
+            <label>SĐT người nhận<input {...text('sdt')} type="tel" /></label>
+            <label className="full">Khách dặn<textarea rows={2} value={o.ghiChu || ''} onChange={(e) => set({ ghiChu: e.target.value })} placeholder="Đổi màu giấy gói, gọi trước khi giao" /></label>
+            <DateTime label="Giờ đặt" value={o.gioDat} onChange={(v) => set(touched ? { gioDat: v } : { gioDat: v, giao: v })} />
+          </div>
+        </details>
         {error && <p className="od-note bad full" role="alert">{error}</p>}
         <div className="od-foot full">
+          {onDelete && <button type="button" className="od-link del" onClick={onDelete}>Xoá đơn</button>}
           <button type="button" className="od-btn" onClick={close}>Đóng</button>
           <button className="od-btn main">Lưu đơn</button>
         </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import AdminTop from '@/components/AdminTop';
 import type { OrderStatus, WebOrder } from '@/lib/orders';
@@ -14,13 +14,13 @@ import { BillDialog, OrderForm, ShopDialog } from './Dialogs';
 import { useReminders } from './useReminders';
 
 type Store = typeof import('@/lib/so-don/store');
-type Filter = 'pending' | 'today' | 'done' | 'unpaid' | 'all' | 'cancel';
-type Flag = 'daXong' | 'daIn' | 'daGiao' | 'daThanhToan';
+type Filter = 'pending' | 'unpaid' | 'all' | 'cancel';
+type Flag = 'daGiao' | 'daThanhToan';
 
 const TABS: [Filter, string][] = [
-  ['pending', 'Chưa giao'], ['today', 'Hôm nay'], ['unpaid', 'Chưa thu tiền'], ['done', 'Đã giao'], ['all', 'Tất cả'], ['cancel', 'Đơn web đã huỷ'],
+  ['pending', 'Chưa giao'], ['unpaid', 'Chưa thu tiền'], ['all', 'Tất cả'], ['cancel', 'Đơn web đã huỷ'],
 ];
-const STEPS: [Flag, string][] = [['daXong', 'Xong hoa'], ['daIn', 'Đã in chữ'], ['daGiao', 'Đã giao'], ['daThanhToan', 'Đã thu tiền']];
+const STEPS: [Flag, string][] = [['daGiao', 'Đã giao'], ['daThanhToan', 'Đã thu tiền']];
 const WEEK = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
 
 const tel = (p: string) => p.replace(/[^\d+]/g, '');
@@ -51,18 +51,16 @@ export default function OrdersBoard({ initial }: { initial: WebOrder[] }) {
   const [user, setUser] = useState<string | null | undefined>(undefined); // undefined: đang kết nối
   const [orders, setOrders] = useState<LedgerOrder[] | null>(null); // null: chưa tải được sổ
   const [online, setOnline] = useState(true);
+  const [slow, setSlow] = useState(false); // chờ mở sổ quá lâu
   const [lost, setLost] = useState(false); // mất mạng thật, không tính vài giây đầu đang kết nối
   const [shop, setShop] = useState<Shop>(SHOP_DEF);
   const [filter, setFilter] = useState<Filter>('pending');
-  const [src, setSrc] = useState('');
-  const [work, setWork] = useState('');
   const [q, setQ] = useState('');
   const [busy, setBusy] = useState('');
   const [note, setNote] = useState<{ text: string; bad?: boolean } | null>(null);
   const [open, setOpen] = useState<'form' | 'bill' | 'shop' | null>(null);
   const [editing, setEditing] = useState<LedgerOrder | null>(null);
   const [nowKey, setNowKey] = useState('');
-  const file = useRef<HTMLInputElement>(null);
   const list = useMemo(() => orders ?? [], [orders]);
   const remind = useReminders(list);
 
@@ -92,7 +90,11 @@ export default function OrdersBoard({ initial }: { initial: WebOrder[] }) {
   useEffect(() => {
     if (!store || !user) { setOrders(null); return; }
     setNote(null);
-    const a = store.watchOrders((l, on) => { setOrders(l); setOnline(on); }, (text) => setNote({ text, bad: true }));
+    const a = store.watchOrders((l, on) => {
+      setOnline(on);
+      // Chưa kết nối được lần nào thì danh sách rỗng không có nghĩa là sổ trống
+      setOrders((old) => (on || l.length || old ? l : null));
+    }, (text) => setNote({ text, bad: true }));
     const b = store.watchShop((s) => setShop({ ...SHOP_DEF, ...s }));
     return () => { a(); b(); };
   }, [store, user]);
@@ -102,6 +104,13 @@ export default function OrdersBoard({ initial }: { initial: WebOrder[] }) {
     const t = setTimeout(() => setLost(true), 6000);
     return () => clearTimeout(t);
   }, [online]);
+
+  const opening = user === undefined || (!!user && !orders);
+  useEffect(() => {
+    if (!opening) { setSlow(false); return; }
+    const t = setTimeout(() => setSlow(true), 12000);
+    return () => clearTimeout(t);
+  }, [opening]);
 
   const fail = useCallback((err: unknown) => {
     const denied = (err as { code?: string })?.code === 'permission-denied';
@@ -168,6 +177,7 @@ export default function OrdersBoard({ initial }: { initial: WebOrder[] }) {
       setWeb((l) => l.filter((x) => x.id !== w.id));
     }
     store.removeOrder(o.id).catch(fail);
+    setOpen(null);
     setNote({ text: 'Đã xoá đơn.' });
   }
 
@@ -181,21 +191,10 @@ export default function OrdersBoard({ initial }: { initial: WebOrder[] }) {
     };
     const yes = (b: boolean) => (b ? 'Có' : 'Chưa');
     const rows = [
-      ['Người đặt', 'SĐT đặt', 'Giờ đặt', 'Nguồn', 'Loại hoa', 'Giá', 'Đã cọc', 'Còn phải thu', 'Ngày giờ giao', 'Người nhận', 'SĐT nhận', 'Địa chỉ giao', 'Nội dung in chữ', 'Khách dặn', 'Xong hoa', 'Đã in', 'Đã giao', 'Đã thu tiền'],
-      ...list.map((o) => [o.nguoiDat, o.sdtDat, (o.gioDat || '').replace('T', ' '), SRC[o.nguon], o.loaiHoa, o.gia, o.coc || 0, owed(o), (o.giao || '').replace('T', ' '), o.nguoiNhan, o.sdt, o.diaChi, o.inChu, o.ghiChu, yes(o.daXong), yes(o.daIn), yes(o.daGiao), yes(o.daThanhToan)]),
+      ['Người đặt', 'SĐT đặt', 'Giờ đặt', 'Nguồn', 'Loại hoa', 'Giá', 'Đã cọc', 'Còn phải thu', 'Ngày giờ giao', 'Người nhận', 'SĐT nhận', 'Địa chỉ giao', 'Nội dung in chữ', 'Khách dặn', 'Đã giao', 'Đã thu tiền'],
+      ...list.map((o) => [o.nguoiDat, o.sdtDat, (o.gioDat || '').replace('T', ' '), SRC[o.nguon], o.loaiHoa, o.gia, o.coc || 0, owed(o), (o.giao || '').replace('T', ' '), o.nguoiNhan, o.sdt, o.diaChi, o.inChu, o.ghiChu, yes(o.daGiao), yes(o.daThanhToan)]),
     ];
     download(`don-hoa-${today}.csv`, '\ufeff' + rows.map((r) => r.map(cell).join(',')).join('\n'), 'text/csv');
-  }
-  async function restore(f?: File) {
-    if (!f || !store) return;
-    try {
-      const data = JSON.parse(await f.text()) as LedgerOrder[];
-      if (!Array.isArray(data)) throw new Error();
-      const have = new Set(list.map((o) => o.id));
-      const add = data.filter((o) => o?.id && !have.has(String(o.id)));
-      if (add.length) await store.importOrders(add);
-      setNote({ text: add.length ? `Đã nhập ${add.length} đơn.` : 'File này không có đơn nào mới.' });
-    } catch { setNote({ text: 'Không nhập được. Chọn đúng file .json đã sao lưu từ sổ đơn.', bad: true }); }
   }
   async function clearAll() {
     if (!store || !list.length) return;
@@ -226,17 +225,13 @@ export default function OrdersBoard({ initial }: { initial: WebOrder[] }) {
   const waiting = web.filter((w) => w.status !== 'cancel' && !inBook.has(w.id) && (orders || w.status === 'new'));
   const match: Record<Exclude<Filter, 'cancel'>, (o: LedgerOrder) => boolean> = {
     pending: (o) => !o.daGiao,
-    today: (o) => dayKey(o.giao) === today,
     unpaid: (o) => owed(o) > 0,
-    done: (o) => o.daGiao,
     all: () => true,
   };
   const needle = q.trim().toLowerCase();
-  const newestFirst = filter === 'done' || filter === 'all';
+  const newestFirst = filter === 'all';
   const rows = filter === 'cancel' ? [] : list
     .filter(match[filter])
-    .filter((o) => !src || o.nguon === src)
-    .filter((o) => !work || (work === 'making' ? !o.daXong && !o.daGiao : work === 'made' ? o.daXong : !o.daIn))
     .filter((o) => !needle || [o.id, o.nguoiDat, o.sdtDat, o.loaiHoa, o.nguoiNhan, o.sdt, o.diaChi, o.inChu].join(' ').toLowerCase().includes(needle))
     .sort((a, b) => (a.giao || '9999').localeCompare(b.giao || '9999') * (newestFirst ? -1 : 1));
   const sum = (f: (o: LedgerOrder) => boolean, v: (o: LedgerOrder) => number) => list.filter(f).reduce((n, o) => n + v(o), 0);
@@ -244,29 +239,22 @@ export default function OrdersBoard({ initial }: { initial: WebOrder[] }) {
   const webCard = (w: WebOrder) => {
     const o = fromWeb(w), off = busy === w.id;
     return (
-      <article key={w.id} className="od-order">
-        <div className="od-bar">
-          <b>{w.id}</b>
-          <time dateTime={w.createdAt}>Đặt lúc {fmtTime(o.gioDat)} {fmtDate(o.gioDat)}</time>
-          <span className={`od-pay ${w.paid ? 'yes' : 'no'}`}>{w.paid ? 'Đã nhận tiền' : 'Chưa nhận tiền'}</span>
-        </div>
-        <Body o={o} when={w.deliveryTime} memo={w.id.replace('-', '')} />
-        <div className="od-acts">
-          {w.status === 'cancel' ? (
-            <button className="od-btn" disabled={off} onClick={() => patchWeb(w.id, { status: 'new' })}>Khôi phục đơn</button>
-          ) : (
-            <>
-              <button className="od-btn main" disabled={off} onClick={() => accept(w)}>Nhận đơn</button>
-              <button className="od-btn" disabled={off} onClick={() => patchWeb(w.id, { paid: !w.paid })}>{w.paid ? 'Bỏ đã nhận tiền' : 'Đã nhận tiền'}</button>
-            </>
-          )}
-          <a className="od-btn" href={zalo(w.customerPhone)} target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>
-          <div className="od-more">
-            {w.status !== 'cancel' && <button className="od-link" disabled={off} onClick={() => patchWeb(w.id, { status: 'cancel' })}>Huỷ đơn</button>}
+      <Card key={w.id} o={o} time={/^Giao ngay/.test(w.deliveryTime) ? 'Ngay' : fmtTime(o.giao)}
+        sub={/^Giao ngay/.test(w.deliveryTime) ? `đặt ${fmtTime(o.gioDat)} ${fmtDate(o.gioDat).slice(0, 5)}` : fmtDate(o.giao).slice(0, 5)}
+        code={w.id.replace('-', '')}>
+        {w.status === 'cancel' ? (
+          <>
+            <button className="od-btn" disabled={off} onClick={() => patchWeb(w.id, { status: 'new' })}>Khôi phục</button>
             <button className="od-link del" disabled={off} onClick={() => deleteWeb(w.id)}>Xoá</button>
-          </div>
-        </div>
-      </article>
+          </>
+        ) : (
+          <>
+            <button className="od-btn main" disabled={off} onClick={() => accept(w)}>Nhận đơn</button>
+            <a className="od-btn" href={zalo(w.customerPhone)} target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>
+            <button className="od-link" disabled={off} onClick={() => patchWeb(w.id, { status: 'cancel' })}>Huỷ đơn</button>
+          </>
+        )}
+      </Card>
     );
   };
 
@@ -296,7 +284,7 @@ export default function OrdersBoard({ initial }: { initial: WebOrder[] }) {
           </div>
         )}
         {note && <p role="status" className={`od-note ${note.bad ? 'bad' : ''}`}>{note.text}</p>}
-        {orders && lost && <p className="od-note">Đang mất mạng. Thay đổi sẽ tự lưu khi có mạng lại.</p>}
+        {orders && lost && <p className="od-note">Đang mất mạng. Giữ trang này mở, thay đổi sẽ tự lưu khi có mạng lại.</p>}
         {remind.blocked && <p className="od-note">Trình duyệt đang chặn chuông nhắc. Chạm vào trang một lần để bật.</p>}
         {orders && remind.askNotify && (
           <p className="od-note od-ask">Bật thông báo để máy nhắc trước giờ giao 30 phút.<button className="od-btn" onClick={remind.allowNotify}>Bật thông báo</button></p>
@@ -312,12 +300,10 @@ export default function OrdersBoard({ initial }: { initial: WebOrder[] }) {
         )}
 
         {orders && (
-          <dl className="od-stats">
-            <div><dt>Giao hôm nay</dt><dd>{list.filter(match.today).length}</dd></div>
-            <div><dt>Chưa giao</dt><dd>{list.filter(match.pending).length}</dd></div>
-            <div><dt>Doanh thu tháng này</dt><dd>{money(sum((o) => (o.giao || '').slice(0, 7) === today.slice(0, 7), (o) => Number(o.gia) || 0))}</dd></div>
-            <div><dt>Chưa thu</dt><dd>{money(sum(() => true, owed))}</dd></div>
-          </dl>
+          <p className="od-money">
+            <span>Doanh thu tháng này <b>{money(sum((o) => (o.giao || '').slice(0, 7) === today.slice(0, 7), (o) => Number(o.gia) || 0))}</b></span>
+            <span>Chưa thu <b>{money(sum(() => true, owed))}</b></span>
+          </p>
         )}
 
         <div className="od-tabs" role="group" aria-label="Lọc đơn">
@@ -329,24 +315,22 @@ export default function OrdersBoard({ initial }: { initial: WebOrder[] }) {
         </div>
 
         {orders && filter !== 'cancel' && (
-          <div className="od-filter">
-            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm tên, SĐT, loại hoa, địa chỉ" aria-label="Tìm đơn" />
-            <select value={src} onChange={(e) => setSrc(e.target.value)} aria-label="Nguồn khách">
-              <option value="">Mọi nguồn khách</option>
-              {Object.entries(SRC).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-            </select>
-            <select value={work} onChange={(e) => setWork(e.target.value)} aria-label="Tình trạng làm hoa">
-              <option value="">Mọi tình trạng</option>
-              <option value="making">Chưa xong hoa</option>
-              <option value="made">Đã xong hoa</option>
-              <option value="unprinted">Chưa in chữ</option>
-            </select>
-          </div>
+          <input className="od-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm tên, SĐT, loại hoa, địa chỉ" aria-label="Tìm đơn" />
         )}
 
         {filter === 'cancel' && <div className="od-list">{cancelled.map(webCard)}</div>}
         {filter === 'cancel' && !cancelled.length && <div className="od-empty"><b>Không có đơn huỷ</b></div>}
-        {(user === undefined || (user && !orders)) && !note?.bad && <div className="od-empty">Đang mở sổ đơn…</div>}
+        {opening && !note?.bad && (
+          <div className="od-empty">
+            {slow ? (
+              <>
+                <b>Chưa kết nối được sổ đơn</b>
+                Trang vẫn đang thử lại. Nếu chờ lâu: kiểm tra mạng, tắt VPN hoặc tiện ích chặn quảng cáo, rồi bấm Thử lại.
+                <br /><button className="od-btn" onClick={() => location.reload()}>Thử lại</button>
+              </>
+            ) : 'Đang mở sổ đơn…'}
+          </div>
+        )}
         {orders && filter !== 'cancel' && !rows.length && (
           <div className="od-empty">
             {list.length ? <><b>Không có đơn nào khớp</b>Đổi mục lọc hoặc xoá chữ tìm kiếm để xem đơn khác.</>
@@ -359,38 +343,23 @@ export default function OrdersBoard({ initial }: { initial: WebOrder[] }) {
             const day = dayKey(o.giao), head = day !== lastDay || !lastDay;
             lastDay = day;
             const late = !o.daGiao && !!o.giao && !!nowKey && o.giao < nowKey;
-            const debt = owed(o);
             return (
               <div key={o.id} className="od-row">
                 {head && <h2 className="od-day">{dayLabel(day)}</h2>}
-                <article className={`od-order ${o.daGiao ? 'over' : ''}`}>
-                  <div className="od-bar">
-                    <b className="od-hour">{fmtTime(o.giao)}</b>
-                    {late && <span className="od-late">Quá giờ</span>}
-                    <span className="od-src">{SRC[o.nguon] || 'Khác'}</span>
-                    <time>Đặt lúc {fmtTime(o.gioDat)} {fmtDate(o.gioDat)}</time>
-                    <span className={`od-pay ${debt ? 'no' : 'yes'}`}>{debt ? `Còn thu ${money(debt)}` : 'Đã thu đủ'}</span>
-                  </div>
-                  <Body o={o} />
-                  <div className="od-steps" role="group" aria-label="Tiến độ đơn">
-                    {STEPS.map(([k, name]) => (
-                      <button key={k} aria-pressed={!!o[k]} onClick={() => toggle(o, k)}><i aria-hidden="true" />{name}</button>
-                    ))}
-                  </div>
-                  <div className="od-acts">
-                    <button className="od-btn" onClick={() => printInvoice(o, shop)}>In hoá đơn</button>
-                    <button className="od-btn" onClick={() => { setEditing(o); setOpen('form'); }}>Sửa</button>
-                    {(o.sdtDat || o.sdt) && <a className="od-btn" href={zalo(o.sdtDat || o.sdt)} target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>}
-                    <div className="od-more"><button className="od-link del" onClick={() => remove(o)}>Xoá</button></div>
-                  </div>
-                </article>
+                <Card o={o} time={fmtTime(o.giao)} sub={late ? 'Quá giờ' : ''} late={late}>
+                  {STEPS.map(([k, name]) => (
+                    <button key={k} className="od-tick" aria-pressed={!!o[k]} onClick={() => toggle(o, k)}><i aria-hidden="true" />{name}</button>
+                  ))}
+                  <button className="od-btn" onClick={() => printInvoice(o, shop)}>In hoá đơn</button>
+                  <button className="od-btn" onClick={() => { setEditing(o); setOpen('form'); }}>Sửa</button>
+                </Card>
               </div>
             );
           })}
         </div>
 
         <details className="od-kit">
-          <summary>Công cụ và cài đặt</summary>
+          <summary>Cài đặt</summary>
           <div>
             <button className="od-btn" onClick={testTelegram}>Thử thông báo Telegram</button>
             <button className="od-btn" onClick={remind.toggleSound}>{remind.soundOn ? 'Tắt chuông nhắc giao' : 'Bật chuông nhắc giao'}</button>
@@ -398,9 +367,6 @@ export default function OrdersBoard({ initial }: { initial: WebOrder[] }) {
               <>
                 <button className="od-btn" onClick={() => setOpen('shop')}>Thông tin in hoá đơn</button>
                 <button className="od-btn" onClick={excel}>Xuất Excel</button>
-                <button className="od-btn" onClick={backup}>Sao lưu sổ đơn</button>
-                <button className="od-btn" onClick={() => file.current?.click()}>Nhập file sao lưu</button>
-                <input ref={file} type="file" accept=".json,application/json" hidden onChange={(e) => { restore(e.target.files?.[0]); e.target.value = ''; }} />
                 <button className="od-btn" onClick={() => store.logout()}>Đăng xuất sổ đơn</button>
                 <button className="od-btn danger" disabled={busy === 'clear' || !list.length || !online} onClick={clearAll}>Xoá hết đơn trong sổ</button>
               </>
@@ -410,7 +376,7 @@ export default function OrdersBoard({ initial }: { initial: WebOrder[] }) {
         </details>
       </div>
 
-      {open === 'form' && <OrderForm order={editing} onSave={save} onClose={() => setOpen(null)} />}
+      {open === 'form' && <OrderForm order={editing} onSave={save} onDelete={editing ? () => remove(editing) : undefined} onClose={() => setOpen(null)} />}
       {open === 'bill' && <BillDialog orders={list} onClose={() => setOpen(null)} />}
       {open === 'shop' && store && (
         <ShopDialog shop={shop} onClose={() => setOpen(null)} onSave={(s) => {
@@ -423,33 +389,34 @@ export default function OrdersBoard({ initial }: { initial: WebOrder[] }) {
   );
 }
 
-function Body({ o, when, memo }: { o: LedgerBody; when?: string; memo?: string }) {
+/** Một đơn: giờ giao bên trái, nội dung ở giữa, tiền bên phải, nút ở dưới */
+function Card({ o, time, sub, late, code, children }: {
+  o: LedgerBody; time: string; sub?: string; late?: boolean; code?: string; children: React.ReactNode;
+}) {
+  const debt = owed(o);
+  const other = o.nguoiNhan && (o.nguoiNhan !== o.nguoiDat || (o.sdt && o.sdt !== o.sdtDat));
   return (
-    <div className="od-body">
-      <div className="od-item">
+    <article className={`od-order ${o.daGiao ? 'over' : ''}`}>
+      <div className="od-main">
+        <div className="od-hour">{time}{sub && <small className={late ? 'late' : ''}>{sub}</small>}</div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {o.hinh && <img src={o.hinh} alt="" loading="lazy" />}
-        <div>
-          <p className="od-name">{o.loaiHoa}</p>
-          <p className="od-sum">{money(o.gia)}</p>
-          {Number(o.coc) > 0 && <p>Đã cọc {money(o.coc)}</p>}
-          {memo && <p>Nội dung CK: {memo}</p>}
+        {o.hinh ? <img src={o.hinh} alt="" loading="lazy" /> : null}
+        <div className="od-info">
+          <h3>{o.loaiHoa}</h3>
+          <p>{o.nguoiDat} <Phone n={o.sdtDat || (other ? '' : o.sdt)} /> <span>({SRC[o.nguon] || 'Khác'})</span></p>
+          {other && <p>Giao cho {o.nguoiNhan} <Phone n={o.sdt} /></p>}
+          {o.diaChi && <p>{o.diaChi}</p>}
+          {o.inChu && <p><span>In chữ:</span> {o.inChu}</p>}
+          {o.ghiChu && <p><span>Dặn:</span> {o.ghiChu}</p>}
+          {code && <p><span>Nội dung CK:</span> {code}</p>}
+        </div>
+        <div className="od-cost">
+          <b>{money(o.gia)}</b>
+          <span className={debt ? 'no' : 'yes'}>{!debt ? 'Đã thu đủ' : debt === Number(o.gia) ? 'Chưa thu tiền' : `Còn thu ${money(debt)}`}</span>
         </div>
       </div>
-      <div>
-        {when && <p className="od-time">{when}</p>}
-        <p className="od-addr">{o.diaChi || 'Chưa có địa chỉ giao'}</p>
-        <dl>
-          <dt>Người đặt</dt><dd>{o.nguoiDat} <Phone n={o.sdtDat} /></dd>
-          {(o.nguoiNhan || o.sdt) && <><dt>Người nhận</dt><dd>{o.nguoiNhan} <Phone n={o.sdt} /></dd></>}
-        </dl>
-      </div>
-      <div className="od-text">
-        {o.inChu && <><h3>Nội dung in chữ</h3><p>{o.inChu}</p></>}
-        {o.ghiChu && <><h3>Khách dặn</h3><p>{o.ghiChu}</p></>}
-        {!o.inChu && !o.ghiChu && <p className="od-none">Không có lời nhắn.</p>}
-      </div>
-    </div>
+      <div className="od-acts">{children}</div>
+    </article>
   );
 }
 

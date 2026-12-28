@@ -3,8 +3,7 @@
 import { getApps, initializeApp } from 'firebase/app';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth';
 import {
-  addDoc, collection, deleteDoc, doc, initializeFirestore, onSnapshot, persistentLocalCache,
-  persistentMultipleTabManager, setDoc, updateDoc, writeBatch, type Firestore,
+  addDoc, collection, deleteDoc, doc, initializeFirestore, memoryLocalCache, onSnapshot, setDoc, updateDoc, type Firestore,
 } from 'firebase/firestore';
 import type { LedgerBody, LedgerOrder, Shop } from './types';
 
@@ -20,10 +19,10 @@ const firebaseConfig = {
 let fdb: Firestore | null = null;
 function init() {
   const app = getApps()[0] ?? initializeApp(firebaseConfig);
-  fdb ??= initializeFirestore(app, {
-    localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
-  });
-  return { auth: getAuth(app), orders: collection(fdb, 'orders'), shop: doc(fdb, 'settings', 'shop'), db: fdb };
+  // Mỗi tab tự kết nối riêng. Không dùng bộ nhớ chung giữa các tab: khi đó một tab nền bị Chrome cho "ngủ"
+  // có thể giữ quyền kết nối và làm mọi tab khác đứng ở "Đang mở sổ đơn".
+  fdb ??= initializeFirestore(app, { localCache: memoryLocalCache() });
+  return { auth: getAuth(app), orders: collection(fdb, 'orders'), shop: doc(fdb, 'settings', 'shop') };
 }
 
 export const watchUser = (cb: (email: string | null) => void) =>
@@ -61,12 +60,3 @@ export const putOrder = (id: string, body: LedgerBody) => setDoc(doc(init().orde
 export const patchOrder = (id: string, patch: Partial<LedgerBody>) => updateDoc(doc(init().orders, id), patch);
 export const removeOrder = (id: string) => deleteDoc(doc(init().orders, id));
 export const saveShop = (s: Shop) => setDoc(init().shop, s);
-
-export async function importOrders(list: LedgerOrder[]) {
-  const { db, orders } = init();
-  for (let i = 0; i < list.length; i += 400) {
-    const batch = writeBatch(db);
-    list.slice(i, i + 400).forEach(({ id, ...body }) => batch.set(doc(orders, String(id).replace(/\//g, '_')), body));
-    await batch.commit();
-  }
-}
