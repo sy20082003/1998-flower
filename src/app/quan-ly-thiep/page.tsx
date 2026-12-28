@@ -3,7 +3,8 @@ import { isAdmin } from '@/lib/thiep/auth';
 import { listCards } from '@/lib/thiep/cards';
 import Login from './Login';
 import Dashboard from './Dashboard';
-import '../thiep/thiep.css';
+import '../quan-ly-don/orders.css';
+import './cards.css';
 
 // Trang nội bộ: tải ảnh thiệp, lấy mã QR. Mật khẩu = biến THIEP_ADMIN_PASSWORD.
 export const dynamic = 'force-dynamic';

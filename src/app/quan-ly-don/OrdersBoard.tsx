@@ -1,8 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import AdminTop from '@/components/AdminTop';
 import type { OrderStatus, WebOrder } from '@/lib/orders';
 import { reminderText } from '@/lib/so-don/bill';
 import { printInvoice } from '@/lib/so-don/print';
@@ -273,18 +273,7 @@ export default function OrdersBoard({ initial }: { initial: WebOrder[] }) {
   let lastDay = '';
   return (
     <main className="od">
-      <header className="od-top">
-        <div className="od-wrap">
-          <Link href="/">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logoweb.png" alt="1998 Flower, về trang chủ" />
-          </Link>
-          <nav className="od-nav" aria-label="Trang quản lý">
-            <a href="/quan-ly-don" aria-current="page">Quản lý đơn</a>
-            <a href="/quan-ly-thiep">Thiệp QR</a>
-          </nav>
-        </div>
-      </header>
+      <AdminTop />
 
       <div className="od-wrap">
         <div className="od-head">

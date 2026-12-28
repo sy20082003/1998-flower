@@ -24,25 +24,17 @@ export default function Login({ title = 'Thiệp QR', hint = 'Đăng nhập đ�
   }
 
   return (
-    <main className="tq login">
+    <main className="od od-gate">
       <form onSubmit={submit}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logoweb.png" alt="1998 Flower" />
         <h1>{title}</h1>
-        <p>1998 Flower</p>
         <p>{hint}</p>
-        <label className="lbl" htmlFor="pw">Mật khẩu</label>
-        <input
-          id="pw"
-          className="field"
-          type="password"
-          autoComplete="current-password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          autoFocus
-        />
-        {error && <p className="err">{error}</p>}
-        <button className="btn primary" disabled={busy || !password}>
-          {busy ? 'Đang vào…' : 'Đăng nhập'}
-        </button>
+        <label>Mật khẩu
+          <input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} autoFocus />
+        </label>
+        {error && <p className="od-note bad" role="alert">{error}</p>}
+        <button className="od-btn main" disabled={busy || !password}>{busy ? 'Đang vào…' : 'Đăng nhập'}</button>
       </form>
     </main>
   );

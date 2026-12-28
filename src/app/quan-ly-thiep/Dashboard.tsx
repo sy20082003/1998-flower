@@ -3,9 +3,13 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import QRCode from 'qrcode';
+import AdminTop from '@/components/AdminTop';
 import type { Card } from '@/lib/thiep/cards';
 
-const COLORS = ['#1e1e1e', '#d4607a', '#b03a5b', '#3a6b4e', '#1f4e8c', '#8a5a14'];
+const COLOR_NAMES: Record<string, string> = {
+  '#1e1e1e': 'Đen', '#d4607a': 'Hồng', '#b03a5b': 'Đỏ mận', '#3a6b4e': 'Xanh lá', '#1f4e8c': 'Xanh dương', '#8a5a14': 'Nâu vàng',
+};
+const COLORS = Object.keys(COLOR_NAMES);
 
 /** Thu nhỏ ảnh AI (thường rất nặng) về tối đa 2400px để khách mở nhanh trên 4G. */
 async function shrink(file: File): Promise<Blob> {
@@ -105,20 +109,22 @@ function CardItem({ card, color, onDelete, onToast }: {
   }
 
   return (
-    <article className="item">
-      <img className="thumb" src={card.imageUrl} alt={card.title} loading="lazy" />
-      <div>
-        <h3>{card.title}</h3>
-        <p className="link">{url}</p>
-        <div className="acts">
-          <a className="btn sm" href={`/thiep/${card.slug}`} target="_blank" rel="noreferrer">Xem thiệp</a>
-          <button className="btn sm" onClick={copy}>Sao chép link</button>
-          <button className="btn sm primary" onClick={dlFramed}>Tải QR có khung</button>
-          <button className="btn sm" onClick={dlQR}>Tải QR trơn</button>
-          <button className="btn sm danger" onClick={remove}>Xoá</button>
+    <article className="th-card">
+      <div className="th-main">
+        <img src={card.imageUrl} alt="" loading="lazy" />
+        <div>
+          <h3>{card.title}</h3>
+          <p>{url.replace(/^https?:\/\/(www\.)?/, '')}</p>
         </div>
+        {qr ? <img className="th-qr" src={qr} alt={`Mã QR của ${card.title}`} /> : <div className="th-qr" />}
       </div>
-      {qr ? <img className="qr" src={qr} alt={`Mã QR của ${card.title}`} /> : <div className="qr" />}
+      <div className="od-acts">
+        <button className="od-btn main" onClick={dlFramed}>Tải QR có khung</button>
+        <button className="od-btn" onClick={dlQR}>Tải QR trơn</button>
+        <button className="od-btn" onClick={copy}>Sao chép link</button>
+        <a className="od-btn" href={`/thiep/${card.slug}`} target="_blank" rel="noreferrer">Xem thiệp</a>
+        <div className="od-more"><button className="od-link del" onClick={remove}>Xoá</button></div>
+      </div>
     </article>
   );
 }
@@ -210,79 +216,66 @@ export default function Dashboard({ initial }: { initial: Card[] }) {
   }
 
   return (
-    <main className="tq tq-page"><div className="admin">
-      <header>
-        <h1>Thiệp QR</h1>
-        <button className="btn sm" onClick={logout}>Đăng xuất</button>
-      </header>
+    <main className="od">
+      <AdminTop />
+      <div className="od-wrap">
+        <div className="od-head">
+          <h1>Thiệp QR</h1>
+          <div className="od-tools"><button className="od-btn" onClick={logout}>Đăng xuất</button></div>
+        </div>
 
-      <div className="grid">
-        <form className="panel" onSubmit={submit}>
-          <h2>Tạo thiệp mới</h2>
-          <p className="hint" style={{ marginBottom: 12 }}>Tải ảnh thiệp bạn đã thiết kế, hệ thống sẽ tạo mã QR để in hoặc gửi.</p>
+        <div className="th-grid">
+          <form className="th-panel th-new" onSubmit={submit}>
+            <h2>Tạo thiệp mới</h2>
+            <div
+              className={`th-drop${over ? ' over' : ''}${preview ? ' has' : ''}`}
+              onDragOver={(e) => { e.preventDefault(); setOver(true); }}
+              onDragLeave={() => setOver(false)}
+              onDrop={(e) => { e.preventDefault(); setOver(false); pick(e.dataTransfer.files?.[0]); }}
+            >
+              {preview ? <img src={preview} alt="Ảnh thiệp đã chọn" /> : (
+                <div>
+                  <b>Chọn hoặc kéo ảnh thiệp vào đây</b>
+                  <small>Ảnh dọc 4:5 hoặc 9:16 đẹp nhất trên điện thoại</small>
+                </div>
+              )}
+              <input type="file" accept="image/*" aria-label="Chọn ảnh thiệp" onChange={(e) => pick(e.target.files?.[0])} />
+            </div>
+            <label>Tên thiệp
+              <input placeholder="Chúc mừng sinh nhật chị Lan" value={title} onChange={(e) => setTitle(e.target.value)} />
+              <small>Hiện trên phong bì và khi gửi link qua Zalo, Messenger.</small>
+            </label>
+            <label>Lời nhắn (không bắt buộc)
+              <textarea rows={3} placeholder="Hiện bên dưới tấm thiệp" value={message} onChange={(e) => setMessage(e.target.value)} />
+            </label>
+            <label>Đường dẫn riêng (không bắt buộc)
+              <input placeholder="sinh-nhat-lan" value={slug} onChange={(e) => setSlug(e.target.value)} />
+              <small>Để trống thì web tự tạo mã khó đoán.</small>
+            </label>
+            {error && <p className="od-note bad" role="alert">{error}</p>}
+            <button className="od-btn main" disabled={busy || !file}>{busy ? 'Đang tải lên…' : 'Tạo thiệp'}</button>
+          </form>
 
-          <div
-            className={`drop${over ? ' over' : ''}`}
-            onDragOver={(e) => { e.preventDefault(); setOver(true); }}
-            onDragLeave={() => setOver(false)}
-            onDrop={(e) => { e.preventDefault(); setOver(false); pick(e.dataTransfer.files?.[0]); }}
-          >
-            {preview ? (
-              <img src={preview} alt="Ảnh thiệp đã chọn" />
-            ) : (
-              <div>
-                <strong>Chọn hoặc kéo ảnh thiệp vào đây</strong>
-                <div className="hint">JPG, PNG, WEBP · ảnh dọc 4:5 hoặc 9:16 xem đẹp nhất trên điện thoại</div>
+          <section>
+            <div className="th-bar">
+              <h2>Thiệp đã tạo ({cards.length})</h2>
+              <div className="th-colors" role="group" aria-label="Màu mã QR">
+                <span>Màu mã QR</span>
+                {COLORS.map((c) => (
+                  <button key={c} type="button" style={{ background: c }} aria-pressed={c === color} aria-label={COLOR_NAMES[c]} title={COLOR_NAMES[c]} onClick={() => chooseColor(c)} />
+                ))}
               </div>
-            )}
-            <input type="file" accept="image/*" aria-label="Chọn ảnh thiệp" onChange={(e) => pick(e.target.files?.[0])} />
-          </div>
-
-          <label className="lbl" htmlFor="t">Tên thiệp</label>
-          <input id="t" className="field" placeholder="Chúc mừng sinh nhật chị Lan" value={title} onChange={(e) => setTitle(e.target.value)} />
-          <p className="hint">Hiện trên phong bì và khi chia sẻ link qua Zalo/Messenger.</p>
-
-          <label className="lbl" htmlFor="m">Lời nhắn thêm (không bắt buộc)</label>
-          <textarea id="m" className="field" placeholder="Hiện bên dưới tấm thiệp" value={message} onChange={(e) => setMessage(e.target.value)} />
-
-          <label className="lbl" htmlFor="s">Đường dẫn riêng (không bắt buộc)</label>
-          <input id="s" className="field" placeholder="vd: sinh-nhat-lan" value={slug} onChange={(e) => setSlug(e.target.value)} />
-          <p className="hint">Để trống thì hệ thống tự tạo mã ngẫu nhiên, khó đoán hơn.</p>
-
-          {error && <p className="err">{error}</p>}
-          <button className="btn primary" style={{ width: '100%', marginTop: 16 }} disabled={busy || !file}>
-            {busy ? 'Đang tải lên…' : 'Tạo thiệp + mã QR'}
-          </button>
-        </form>
-
-        <section className="panel">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 14 }}>
-            <h2>Thiệp đã tạo ({cards.length})</h2>
-            <div className="colorrow" role="group" aria-label="Màu mã QR">
-              {COLORS.map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  className="qr-color"
-                  style={{ background: c }}
-                  aria-pressed={c === color}
-                  aria-label={`Màu QR ${c}`}
-                  onClick={() => chooseColor(c)}
-                />
+            </div>
+            <div className="th-list">
+              {cards.length === 0 && <div className="od-empty"><b>Chưa có thiệp nào</b>Chọn ảnh thiệp để tạo mã QR đầu tiên.</div>}
+              {cards.map((c) => (
+                <CardItem key={c.slug} card={c} color={color} onDelete={remove} onToast={setToast} />
               ))}
             </div>
-          </div>
-          <div className="list">
-            {cards.length === 0 && <p className="empty">Chưa có thiệp nào. Tải ảnh thiệp đầu tiên ở bên trái nhé.</p>}
-            {cards.map((c) => (
-              <CardItem key={c.slug} card={c} color={color} onDelete={remove} onToast={setToast} />
-            ))}
-          </div>
-        </section>
+          </section>
+        </div>
       </div>
-
-      {toast && <div className="toast" role="status">{toast}</div>}
-      </div>
+      {toast && <div className="th-toast" role="status">{toast}</div>}
     </main>
   );
 }

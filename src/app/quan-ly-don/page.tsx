@@ -3,7 +3,6 @@ import { isAdmin } from '@/lib/thiep/auth';
 import { listOrders } from '@/lib/orders';
 import Login from '../quan-ly-thiep/Login';
 import OrdersBoard from './OrdersBoard';
-import '../thiep/thiep.css';
 import './orders.css';
 import './print.css';
 
