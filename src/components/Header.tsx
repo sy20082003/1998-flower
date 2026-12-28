@@ -7,15 +7,6 @@ import type { Product } from "@/data/products";
 import { searchWithNearby } from "@/lib/search";
 import Image from "next/image";
 
-// Icon hiển thị cạnh từng nhóm danh mục trong menu mobile
-const groupIcons: Record<string, string> = {
-  "hoa-sinh-nhat": "🎂",
-  "hoa-khai-truong": "🏮",
-  "hoa-tang-le": "🕊️",
-  "chu-de": "🎀",
-  "thiet-ke": "💐",
-};
-
 export default function Header() {
   const router = useRouter();
 
@@ -218,80 +209,62 @@ export default function Header() {
         aria-hidden={!menuOpen}
       >
         <div className="mobileDrawerHeader">
-          <div>
-            <span className="mobileDrawerTitle">Danh mục sản phẩm</span>
-            <span className="mobileDrawerSub">1998 Flower · Giao hoa nhanh TP.HCM</span>
-          </div>
+          <span className="mobileDrawerTitle">Danh mục hoa</span>
           <button className="mobileCloseBtn" aria-label="Đóng menu" onClick={closeMenu}>
-            ✕
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </button>
         </div>
 
         <div className="mobileDrawerBody">
           {navGroups.map((group) => {
-            const hasChildren = !!group.children && group.children.length > 0;
+            const children = group.children ?? [];
             const isOpen = openGroup === group.slug;
-            const icon = groupIcons[group.slug] ?? "🌸";
+            const inner = (
+              <>
+                <span className="mobileGroupLabel">{group.label}</span>
+                <svg className="mobileGroupChevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={children.length ? "M6 9l6 6 6-6" : "M9 6l6 6-6 6"} />
+                </svg>
+              </>
+            );
 
             // Nhóm không có danh mục con -> bấm là đi thẳng tới trang danh mục
-            if (!hasChildren) {
+            if (!children.length) {
               return (
                 <div className="mobileGroup" key={group.slug}>
-                  <Link
-                    href={`/danh-muc/${group.slug}`}
-                    className="mobileGroupRow"
-                    onClick={closeMenu}
-                  >
-                    <span className="mobileGroupIcon">{icon}</span>
-                    <span className="mobileGroupLabel">{group.label}</span>
-                    <span className="mobileGroupChevron chevRight" aria-hidden="true">›</span>
-                  </Link>
+                  <Link href={`/danh-muc/${group.slug}`} className="mobileGroupRow" onClick={closeMenu}>{inner}</Link>
                 </div>
               );
             }
 
             return (
               <div className={`mobileGroup ${isOpen ? "open" : ""}`} key={group.slug}>
-                <button
-                  type="button"
-                  className="mobileGroupRow"
-                  aria-expanded={isOpen}
-                  onClick={() => toggleGroup(group.slug)}
-                >
-                  <span className="mobileGroupIcon">{icon}</span>
-                  <span className="mobileGroupLabel">{group.label}</span>
-                  <span className="mobileGroupChevron" aria-hidden="true">▾</span>
+                <button type="button" className="mobileGroupRow" aria-expanded={isOpen} onClick={() => toggleGroup(group.slug)}>
+                  {inner}
                 </button>
-
                 <div className={`mobileSubList ${isOpen ? "open" : ""}`}>
                   <div className="mobileSubInner">
-                    <Link
-                      href={`/danh-muc/${group.slug}`}
-                      className="mobileSubLink mobileSubLinkAll"
-                      onClick={closeMenu}
-                    >
-                      Xem tất cả {group.label} →
-                    </Link>
-                    {group.children!.map((child) => (
-                      <Link
-                        href={`/danh-muc/${child.slug}`}
-                        key={child.slug}
-                        className="mobileSubLink"
-                        onClick={closeMenu}
-                      >
+                    {children.map((child) => (
+                      <Link href={`/danh-muc/${child.slug}`} key={child.slug} className="mobileSubLink" onClick={closeMenu}>
                         {child.label}
                       </Link>
                     ))}
+                    <Link href={`/danh-muc/${group.slug}`} className="mobileSubLink mobileSubLinkAll" aria-label={`Xem tất cả ${group.label}`} onClick={closeMenu}>
+                      Xem tất cả
+                    </Link>
                   </div>
                 </div>
               </div>
             );
           })}
+        </div>
 
-          <a href="tel:0976848744" className="mobileHotlineBanner" onClick={closeMenu}>
-            <span aria-hidden="true">📞</span>
-            <span>Freeship toàn TP.HCM — Gọi ngay 0976 848 744</span>
-          </a>
+        <div className="mobileDrawerFoot">
+          <p>Giao hoa miễn phí toàn TP.HCM</p>
+          <div>
+            <a href="tel:0976848744" className="footCall" onClick={closeMenu}>Gọi 0976 848 744</a>
+            <a href="https://zalo.me/0976848744" className="footZalo" target="_blank" rel="noopener noreferrer" onClick={closeMenu}>Nhắn Zalo</a>
+          </div>
         </div>
       </aside>
     </>
