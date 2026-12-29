@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import Snowfall from "@/components/Snowfall";
+import TetPetals from "@/components/TetPetals";
 import "./globals.css";
 import { allProducts } from "@/data/products";
 import { SITE, SITE_URL, abs, priceNumber } from "@/lib/site";
@@ -102,7 +102,7 @@ export default function RootLayout({
       </head>
       <body>
         {children}
-        <Snowfall />
+        <TetPetals />
 
         {/* Google tag (gtag.js) - tải sau khi trang đã tương tác để không làm chậm trang */}
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />

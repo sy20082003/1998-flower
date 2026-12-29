@@ -996,7 +996,7 @@ a { text-decoration: none; color: inherit; }
 .zoomOpen { position: relative; display: inline-block; width: 100%; max-width: 450px; padding: 0; border: 0; border-radius: 12px; background: none; font: inherit; cursor: zoom-in; }
 .zoomOpen img { display: block; }
 .zoomOpen:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
-.zoomHint { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 7px; padding: 8px 13px 8px 10px; border-radius: 20px; background: rgba(255,255,255,.94); color: var(--dark); font-size: 14px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+.zoomHint { position: absolute; left: 12px; bottom: 12px; display: flex; align-items: center; gap: 7px; padding: 8px 13px 8px 10px; border-radius: 20px; background: rgba(255,255,255,.94); color: var(--dark); font-size: 14px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
 .zoomHint svg { width: 18px; height: 18px; }
 .zoomHint svg, .zoomBtn svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .zoomBox { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; }
