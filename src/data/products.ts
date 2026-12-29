@@ -1,4 +1,5 @@
 import { colorsOf } from "./productColors";
+import { themeSlugs } from "./themeProducts";
 // src/data/products.ts
 
 export interface Product {
@@ -304,73 +305,26 @@ const cheapBirthdayProducts: Product[] = (() => {
     .sort((a, b) => priceOf(a) - priceOf(b));
 })();
 
-// Hoa 8-3 / 20-10: các bó hoa hồng đỏ và hồng ngọt ngào hợp tặng Ngày Phụ nữ.
-// Muốn thêm/bớt mẫu: sửa danh sách "slug" bên dưới (slug là phần sau /san-pham/ trên đường dẫn sản phẩm).
-const womenDaySlugs: string[] = [
-  "doa-hoa-dinh-menh",         // Đóa Hoa Định Mệnh 🌺 - 400,000₫
-  "nu-hoang-anh-do",           // Nữ Hoàng Ánh Đỏ - 400,000₫
-  "kieu-sa-long-lay",          // Kiêu Sa Lộng Lẫy - 1,200,000₫
-  "nang-hong-diu-em",          // Nắng Hồng Dịu Êm - 700,000₫
-  "diu-dang-thang-nam",        // Dịu Dàng Tháng Năm - 600,000₫
-  "anh-sao-lap-lanh",          // Ánh Sao Lấp Lánh - 350,000₫
-  "tron-doi-ben-nhau",         // Trọn Đời Bên Nhau - 450,000₫
-  "nang-tho",                  // Nàng Thơ - 500,000₫
-  "yeu-thuong-vung-ve",        // Yêu Thương Vụng Về - 400,000₫
-  "chom-yeu",                  // Chớm Yêu - 370,000₫
-  "huong-xua-nong-nan",        // Hương Xưa Nồng Nàn - 700,000₫
-  "dao-hong-tho-mong",         // Đào Hồng Thơ Mộng - 380,000₫
-  "lac-than-yeu-thuong",       // Lạc Thần Yêu Thương - 380,000₫
-  "anh-hong-ruc-ro",           // Ánh Hồng Rực Rỡ - 400,000₫
-  "tinh-ca-mua-ha",            // Tình Ca Mùa Hạ - 700,000₫
-  "net-duyen-tham",            // Nét Duyên Thầm - 500,000₫
-  "chuyen-tinh-lang-man",      // Chuyện Tình Lãng Mạn - 350,000₫
-  "tia-nang-ngay-moi",         // Tia Nắng Ngày Mới - 400,000₫
-  "mong-mo-thieu-nu",          // Mộng Mơ Thiếu Nữ - 450,000₫
-  "em-la-mua-xuan",            // Em Là Mùa Xuân - 350,000₫
-  "doa-hong-kieu-hanh",        // Đóa Hồng Kiêu Hãnh - 850,000₫
-  "mien-ky-uc-ngot",           // Miền Ký Ức Ngọt - 1,000,000₫
-];
-const womenDayProducts: Product[] = (() => {
-  const pool = [...boProducts, ...saleProducts, ...boSpThemProducts, ...popularProducts, ...newProducts];
-  return womenDaySlugs
-    .map((slug) => pool.find((p) => p.slug === slug))
-    .filter((p): p is Product => Boolean(p));
-})();
-
-// Hoa Tốt Nghiệp: các bó hoa tông hồng phấn và vàng (tươi sáng, hợp tặng ngày tốt nghiệp).
-// Muốn thêm/bớt mẫu: sửa danh sách "slug" bên dưới (slug là phần sau /san-pham/ trên đường dẫn sản phẩm).
-const graduationSlugs: string[] = [
-  "dieu-ky-sac-hoa",               // Diệu Kỳ Sắc Hoa - 350,000₫ (vàng)
-  "hong-xinh-sizes",               // Hồng Xinh Size S - 150,000₫ (hồng phấn)
-  "moc-an",                        // Mộc An - 375,000₫ (vàng)
-  "chuyen-tinh-lang-man",          // Chuyện Tình Lãng Mạn - 350,000₫ (hồng phấn)
-  "dieu-valse-tinh-yeu",           // Điệu Valse Tình Yêu - 400,000₫ (vàng)
-  "ngat-ngay-huong-sac",           // Ngất Ngây Hương Sắc - 380,000₫ (hồng phấn)
-  "net-xuan-thi",                  // Nét Xuân Thì - 400,000₫ (vàng)
-  "dao-hong-tho-mong",             // Đào Hồng Thơ Mộng - 380,000₫ (hồng phấn)
-  "hoa-nang-ban-mai",              // Hoa Nắng Ban Mai - 400,000₫ (vàng)
-  "trai-tim-ruc-lua",              // Trái Tim Rực Lửa - 380,000₫ (hồng phấn)
-  "hoa-tinh-nhan",                 // Hoa Tình Nhân - 400,000₫ (vàng)
-  "mo-ve-em",                      // Mơ Về Em - 400,000₫ (hồng phấn)
-  "loi-ngo-yeu-thuong",            // Lời Ngỏ Yêu Thương - 400,000₫ (vàng)
-  "tinh-khoi-ngay-moi",            // Tinh Khôi Ngày Mới - 450,000₫ (hồng phấn)
-  "rang-ro-nu-cuoi",               // Rạng Rỡ Nụ Cười - 400,000₫ (vàng)
-  "chieu-thu-vuong-van",           // Chiều Thu Vương Vấn - 800,000₫ (hồng phấn)
-  "nu-cuoi-em-xinh",               // Nụ Cười Em Xinh - 430,000₫ (vàng)
-  "vuong-mien-tinh-yeu",           // Vương Miện Tình Yêu - 1,250,000₫ (hồng phấn)
-  "thanh-xuan-ruc-ro",             // Thanh Xuân Rực Rỡ - 450,000₫ (vàng)
-  "kem-vali",                      // Kem Vali 💛 - 450,000₫ (vàng)
-  "hoang-hon-tim",                 // Hoàng Hôn Tím - 450,000₫ (vàng)
-  "sac-yeu-vung-dai",              // Sắc Yêu Vụng Dại - 500,000₫ (vàng)
-  "ruc-ro-sac-xuan",               // Rực Rỡ Sắc Xuân - 550,000₫ (vàng)
-  "giac-mo-hong",                  // Giấc Mơ Hồng - 550,000₫ (vàng)
-  "loi-yeu-chua-noi",              // Lời Yêu Chưa Nói - 650,000₫ (vàng)
-];
-const graduationProducts: Product[] = (() => {
-  const pool = [...boProducts, ...saleProducts, ...boSpThemProducts, ...popularProducts, ...newProducts];
-  return graduationSlugs
-    .map((slug) => pool.find((p) => p.slug === slug))
-    .filter((p): p is Product => Boolean(p));
+// Các mục con của "Chủ Đề": danh sách mẫu nằm trong themeProducts.ts
+const themed = (slugs: string[]): Product[] => {
+  const pool = [...boProducts, ...saleProducts, ...boSpThemProducts, ...popularProducts, ...newProducts, ...openingAll];
+  return slugs.map((slug) => pool.find((p) => p.slug === slug)).filter((p): p is Product => Boolean(p));
+};
+const themes = {
+  congrats: themed(themeSlugs.congrats),
+  love: themed(themeSlugs.love),
+  valentine: themed(themeSlugs.valentine),
+  mother: themed(themeSlugs.mother),
+  womenDay: themed(themeSlugs.womenDay),
+  graduation: themed(themeSlugs.graduation),
+  tet: themed(themeSlugs.tet),
+};
+// Trang "Chủ Đề" (mục cha): gộp tất cả, lấy lần lượt mỗi chủ đề một mẫu, bỏ trùng
+const themeAll: Product[] = (() => {
+  const lists = Object.values(themes);
+  const out = new Set<Product>();
+  for (let i = 0; i < Math.max(...lists.map((l) => l.length)); i++) lists.forEach((l) => { if (l[i]) out.add(l[i]); });
+  return [...out];
 })();
 
 const newBasketSlugs = ["gio-hoa-nang-vang", "gio-hoa-vang-diu-ngot", "gio-hoa-hong-phan", "gio-hoa-hong-thuong-uyen", "gio-hoa-vang-son", "gio-hoa-tri-an", "gio-hoa-hong-do-thinh-vuong"];
@@ -420,7 +374,7 @@ export const products = {
   newProducts,
   birthday: birthdayProducts,
   birthdayCheap: cheapBirthdayProducts,
-  womenDay: womenDayProducts,
+  womenDay: themes.womenDay,
   opening: openingOrdered,
   openingKe,
   openingGio,
@@ -428,7 +382,7 @@ export const products = {
   gio: gioOrdered,
   ke: keProducts,
   funeral: [...funeralProducts, ...funeralSpThemProducts],
-  graduation: graduationProducts,
+  graduation: themes.graduation,
   // Bó hoa: mẫu bó mới nằm đầu danh sách (bỏ trùng, không lẫn giỏ hoa mới)
   // Thứ tự: mẫu mới nhất -> các đợt thêm sau -> bó cũ (boProducts, sale) ở phía sau
   bo: [...new Set([
@@ -437,6 +391,12 @@ export const products = {
     ...boProducts,
     ...saleProducts,
   ])],
+  congrats: themes.congrats,
+  love: themes.love,
+  valentine: themes.valentine,
+  mother: themes.mother,
+  tet: themes.tet,
+  themeAll,
 };
 
 export const allProducts: Record<string, Product> = {};

@@ -3,7 +3,11 @@ const nextConfig = {
   output: 'standalone',
   async redirects() {
     // Sổ đơn hoa cũ đã gộp vào trang Quản lý đơn
-    return ['/donhang', '/donhang/:path*'].map((source) => ({ source, destination: '/quan-ly-don', permanent: false }));
+    return [
+      ...['/donhang', '/donhang/:path*'].map((source) => ({ source, destination: '/quan-ly-don', permanent: false })),
+      // Danh mục Hoa Cưới Cầm Tay đã bỏ
+      { source: '/danh-muc/hoa-cuoi-cam-tay', destination: '/danh-muc/chu-de', permanent: false },
+    ];
   },
   async headers() {
     return [

@@ -53,15 +53,15 @@ export const navGroups: NavGroup[] = [
   {
     slug: "chu-de",
     label: "Chủ Đề",
+    dataKey: "themeAll",
     children: [
-      { slug: "hoa-chuc-mung", label: "Hoa Chúc Mừng", title: "Hoa Chúc Mừng" },
-      { slug: "hoa-cuoi-cam-tay", label: "Hoa Cưới Cầm Tay", title: "Hoa Cưới Cầm Tay" },
-      { slug: "hoa-tinh-yeu", label: "Hoa Tình Yêu", title: "Hoa Tình Yêu" },
-      { slug: "hoa-valentine", label: "Hoa Valentine", title: "Hoa Valentine" },
-      { slug: "ngay-cua-me", label: "Ngày Của Mẹ", title: "Ngày Của Mẹ" },
-      { slug: "hoa-8-3-20-10", label: "Hoa 8-3 / 20-10", title: "Hoa 8-3 / 20-10", dataKey: "womenDay" },
-      { slug: "hoa-tot-nghiep", label: "Hoa Tốt Nghiệp", title: "Hoa Tốt Nghiệp", dataKey: "graduation" },
-      { slug: "tet-am-lich", label: "Tết Âm Lịch", title: "Tết Âm Lịch" },
+      { slug: "hoa-chuc-mung", label: "Hoa Chúc Mừng", title: "Hoa Chúc Mừng", dataKey: "congrats", subtitle: "Bó, giỏ và kệ hoa mừng thăng chức, tân gia, kỷ niệm, sự kiện công ty" },
+      { slug: "hoa-tinh-yeu", label: "Hoa Tình Yêu", title: "Hoa Tình Yêu", dataKey: "love", subtitle: "Hoa tặng người yêu, tặng vợ và mừng kỷ niệm ngày cưới" },
+      { slug: "hoa-valentine", label: "Hoa Valentine", title: "Hoa Valentine", dataKey: "valentine", subtitle: "Hồng đỏ và hồng ngọt ngào cho ngày 14/2" },
+      { slug: "ngay-cua-me", label: "Ngày Của Mẹ", title: "Ngày Của Mẹ", dataKey: "mother", subtitle: "Cẩm chướng, hoa hồng và giỏ hoa tông dịu dàng tặng mẹ" },
+      { slug: "hoa-8-3-20-10", label: "Hoa 8-3 / 20-10", title: "Hoa 8-3 / 20-10", dataKey: "womenDay", subtitle: "Hoa tặng mẹ, tặng vợ, cô giáo và đồng nghiệp nữ" },
+      { slug: "hoa-tot-nghiep", label: "Hoa Tốt Nghiệp", title: "Hoa Tốt Nghiệp", dataKey: "graduation", subtitle: "Bó hoa tươi sáng mừng lễ tốt nghiệp, kèm banner theo tên" },
+      { slug: "tet-am-lich", label: "Tết Âm Lịch", title: "Tết Âm Lịch", dataKey: "tet", subtitle: "Hoa tông đỏ, vàng may mắn để chưng Tết và biếu tặng" },
     ],
   },
   {
