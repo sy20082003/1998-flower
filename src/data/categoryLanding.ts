@@ -1,14 +1,12 @@
 // src/data/categoryLanding.ts
 // Nội dung "trang đích" riêng cho một số danh mục (dùng cho quảng cáo Google Ads + SEO).
-// Danh mục nào có mục ở đây sẽ hiện thêm: tiêu đề SEO riêng, khối cam kết, nút Gọi/Zalo và Hỏi đáp.
+// Danh mục nào có mục ở đây sẽ hiện thêm: tiêu đề SEO riêng và phần Hỏi đáp.
 // Danh mục không có mục ở đây vẫn hiển thị như cũ.
 
 export interface CategoryLanding {
   seoTitle: string;        // ~60 ký tự
   seoDescription: string;  // ~155 ký tự
-  heading: string;         // Tiêu đề H1 trên trang
-  intro: string;           // 1–2 câu giới thiệu
-  promises: string[];      // Các cam kết ngắn (hiện dạng huy hiệu)
+  heading: string;         // Tiêu đề H1 (ẩn, dành cho Google)
   faq: { q: string; a: string }[];
 }
 
@@ -18,15 +16,6 @@ export const categoryLanding: Record<string, CategoryLanding> = {
     seoDescription:
       "Kệ hoa tang lễ, vòng hoa viếng trang trọng. Freeship toàn TP.HCM, giao trong 60 phút. Mở 6h–22h. Gọi/Zalo 0976 848 744.",
     heading: "Hoa Tang Lễ – Kệ Hoa Viếng, Vòng Hoa Chia Buồn",
-    intro:
-      "Kệ hoa viếng trang trọng, cắm từ hoa tươi trong ngày. Nhận đơn gấp, giao tận nhà tang lễ hoặc tư gia trong 60 phút, miễn phí giao hàng.",
-    promises: [
-      "🚚 Freeship toàn TP.HCM",
-      "⚡ Giao trong 60 phút",
-      "🕕 Nhận đơn 6h–22h mỗi ngày",
-      "📷 Gửi ảnh hoa thực tế trước khi giao",
-      "🎗️ Kèm băng chữ ghi lời chia buồn",
-    ],
     faq: [
       {
         q: "Đặt kệ hoa viếng bao lâu thì giao tới?",

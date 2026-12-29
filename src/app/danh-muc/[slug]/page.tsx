@@ -84,21 +84,8 @@ export default function CategoryPage({ params }: Props) {
         </div>
       </div>
 
-      {landing && (
-        <section className="catLanding">
-          <h1 className="catLandingTitle">{landing.heading}</h1>
-          <p className="catLandingIntro">{landing.intro}</p>
-          <div className="catLandingPromises">
-            {landing.promises.map((p) => (
-              <span key={p} className="badge">{p}</span>
-            ))}
-          </div>
-          <div className="catLandingCta">
-            <a href={`tel:${SITE.phone}`} className="btnPrimary">☎ Gọi Ngay {SITE.phoneDisplay}</a>
-            <a href={SITE.social.zalo} target="_blank" rel="noopener noreferrer" className="btnZalo">💬 Nhắn Zalo</a>
-          </div>
-        </section>
-      )}
+      {/* Tiêu đề chính cho Google và trình đọc màn hình, không hiện trên trang */}
+      {landing && <h1 className="srOnly">{landing.heading}</h1>}
 
       {category.slug === "hoa-khai-truong" ? (
         // Hoa Khai Trương: tách 2 mục — Kệ hoa ở trên, Giỏ hoa ở dưới
