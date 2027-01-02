@@ -39,6 +39,14 @@ export interface HeroSlide {
 
 export const heroSlides: HeroSlide[] = [
   {
+    // Banner Tết 2027: ảnh ngang 3:1 (hiện đủ ảnh, hai bên lấp ảnh mờ). Hết Tết: xoá mục này (và 2 file tet-2027*.webp trong public/banner).
+    image: "/banner/tet-2027.webp",
+    blur: "/banner/tet-2027-bg.webp",
+    fit: "contain",
+    alt: "Mừng Tết rộn ràng, tặng hoa khai xuân - đặt hoa online tại 1998 Flower, 272 Nguyễn Sơn, Tân Phú, hotline 0976 848 744",
+    href: "/danh-muc/bo-hoa",
+  },
+  {
     // Banner Giáng sinh 24.12: ảnh ngang 3:1 cho máy tính (hiện đủ ảnh, hai bên lấp ảnh mờ) + ảnh dọc 4:5 cho điện thoại.
     // Hết Giáng sinh: xoá mục này (và 4 file giang-sinh-24-12*.webp trong public/banner).
     image: "/banner/giang-sinh-24-12.webp",
