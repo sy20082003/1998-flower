@@ -13,6 +13,7 @@ interface ProductSectionProps {
   initialCount?: number; // Số sản phẩm hiện ban đầu (mặc định 10)
   step?: number;         // Mỗi lần bấm "Xem thêm" hiện thêm bao nhiêu (mặc định 10)
   filterable?: boolean;  // Hiện thanh lọc màu + sắp xếp giá (dùng cho trang danh mục)
+  titleAs?: "h1" | "h2"; // Thẻ của tiêu đề (mặc định h2)
 }
 
 export default function ProductSection({
@@ -23,6 +24,7 @@ export default function ProductSection({
   initialCount = 10,
   step = 10,
   filterable = false,
+  titleAs: Title = "h2",
 }: ProductSectionProps) {
   const [visibleCount, setVisibleCount] = useState(initialCount);
   const [sort, setSort] = useState<SortMode>("default");
@@ -39,7 +41,7 @@ export default function ProductSection({
 
   return (
     <div className="section" id={id}>
-      <h2 className="sectionTitle">{title}</h2>
+      <Title className="sectionTitle">{title}</Title>
       <p className="sectionSub">{subtitle}</p>
 
       {filterable && (

@@ -3,7 +3,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProductSection from "@/components/ProductSection";
-import { products } from "@/data/products";
+import { allProducts, products } from "@/data/products";
 import { allCategories, canonicalSlug, categoryBySlug } from "@/data/categories";
 import { categoryLanding } from "@/data/categoryLanding";
 import { SITE, clip } from "@/lib/site";
@@ -84,8 +84,8 @@ export default function CategoryPage({ params }: Props) {
         </div>
       </div>
 
-      {/* Tiêu đề chính cho Google và trình đọc màn hình, không hiện trên trang */}
-      {landing && <h1 className="srOnly">{landing.heading}</h1>}
+      {/* Tiêu đề chính cho Google và trình đọc màn hình, không hiện trên trang (danh mục có intro thì H1 hiện ở ProductSection) */}
+      {landing && !landing.intro && <h1 className="srOnly">{landing.heading}</h1>}
 
       {category.slug === "hoa-khai-truong" ? (
         // Hoa Khai Trương: tách 2 mục — Kệ hoa ở trên, Giỏ hoa ở dưới
@@ -108,14 +108,45 @@ export default function CategoryPage({ params }: Props) {
       ) : categoryProducts.length > 0 ? (
         <ProductSection
           key={category.slug}
-          title={category.title}
-          subtitle={category.subtitle ?? `Những mẫu hoa đẹp nhất thuộc danh mục ${category.title}`}
+          title={landing?.intro ? landing.heading : category.title}
+          titleAs={landing?.intro ? "h1" : "h2"}
+          subtitle={landing?.intro ?? category.subtitle ?? `Những mẫu hoa đẹp nhất thuộc danh mục ${category.title}`}
           products={categoryProducts}
+          // Trang có intro: hiện đủ mẫu ngay để Google thấy link tới tất cả sản phẩm
+          initialCount={landing?.intro ? categoryProducts.length : undefined}
           filterable
         />
       ) : (
         <EmptyState title={category.title} />
       )}
+
+      {landing?.sections?.map((s) => {
+        const List = s.ordered ? "ol" : "ul";
+        return (
+          <section key={s.heading} className="catText">
+            <h2 className="sectionTitle">{s.heading}</h2>
+            {s.text && <p>{s.text}</p>}
+            <List>
+              {s.items.map((it, i) => (
+                <li key={i}>
+                  {it.label && <strong>{it.label}: </strong>}
+                  {it.slugs
+                    ?.map((slug) => allProducts[slug])
+                    .filter(Boolean)
+                    .map((p, j) => (
+                      <span key={p.slug}>
+                        {j > 0 && ", "}
+                        <Link href={`/san-pham/${p.slug}`}>{p.name}</Link> ({p.price})
+                      </span>
+                    ))}
+                  {it.slugs && ". "}
+                  {it.text}
+                </li>
+              ))}
+            </List>
+          </section>
+        );
+      })}
 
       {landing && (
         <section className="catFaq">
@@ -126,6 +157,13 @@ export default function CategoryPage({ params }: Props) {
               <p>{f.a}</p>
             </details>
           ))}
+          {landing.cta && (
+            <p className="catCta">
+              <a href={SITE.social.zalo} className="btnPrimary" target="_blank" rel="noreferrer">
+                {landing.cta}
+              </a>
+            </p>
+          )}
           {faqJsonLd && (
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
           )}

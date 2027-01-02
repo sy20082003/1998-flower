@@ -8,6 +8,18 @@ export interface CategoryLanding {
   seoDescription: string;  // ~155 ký tự
   heading: string;         // Tiêu đề H1 (ẩn, dành cho Google)
   faq: { q: string; a: string }[];
+  // ----- Không bắt buộc -----
+  intro?: string;          // Có intro: H1 hiện trên trang (thay tên danh mục) và intro nằm ngay dưới, trên danh sách sản phẩm
+  sections?: LandingSection[]; // Nội dung dưới danh sách sản phẩm, trên phần Hỏi đáp
+  cta?: string;            // Chữ trên nút Zalo cuối trang
+}
+
+export interface LandingSection {
+  heading: string;
+  text?: string;
+  ordered?: boolean;       // true: danh sách đánh số (các bước)
+  // slugs: mẫu hoa gợi ý, tên và giá tự lấy từ products.ts nên đổi giá không phải sửa ở đây
+  items: { label?: string; slugs?: string[]; text?: string }[];
 }
 
 export const categoryLanding: Record<string, CategoryLanding> = {
@@ -30,5 +42,92 @@ export const categoryLanding: Record<string, CategoryLanding> = {
         a: "Khi đặt, bạn gửi tên người/đơn vị gửi viếng và lời chia buồn, shop in lên băng chữ đi kèm kệ hoa. Shop sẽ gửi ảnh hoa thực tế để bạn duyệt trước khi giao.",
       },
     ],
+  },
+  // Ngày Mùng 1 trong intro là của năm 2027: cập nhật lại mỗi năm
+  "tet-am-lich": {
+    seoTitle: "Hoa Tết Tông Đỏ Vàng, Freeship TP.HCM | 1998 Flower",
+    seoDescription:
+      "Đặt hoa Tết tông đỏ, vàng để chưng nhà hoặc biếu tặng. Freeship toàn TP.HCM, tặng thiệp, gửi ảnh hoa thật trước khi giao. Gọi 0976 848 744.",
+    heading: "Hoa Tết chưng nhà và biếu tặng tại TP.HCM",
+    intro:
+      "Mùng 1 Tết Đinh Mùi rơi vào thứ Bảy, 6/2/2027. Shop có các mẫu hoa tông đỏ và vàng để bạn chưng phòng khách hoặc gửi biếu gia đình, đối tác. Chọn mẫu bên dưới rồi nhắn Zalo 0976 848 744 để giữ ngày giao.",
+    sections: [
+      {
+        heading: "Chọn hoa Tết theo người nhận",
+        items: [
+          { label: "Chưng ở nhà", slugs: ["gio-hoa-vang-diu-ngot"], text: "Hoa cắm sẵn trong giỏ, bạn đặt lên bàn khách là xong." },
+          {
+            label: "Biếu đối tác, khách hàng",
+            slugs: ["phat-tai-phat-loc", "thinh-vuong-an-khang", "dac-loc-dac-tai"],
+            text: "Tên mẫu hợp lời chúc đầu năm. Bạn gửi tên công ty và lời chúc, shop ghi lên thiệp và banner tặng kèm.",
+          },
+          { label: "Có ngân sách riêng", text: "Báo số tiền và màu bạn thích qua Zalo, shop tư vấn mẫu theo ngân sách đó." },
+        ],
+      },
+      {
+        heading: "Đặt hoa Tết tại 1998 Flower",
+        ordered: true,
+        items: [
+          { text: "Gửi tên mẫu, địa chỉ, giờ nhận và lời chúc qua Zalo hoặc điện thoại." },
+          { text: "Shop xác nhận đơn, bạn chuyển khoản." },
+          { text: "Shop cắm hoa và gửi ảnh thật để bạn duyệt." },
+          { text: "Shop giao tận nơi và báo lại khi người nhận đã cầm hoa." },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Nên đặt hoa Tết trước bao lâu?",
+        a: "Bạn nên đặt ngay khi đã chốt ngày nhận. Những ngày cận Tết đơn nhiều, đặt sớm giúp shop sắp xếp kịp giờ giao.",
+      },
+      { q: "Giao hoa Tết có mất phí không?", a: "Shop freeship toàn TP.HCM. Bạn chỉ trả tiền hoa." },
+      {
+        q: "Hoa có giống ảnh trên web không?",
+        a: "Shop cắm theo mẫu bạn chọn và gửi ảnh thật để bạn duyệt trước khi giao. Loại hoa nào hết mùa, shop báo trước và thay bằng loại tương đương về màu sắc và giá trị.",
+      },
+      { q: "Có ghi lời chúc Tết được không?", a: "Được. Mỗi đơn được tặng thiệp và banner ghi theo nội dung bạn gửi." },
+    ],
+    cta: "Nhắn Zalo giữ ngày giao",
+  },
+  // Thứ trong tuần ở intro là của năm 2027: cập nhật lại mỗi năm
+  "hoa-valentine": {
+    seoTitle: "Hoa Valentine 14/2: Hoa Hồng, Freeship TP.HCM | 1998 Flower",
+    seoDescription:
+      "Hoa Valentine tông đỏ và hồng cho ngày 14/2. Freeship toàn TP.HCM, tặng thiệp ghi lời nhắn, gửi ảnh hoa thật trước khi giao. Gọi 0976 848 744.",
+    heading: "Hoa Valentine 14/2 giao tận nơi tại TP.HCM",
+    intro:
+      "Valentine 2027 rơi vào Chủ nhật, nên bạn nhớ hỏi trước người ấy sẽ ở nhà hay đi đâu. Chọn mẫu tông đỏ hoặc hồng bên dưới, rồi gửi địa chỉ, giờ nhận và lời nhắn qua Zalo 0976 848 744.",
+    sections: [
+      {
+        heading: "Chọn hoa Valentine theo ngân sách",
+        items: [
+          { label: "Dưới 400.000đ", slugs: ["tinh-yeu-bat-diet", "hong-do-chan-thanh"] },
+          { label: "Từ 400.000đ đến 600.000đ", slugs: ["nu-hoang-anh-do", "do-tham-yeu-thuong", "hong-dao-ngot-ngao"] },
+          { label: "Trên 600.000đ", slugs: ["no-do-tinh-yeu", "trai-tim-hong-nhung", "mien-ky-uc-ngot"] },
+        ],
+      },
+      {
+        heading: "Viết gì lên thiệp?",
+        text: "Mỗi đơn có thiệp tặng kèm. Nếu chưa biết viết gì, bạn có thể dùng một trong ba câu này:",
+        items: [
+          { text: "“Valentine này anh có hoa, tối nay em có rảnh không?”" },
+          { text: "“Cảm ơn em vì một năm vừa rồi. Năm nay mình đi tiếp nhé.”" },
+          { text: "“Hoa này không cần dịp gì, nhưng hôm nay tiện có dịp.”" },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Đặt hoa Valentine trong ngày 14/2 có kịp không?",
+        a: "Ngày lễ đơn nhiều nên bạn nên đặt trước và báo giờ muốn nhận. Nếu đặt đúng ngày 14/2, hãy gọi 0976 848 744 để shop báo giờ giao trước khi chốt đơn.",
+      },
+      { q: "Giao hoa có mất phí không?", a: "Shop freeship toàn TP.HCM. Bạn chỉ trả tiền hoa." },
+      { q: "Tôi có được xem hoa trước khi giao không?", a: "Có. Shop cắm xong sẽ gửi ảnh thật để bạn duyệt rồi mới giao." },
+      {
+        q: "Người nhận không nghe máy thì sao?",
+        a: "Shop gọi lại cho bạn để thống nhất: gửi bảo vệ, lễ tân, người thân hoặc hẹn giao lại.",
+      },
+    ],
+    cta: "Đặt hoa cho ngày 14/2",
   },
 };

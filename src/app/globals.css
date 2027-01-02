@@ -889,6 +889,13 @@ a { text-decoration: none; color: inherit; }
   box-shadow: 0 4px 14px rgba(0,104,255,.35); transition: transform .2s;
 }
 .btnZalo:hover { transform: translateY(-2px); }
+.catText { max-width: 800px; margin: 0 auto; padding: 24px 20px 0; color: var(--mid); line-height: 1.7; }
+.catText > p { margin-top: 12px; }
+.catText ul, .catText ol { padding-left: 22px; margin-top: 12px; }
+.catText li { margin-bottom: 8px; }
+.catText strong { color: var(--dark); }
+.catText a { color: var(--pink); font-weight: 600; }
+.catCta { margin-top: 24px; text-align: center; }
 .catFaq { max-width: 800px; margin: 0 auto; padding: 32px 20px 48px; }
 .catFaqItem {
   background: var(--white); border: 1px solid var(--light); border-radius: var(--radius);
