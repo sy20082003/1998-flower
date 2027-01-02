@@ -1,3 +1,5 @@
+const oldLinks = require('./old-links');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
@@ -5,8 +7,8 @@ const nextConfig = {
     // Sổ đơn hoa cũ đã gộp vào trang Quản lý đơn
     return [
       ...['/donhang', '/donhang/:path*'].map((source) => ({ source, destination: '/quan-ly-don', permanent: false })),
-      // Sản phẩm đã xóa: chuyển khách và Google về danh mục
-      { source: '/san-pham/rong-bay-phuong-mua', destination: '/danh-muc/gio-hoa', permanent: true },
+      // Sản phẩm đã xóa và đường dẫn web cũ: danh sách ở old-links.js
+      ...oldLinks,
       // Danh mục Hoa Cưới Cầm Tay đã bỏ
       { source: '/danh-muc/hoa-cuoi-cam-tay', destination: '/danh-muc/chu-de', permanent: false },
     ];
