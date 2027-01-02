@@ -115,7 +115,6 @@ export const productColors: Record<string, ColorKey[]> = {
   "nhat-ban-van-loi": ["yellow"],
   "van-su-hanh-thong": ["blue"],
   "phat-tai-phat-loc": ["yellow"],
-  "rong-bay-phuong-mua": ["yellow"],
   "thinh-vuong-an-khang": ["red"],
   "kim-ngoc-man-duong": ["yellow"],
   "dai-cat-dai-loi": ["red", "pink"],

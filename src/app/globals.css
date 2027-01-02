@@ -889,6 +889,11 @@ a { text-decoration: none; color: inherit; }
   box-shadow: 0 4px 14px rgba(0,104,255,.35); transition: transform .2s;
 }
 .btnZalo:hover { transform: translateY(-2px); }
+.catIntro { padding-bottom: 0; }
+.catIntro .sectionSub { font-size: 14px; line-height: 1.6; max-width: 720px; margin-bottom: 14px; }
+.catJump { display: flex; flex-wrap: wrap; gap: 10px; }
+.catJump a { border: 1.5px solid var(--pink); color: var(--pink); background: #fff; border-radius: 24px; padding: 8px 18px; font-size: 14px; font-weight: 600; }
+#ke-hoa, #gio-hoa { scroll-margin-top: 90px; }
 .catText { max-width: 800px; margin: 0 auto; padding: 24px 20px 0; color: var(--mid); line-height: 1.7; }
 .catText > p { margin-top: 12px; }
 .catText ul, .catText ol { padding-left: 22px; margin-top: 12px; }

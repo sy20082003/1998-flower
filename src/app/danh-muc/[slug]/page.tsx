@@ -6,7 +6,7 @@ import ProductSection from "@/components/ProductSection";
 import { allProducts, products } from "@/data/products";
 import { allCategories, canonicalSlug, categoryBySlug } from "@/data/categories";
 import { categoryLanding } from "@/data/categoryLanding";
-import { SITE, clip } from "@/lib/site";
+import { SITE, clip, priceNumber } from "@/lib/site";
 
 interface Props {
   params: { slug: string };
@@ -90,7 +90,23 @@ export default function CategoryPage({ params }: Props) {
       {category.slug === "hoa-khai-truong" ? (
         // Hoa Khai Trương: tách 2 mục — Kệ hoa ở trên, Giỏ hoa ở dưới
         <>
+          {landing?.intro && (
+            <div className="section catIntro">
+              <h1 className="sectionTitle">{landing.heading}</h1>
+              <p className="sectionSub">
+                {landing.intro
+                  .replace("{giaKe}", lowestPrice(products.openingKe))
+                  .replace("{giaGio}", lowestPrice(products.openingGio))}
+              </p>
+              <nav className="catJump" aria-label="Chọn loại hoa khai trương">
+                <a href="#ke-hoa">Xem kệ hoa ({products.openingKe.length})</a>
+                <a href="#gio-hoa">Xem giỏ hoa ({products.openingGio.length})</a>
+              </nav>
+            </div>
+          )}
           <ProductSection
+            id="ke-hoa"
+            renderAll
             key="ke-khai-truong"
             title="Kệ Hoa Khai Trương"
             subtitle="Kệ hoa chúc mừng khai trương sang trọng, giao tận nơi"
@@ -98,6 +114,8 @@ export default function CategoryPage({ params }: Props) {
             filterable
           />
           <ProductSection
+            id="gio-hoa"
+            renderAll
             key="gio-khai-truong"
             title="Giỏ Hoa Khai Trương"
             subtitle="Giỏ hoa để bàn, quầy lễ tân và quà chúc mừng khai trương"
@@ -173,6 +191,11 @@ export default function CategoryPage({ params }: Props) {
       <Footer />
     </>
   );
+}
+
+/** Giá thấp nhất trong danh sách, dạng 503.000đ */
+function lowestPrice(list: { price: string }[]) {
+  return Math.min(...list.map((p) => priceNumber(p.price))).toLocaleString("vi-VN") + "đ";
 }
 
 function EmptyState({ title }: { title: string }) {

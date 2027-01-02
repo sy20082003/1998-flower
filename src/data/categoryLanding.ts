@@ -43,6 +43,59 @@ export const categoryLanding: Record<string, CategoryLanding> = {
       },
     ],
   },
+  // {giaKe}, {giaGio} trong intro: tự thay bằng giá thấp nhất của kệ / giỏ khai trương
+  "hoa-khai-truong": {
+    seoTitle: "Hoa Khai Trương: Kệ, Giỏ Hoa Freeship TP.HCM | 1998 Flower",
+    seoDescription:
+      "Kệ hoa, giỏ hoa khai trương kèm banner ghi tên người tặng. Freeship TP.HCM, gửi ảnh hoa thật trước khi giao. Gọi/Zalo 0976 848 744.",
+    heading: "Hoa khai trương: kệ hoa và giỏ hoa giao tận nơi",
+    intro:
+      "Giỏ hoa từ {giaGio}, kệ hoa từ {giaKe}, đã gồm banner ghi tên người tặng. Bạn gửi địa chỉ và giờ cắt băng, shop cắm xong chụp ảnh thật cho bạn duyệt rồi mới giao.",
+    sections: [
+      {
+        heading: "Nên tặng kệ hoa hay giỏ hoa?",
+        items: [
+          { label: "Kệ hoa", text: "Dáng đứng cao, đặt trước cửa hoặc hai bên lối vào, khách đi ngang đọc được tên người tặng. Hợp khi mặt bằng có vỉa hè hoặc sảnh." },
+          { label: "Giỏ hoa", text: "Đặt trên quầy thu ngân, bàn lễ tân hoặc bàn tiếp khách. Hợp với quán nhỏ, văn phòng trong tòa nhà, hoặc khi bạn tự mang hoa đến." },
+        ],
+      },
+      {
+        heading: "Chọn hoa khai trương theo ngân sách",
+        items: [
+          { label: "Giỏ để bàn, dưới 700.000đ", slugs: ["kim-bang-de-danh", "thinh-vuong-an-khang", "chuc-mung-khai-truong"] },
+          { label: "Giỏ cỡ lớn", slugs: ["van-su-hanh-thong", "tai-loc-ven-toan", "nhu-y-cat-tuong"] },
+          { label: "Kệ dưới 1.200.000đ", slugs: ["khai-van-hung-gia", "thinh-dat-truong-xuan", "rang-danh-su-nghiep"] },
+          { label: "Kệ cao cấp", slugs: ["tan-tai-tan-loc", "hoa-khai-phu-quy", "ngu-phuc-lam-mon"] },
+        ],
+      },
+      {
+        heading: "Ghi gì trên banner khai trương?",
+        text: "Dòng trên ghi tên người tặng, dòng dưới ghi lời chúc. Câu ngắn thì chữ to, đứng xa vẫn đọc được. Vài mẫu để bạn thay tên vào:",
+        items: [
+          { text: "“Công ty [tên] – Mừng khai trương hồng phát”" },
+          { text: "“Gia đình [tên] – Chúc quán đông khách”" },
+          { text: "“Nhóm bạn lớp [tên] – Mừng [tên chủ tiệm] mở tiệm mới”" },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Đặt hoa khai trương bao lâu thì giao tới?",
+        a: "Shop giao trong 60 phút kể từ khi xác nhận đơn và nhận thanh toán. Nếu cần hoa có mặt trước giờ cắt băng, bạn báo giờ muốn nhận khi đặt để shop sắp xếp.",
+      },
+      { q: "Giao kệ hoa có tính thêm phí không?", a: "Không. Shop freeship toàn TP.HCM cho cả kệ hoa và giỏ hoa, bạn chỉ trả tiền hoa." },
+      { q: "Banner ghi tên có tính tiền riêng không?", a: "Không. Mỗi đơn được tặng kèm thiệp và banner, ghi theo nội dung bạn gửi." },
+      {
+        q: "Muốn đổi màu hoa cho hợp màu thương hiệu thì sao?",
+        a: "Bạn gửi màu hoặc logo qua Zalo, shop tư vấn loại hoa theo mùa gần với màu đó và báo giá trước khi cắm.",
+      },
+      {
+        q: "Hoa giao không giống ảnh đã duyệt thì xử lý thế nào?",
+        a: "Bạn nhắn Zalo kèm ảnh trong ngày nhận hoa. Shop kiểm tra rồi cắm lại, giao lại hoặc hoàn tiền.",
+      },
+    ],
+    cta: "Nhắn Zalo đặt hoa khai trương",
+  },
   // Ngày Mùng 1 trong intro là của năm 2027: cập nhật lại mỗi năm
   "tet-am-lich": {
     seoTitle: "Hoa Tết Tông Đỏ Vàng, Freeship TP.HCM | 1998 Flower",

@@ -137,20 +137,19 @@ const boSpThemProducts: Product[] = [
 ];
 
 const openingProducts: Product[] = [
-  { slug: "vang-danh",       name: "Vang Danh",        price: "520,000₫",                                    image: "/products/gio/td-1.jpg", category: ["opening"] },
+  { slug: "vang-danh",       name: "Vang Danh",        price: "570,000₫",                                    image: "/products/gio/td-1.jpg", category: ["opening"] },
   { slug: "vung-ben",        name: "Vững Bền",         price: "650,000₫",                                   image: "/products/gio/td-2.jpg", category: ["opening"] },
   { slug: "phon-vinh",       name: "Phồn Vinh",        price: "700,000₫",                                   image: "/products/gio/td-3.jpg", category: ["opening"] },
   { slug: "khai-hoan",       name: "Khải Hoàn",        price: "630,000₫",                                   image: "/products/gio/th-1.jpg", category: ["opening"] },
   { slug: "nhu-y-cat-tuong", name: "Như Ý Cát Tường",  price: "1,880,000₫", old: "2,100,000₫", disc: "12%", image: "/products/gio/th-2.jpg", category: ["opening"] },
-  { slug: "vung-tin",        name: "Vững Tin",         price: "550,000₫",                                   image: "/products/gio/th-3.jpg", category: ["opening"] },
+  { slug: "vung-tin",        name: "Vững Tin",         price: "570,000₫",                                   image: "/products/gio/th-3.jpg", category: ["opening"] },
   { slug: "van-su-may-man",  name: "Vạn Sự May Mắn",  price: "650,000₫",                                  image: "/products/gio/tv-2.jpg", category: ["opening"] },
-  { slug: "nhat-ban-van-loi",name: "Nhất Bản Vạn Lợi", price: "500,000₫",                                 image: "/products/gio/tv-3.jpg", category: ["opening"] },
+  { slug: "nhat-ban-van-loi",name: "Nhất Bản Vạn Lợi", price: "570,000₫",                                 image: "/products/gio/tv-3.jpg", category: ["opening"] },
 ];
 
 const openingSpThemProducts: Product[] = [
   { slug: "van-su-hanh-thong", name: "Vạn Sự Hanh Thông", price: "1,200,000₫", image: "/products/gio/van-su-hanh-thong.jpg", category: ["opening"] },
   { slug: "phat-tai-phat-loc", name: "Phát Tài Phát Lộc", price: "1,100,000₫", image: "/products/gio/phat-tai-phat-loc.jpg", category: ["opening"] },
-  { slug: "rong-bay-phuong-mua", name: "Rồng Bay Phượng Múa", price: "500,000₫", image: "/products/gio/rong-bay-phuong-mua.jpg", category: ["opening"] },
   { slug: "thinh-vuong-an-khang", name: "Thịnh Vượng An Khang", price: "650,000₫", image: "/products/gio/thinh-vuong-an-khang.jpg", category: ["opening"] },
   { slug: "kim-ngoc-man-duong", name: "Kim Ngọc Mãn Đường", price: "1,100,000₫", image: "/products/gio/kim-ngoc-man-duong.jpg", category: ["opening"] },
   { slug: "dai-cat-dai-loi", name: "Đại Cát Đại Lợi", price: "700,000₫", image: "/products/gio/dai-cat-dai-loi.jpg", category: ["opening"] },
@@ -171,7 +170,7 @@ const openingSpThemProducts: Product[] = [
   { slug: "thuan-buom-xuoi-gio", name: "Thuận Buồm Xuôi Gió", price: "600,000₫", image: "/products/gio/thuan-buom-xuoi-gio.jpg", category: ["opening"] },
   { slug: "dac-loc-dac-tai", name: "Đắc Lộc Đắc Tài", price: "600,000₫", image: "/products/gio/dac-loc-dac-tai.jpg", category: ["opening"] },
   { slug: "hong-van-duong-dau", name: "Hồng Vận Đương Đầu", price: "650,000₫", image: "/products/gio/hong-van-duong-dau.jpg", category: ["opening"] },
-  { slug: "kim-bang-de-danh", name: "Kim Bảng Đề Danh", price: "500,000₫", image: "/products/gio/kim-bang-de-danh.jpg", category: ["opening"] },
+  { slug: "kim-bang-de-danh", name: "Kim Bảng Đề Danh", price: "570,000₫", image: "/products/gio/kim-bang-de-danh.jpg", category: ["opening"] },
   { slug: "song-hy-lam-mon", name: "Song Hỷ Lâm Môn", price: "600,000₫", image: "/products/gio/song-hy-lam-mon.jpg", category: ["opening"] },
   { slug: "thanh-cong-ruc-ro", name: "Thành Công Rực Rỡ", price: "600,000₫", image: "/products/gio/thanh-cong-ruc-ro.jpg", category: ["opening"] },
   { slug: "vuong-phat-truong-ton", name: "Vượng Phát Trường Tồn", price: "850,000₫", image: "/products/gio/vuong-phat-truong-ton.jpg", category: ["opening"] },

@@ -14,6 +14,7 @@ interface ProductSectionProps {
   step?: number;         // Mỗi lần bấm "Xem thêm" hiện thêm bao nhiêu (mặc định 10)
   filterable?: boolean;  // Hiện thanh lọc màu + sắp xếp giá (dùng cho trang danh mục)
   titleAs?: "h1" | "h2"; // Thẻ của tiêu đề (mặc định h2)
+  renderAll?: boolean;   // Mẫu chưa bấm "Xem thêm" vẫn có trong HTML (ẩn) để Google thấy link
 }
 
 export default function ProductSection({
@@ -25,6 +26,7 @@ export default function ProductSection({
   step = 10,
   filterable = false,
   titleAs: Title = "h2",
+  renderAll = false,
 }: ProductSectionProps) {
   const [visibleCount, setVisibleCount] = useState(initialCount);
   const [sort, setSort] = useState<SortMode>("default");
@@ -36,7 +38,7 @@ export default function ProductSection({
     [filterable, products, sort, color]
   );
 
-  const visibleProducts = list.slice(0, visibleCount);
+  const visibleProducts = renderAll ? list : list.slice(0, visibleCount);
   const hasMore = visibleCount < list.length;
 
   return (
@@ -64,8 +66,10 @@ export default function ProductSection({
 
       {list.length > 0 ? (
         <div className="productGrid">
-          {visibleProducts.map((p) => (
-            <ProductCard key={p.slug} product={p} />
+          {visibleProducts.map((p, i) => (
+            <div key={p.slug} style={{ display: i < visibleCount ? "contents" : "none" }}>
+              <ProductCard product={p} />
+            </div>
           ))}
         </div>
       ) : (
