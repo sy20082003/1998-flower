@@ -33,7 +33,7 @@ export const SITE = {
   mapUrl: "https://www.google.com/maps/place/?q=place_id:ChIJLc02JAMsdTER42edrkSo7XU" as undefined | string,
   // Liên kết chỉ đường (Google Maps) tới cửa hàng
   directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=10.78334393746477%2C106.62548326441804&destination_place_id=ChIJLc02JAMsdTER42edrkSo7XU",
-  // Khu vực giao hoa (cửa hàng xác nhận: chỉ giao 3 khu vực này)
+  // Khu vực giao hoa gần tiệm, gửi Google. Freeship trong bán kính 10km (cửa hàng xác nhận 02/01/2027); trên web chỉ ghi "Freeship", không kèm tên khu vực
   serviceAreas: ["Tân Phú", "Tân Bình", "Bình Tân"],
   // Địa chỉ đầy đủ dạng chữ, dùng cho bản đồ nhúng
   fullAddress: "272 Nguyễn Sơn, Phú Thọ Hòa, Tân Phú, TP.HCM",

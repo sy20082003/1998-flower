@@ -17,7 +17,7 @@ export function GET() {
       const sale = priceNumber(p.price);
       const list = p.old ? priceNumber(p.old) : 0;
       const title = cleanTitle(p.name);
-      const desc = p.description || `${title} - hoa tươi thiết kế trong ngày tại ${SITE.fullName}. Miễn phí giao hoa TP.HCM, giao trong 60 phút.`;
+      const desc = p.description || `${title} - hoa tươi thiết kế trong ngày tại ${SITE.fullName}. Freeship, giao trong 60 phút.`;
       const priceTags =
         list > sale
           ? `<g:price>${list} VND</g:price><g:sale_price>${sale} VND</g:sale_price>`

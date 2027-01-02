@@ -26,7 +26,7 @@ export default function ChatBubble() {
     <div className="chatBubble" role="status">
       <button type="button" className="chatBubbleClose" onClick={close} aria-label="Đóng tin nhắn">✕</button>
       <a href="https://zalo.me/0976848744" target="_blank" rel="noopener noreferrer" className="chatBubbleBody">
-        <strong>Đặt hoa online miễn phí ship nội thành TP.HCM</strong>
+        <strong>Đặt hoa online freeship</strong>
         <span>Giao hoa trong 60 phút · Tặng thiệp &amp; banner · Bấm để nhắn Zalo</span>
       </a>
     </div>

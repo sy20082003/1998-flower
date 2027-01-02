@@ -43,7 +43,7 @@ export default async function OrderSuccessPage({ searchParams }: Props) {
           <div className="orderSuccessBox">
             <div>Mã đơn: <b>{ma}</b></div>
             {sp && <div>Mẫu hoa: <b>{sp}</b> × {sl}</div>}
-            {tong > 0 && <div>Tổng tiền: <b>{vnd(tong)}</b> (miễn phí giao hoa)</div>}
+            {tong > 0 && <div>Tổng tiền: <b>{vnd(tong)}</b> (freeship trong bán kính 10km)</div>}
             <div>Thanh toán: <b>{transfer ? "Chuyển khoản" : "Tiền mặt khi nhận hoa (COD)"}</b></div>
             {order?.paid && <div>✅ Shop đã nhận được tiền</div>}
           </div>

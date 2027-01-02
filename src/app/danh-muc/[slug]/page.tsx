@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = clip(landing?.seoTitle ?? `${category.title} | Shop Hoa Tươi 1998 Flower`, 60);
   const description = clip(
     landing?.seoDescription ??
-      `Xem các mẫu ${category.title} đẹp, giá tốt tại 1998 Flower: freeship toàn TP.HCM, giao trong 60 phút. Hotline ${SITE.phoneDisplay}.`,
+      `Xem các mẫu ${category.title} đẹp, giá tốt tại 1998 Flower: freeship, giao trong 60 phút. Hotline ${SITE.phoneDisplay}.`,
     155
   );
   return {

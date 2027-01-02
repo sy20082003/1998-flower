@@ -101,7 +101,7 @@ export const heroSlides: HeroSlide[] = [
     // Chỉ có bản điện thoại -> chỉ hiện trên điện thoại
     mobileImage: "/banner/hoa-tuoi-rang-ro-m.webp",
     mobileBlur: "/banner/hoa-tuoi-rang-ro-m-bg.webp",
-    alt: "Hoa tươi rạng rỡ cho ngày thêm xinh - miễn phí banner, freeship toàn TP.HCM, tặng thiệp miễn phí",
+    alt: "Hoa tươi rạng rỡ cho ngày thêm xinh - miễn phí banner, freeship, tặng thiệp miễn phí",
     href: "/danh-muc/bo-hoa",
   },
 ];

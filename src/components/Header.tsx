@@ -193,7 +193,7 @@ export default function Header() {
             </div>
           ))}
           <div className="navItem navSale">
-            <a href="tel:0976848744">🔥 Freeship toàn TP.HCM!</a>
+            <a href="tel:0976848744">🔥 Freeship!</a>
           </div>
         </div>
       </nav>
@@ -260,7 +260,7 @@ export default function Header() {
         </div>
 
         <div className="mobileDrawerFoot">
-          <p>Giao hoa miễn phí toàn TP.HCM</p>
+          <p>Freeship</p>
           <div>
             <a href="tel:0976848744" className="footCall" onClick={closeMenu}>Gọi 0976 848 744</a>
             <a href="https://zalo.me/0976848744" className="footZalo" target="_blank" rel="noopener noreferrer" onClick={closeMenu}>Nhắn Zalo</a>

@@ -29,7 +29,7 @@ export const INFO_PAGES: InfoPage[] = [
     label: "Giới Thiệu",
     title: "Giới Thiệu Shop Hoa Tươi 1998 Flower",
     description:
-      "1998 Flower là tiệm hoa tươi tại 272 Nguyễn Sơn, Tân Phú, TP.HCM. Hoa nhập trong ngày, thiết kế theo yêu cầu, freeship toàn TP.HCM, giao trong 60 phút.",
+      "1998 Flower là tiệm hoa tươi tại 272 Nguyễn Sơn, Tân Phú, TP.HCM. Hoa nhập trong ngày, thiết kế theo yêu cầu, freeship, giao trong 60 phút.",
     sections: [
       {
         paragraphs: [
@@ -40,7 +40,7 @@ export const INFO_PAGES: InfoPage[] = [
       {
         heading: "Vì sao khách chọn 1998 Flower",
         bullets: [
-          "Freeship toàn TP.HCM, giao trong 60 phút",
+          "Freeship, giao trong 60 phút",
           "Hoa tươi nhập về trong ngày",
           "Gửi ảnh hoa thực tế trước khi giao",
           "Tặng kèm thiệp, banner và túi giấy",
@@ -68,11 +68,11 @@ export const INFO_PAGES: InfoPage[] = [
     label: "Chính Sách Vận Chuyển",
     title: "Chính Sách Vận Chuyển",
     description:
-      "Chính sách giao hoa của 1998 Flower: freeship toàn TP.HCM, giao trong 60 phút, gửi ảnh hoa thực tế trước khi giao. Hotline 0976 848 744.",
+      "Chính sách giao hoa của 1998 Flower: freeship, giao trong 60 phút, gửi ảnh hoa thực tế trước khi giao. Hotline 0976 848 744.",
     sections: [
       {
         heading: "Phí giao hàng",
-        paragraphs: ["Shop miễn phí giao hàng (freeship) toàn TP.HCM. Bạn chỉ thanh toán tiền hoa."],
+        paragraphs: ["Shop freeship trong bán kính 10km tính từ tiệm. Xa hơn, bạn gọi 0976 848 744 để shop báo trước khi chốt đơn."],
       },
       {
         heading: "Thời gian giao hàng",
@@ -107,7 +107,7 @@ export const INFO_PAGES: InfoPage[] = [
     sections: [
       { heading: "Đặt hoa như thế nào?", paragraphs: ["Bạn chọn mẫu trên website rồi gọi hoặc nhắn Zalo 0976 848 744, gửi tên mẫu, địa chỉ, giờ nhận và lời chúc. Shop sẽ xác nhận và báo giá cuối cùng."] },
       { heading: "Bao lâu thì nhận được hoa?", paragraphs: ["Shop giao trong 60 phút sau khi xác nhận đơn. Nếu cần hoa đúng giờ, bạn báo giờ muốn nhận khi đặt."] },
-      { heading: "Có mất phí giao hàng không?", paragraphs: ["Không. Shop freeship toàn TP.HCM, bạn chỉ trả tiền hoa."] },
+      { heading: "Có mất phí giao hàng không?", paragraphs: ["Shop freeship trong bán kính 10km tính từ tiệm. Xa hơn, bạn gọi 0976 848 744 để shop báo trước khi chốt đơn."] },
       { heading: "Thanh toán bằng cách nào?", paragraphs: ["Shop nhận thanh toán chuyển khoản. Khi đặt hàng trên website, bạn nhận mã QR và thông tin tài khoản ngay sau khi gửi đơn."] },
       { heading: "Hoa nhận được có giống ảnh trên web không?", paragraphs: ["Shop cắm theo mẫu bạn chọn và gửi ảnh hoa thực tế để bạn duyệt trước khi giao. Do hoa tươi theo mùa, một số loại hoa có thể được thay bằng loại tương đương về màu sắc và giá trị; shop sẽ báo bạn trước."] },
       { heading: "Có ghi thiệp, băng chữ theo yêu cầu không?", paragraphs: ["Có. Mỗi đơn hoa được tặng kèm thiệp và banner ghi lời chúc hoặc lời chia buồn theo nội dung bạn gửi."] },

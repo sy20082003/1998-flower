@@ -26,7 +26,7 @@ export const categoryLanding: Record<string, CategoryLanding> = {
   "hoa-tang-le": {
     seoTitle: "Hoa Tang Lễ, Vòng Hoa Viếng – Freeship, Giao 60 Phút",
     seoDescription:
-      "Kệ hoa tang lễ, vòng hoa viếng trang trọng. Freeship toàn TP.HCM, giao trong 60 phút. Mở 6h–22h. Gọi/Zalo 0976 848 744.",
+      "Kệ hoa tang lễ, vòng hoa viếng trang trọng. Freeship, giao trong 60 phút. Mở 6h–22h. Gọi/Zalo 0976 848 744.",
     heading: "Hoa Tang Lễ – Kệ Hoa Viếng, Vòng Hoa Chia Buồn",
     faq: [
       {
@@ -35,7 +35,7 @@ export const categoryLanding: Record<string, CategoryLanding> = {
       },
       {
         q: "Có tính phí giao hàng không?",
-        a: "Không. Shop freeship toàn TP.HCM, bạn chỉ trả tiền hoa.",
+        a: "Shop freeship trong bán kính 10km tính từ tiệm. Xa hơn, bạn gọi 0976 848 744 để shop báo trước khi chốt đơn.",
       },
       {
         q: "Ghi chữ trên băng chia buồn như thế nào?",
@@ -45,9 +45,9 @@ export const categoryLanding: Record<string, CategoryLanding> = {
   },
   // {giaKe}, {giaGio} trong intro: tự thay bằng giá thấp nhất của kệ / giỏ khai trương
   "hoa-khai-truong": {
-    seoTitle: "Hoa Khai Trương: Kệ, Giỏ Hoa Freeship TP.HCM | 1998 Flower",
+    seoTitle: "Hoa Khai Trương: Kệ, Giỏ Hoa Freeship | 1998 Flower",
     seoDescription:
-      "Kệ hoa, giỏ hoa khai trương kèm banner ghi tên người tặng. Freeship TP.HCM, gửi ảnh hoa thật trước khi giao. Gọi/Zalo 0976 848 744.",
+      "Kệ hoa, giỏ hoa khai trương kèm banner ghi tên người tặng. Freeship, gửi ảnh hoa thật trước khi giao. Gọi/Zalo 0976 848 744.",
     heading: "Hoa khai trương: kệ hoa và giỏ hoa giao tận nơi",
     intro:
       "Giỏ hoa từ {giaGio}, kệ hoa từ {giaKe}, đã gồm banner ghi tên người tặng. Bạn gửi địa chỉ và giờ cắt băng, shop cắm xong chụp ảnh thật cho bạn duyệt rồi mới giao.",
@@ -83,7 +83,7 @@ export const categoryLanding: Record<string, CategoryLanding> = {
         q: "Đặt hoa khai trương bao lâu thì giao tới?",
         a: "Shop giao trong 60 phút kể từ khi xác nhận đơn và nhận thanh toán. Nếu cần hoa có mặt trước giờ cắt băng, bạn báo giờ muốn nhận khi đặt để shop sắp xếp.",
       },
-      { q: "Giao kệ hoa có tính thêm phí không?", a: "Không. Shop freeship toàn TP.HCM cho cả kệ hoa và giỏ hoa, bạn chỉ trả tiền hoa." },
+      { q: "Giao kệ hoa có tính thêm phí không?", a: "Shop freeship cả kệ hoa và giỏ hoa trong bán kính 10km tính từ tiệm. Xa hơn, bạn gọi 0976 848 744 để shop báo trước khi chốt đơn." },
       { q: "Banner ghi tên có tính tiền riêng không?", a: "Không. Mỗi đơn được tặng kèm thiệp và banner, ghi theo nội dung bạn gửi." },
       {
         q: "Muốn đổi màu hoa cho hợp màu thương hiệu thì sao?",
@@ -98,9 +98,9 @@ export const categoryLanding: Record<string, CategoryLanding> = {
   },
   // Ngày Mùng 1 trong intro là của năm 2027: cập nhật lại mỗi năm
   "tet-am-lich": {
-    seoTitle: "Hoa Tết Tông Đỏ Vàng, Freeship TP.HCM | 1998 Flower",
+    seoTitle: "Hoa Tết Tông Đỏ Vàng, Freeship | 1998 Flower",
     seoDescription:
-      "Đặt hoa Tết tông đỏ, vàng để chưng nhà hoặc biếu tặng. Freeship toàn TP.HCM, tặng thiệp, gửi ảnh hoa thật trước khi giao. Gọi 0976 848 744.",
+      "Đặt hoa Tết tông đỏ, vàng để chưng nhà hoặc biếu tặng. Freeship, tặng thiệp, gửi ảnh hoa thật trước khi giao. Gọi 0976 848 744.",
     heading: "Hoa Tết chưng nhà và biếu tặng tại TP.HCM",
     intro:
       "Mùng 1 Tết Đinh Mùi rơi vào thứ Bảy, 6/2/2027. Shop có các mẫu hoa tông đỏ và vàng để bạn chưng phòng khách hoặc gửi biếu gia đình, đối tác. Chọn mẫu bên dưới rồi nhắn Zalo 0976 848 744 để giữ ngày giao.",
@@ -133,7 +133,7 @@ export const categoryLanding: Record<string, CategoryLanding> = {
         q: "Nên đặt hoa Tết trước bao lâu?",
         a: "Bạn nên đặt ngay khi đã chốt ngày nhận. Những ngày cận Tết đơn nhiều, đặt sớm giúp shop sắp xếp kịp giờ giao.",
       },
-      { q: "Giao hoa Tết có mất phí không?", a: "Shop freeship toàn TP.HCM. Bạn chỉ trả tiền hoa." },
+      { q: "Giao hoa Tết có mất phí không?", a: "Shop freeship trong bán kính 10km tính từ tiệm. Xa hơn, bạn gọi 0976 848 744 để shop báo trước khi chốt đơn." },
       {
         q: "Hoa có giống ảnh trên web không?",
         a: "Shop cắm theo mẫu bạn chọn và gửi ảnh thật để bạn duyệt trước khi giao. Loại hoa nào hết mùa, shop báo trước và thay bằng loại tương đương về màu sắc và giá trị.",
@@ -144,9 +144,9 @@ export const categoryLanding: Record<string, CategoryLanding> = {
   },
   // Thứ trong tuần ở intro là của năm 2027: cập nhật lại mỗi năm
   "hoa-valentine": {
-    seoTitle: "Hoa Valentine 14/2: Hoa Hồng, Freeship TP.HCM | 1998 Flower",
+    seoTitle: "Hoa Valentine 14/2: Hoa Hồng, Freeship | 1998 Flower",
     seoDescription:
-      "Hoa Valentine tông đỏ và hồng cho ngày 14/2. Freeship toàn TP.HCM, tặng thiệp ghi lời nhắn, gửi ảnh hoa thật trước khi giao. Gọi 0976 848 744.",
+      "Hoa Valentine tông đỏ và hồng cho ngày 14/2. Freeship, tặng thiệp ghi lời nhắn, gửi ảnh hoa thật trước khi giao. Gọi 0976 848 744.",
     heading: "Hoa Valentine 14/2 giao tận nơi tại TP.HCM",
     intro:
       "Valentine 2027 rơi vào Chủ nhật, nên bạn nhớ hỏi trước người ấy sẽ ở nhà hay đi đâu. Chọn mẫu tông đỏ hoặc hồng bên dưới, rồi gửi địa chỉ, giờ nhận và lời nhắn qua Zalo 0976 848 744.",
@@ -174,7 +174,7 @@ export const categoryLanding: Record<string, CategoryLanding> = {
         q: "Đặt hoa Valentine trong ngày 14/2 có kịp không?",
         a: "Ngày lễ đơn nhiều nên bạn nên đặt trước và báo giờ muốn nhận. Nếu đặt đúng ngày 14/2, hãy gọi 0976 848 744 để shop báo giờ giao trước khi chốt đơn.",
       },
-      { q: "Giao hoa có mất phí không?", a: "Shop freeship toàn TP.HCM. Bạn chỉ trả tiền hoa." },
+      { q: "Giao hoa có mất phí không?", a: "Shop freeship trong bán kính 10km tính từ tiệm. Xa hơn, bạn gọi 0976 848 744 để shop báo trước khi chốt đơn." },
       { q: "Tôi có được xem hoa trước khi giao không?", a: "Có. Shop cắm xong sẽ gửi ảnh thật để bạn duyệt rồi mới giao." },
       {
         q: "Người nhận không nghe máy thì sao?",

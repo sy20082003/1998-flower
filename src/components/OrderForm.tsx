@@ -147,7 +147,7 @@ export default function OrderForm({ product }: { product: Product }) {
       <button type="submit" className="productDetailCta orderSubmit" disabled={busy}>
         {busy ? "Đang gửi đơn…" : `Đặt hàng · ${vnd(unit * qty)}`}
       </button>
-      <p className="orderHint">Miễn phí giao hoa toàn TP.HCM. Shop sẽ gọi xác nhận đơn trong vài phút.</p>
+      <p className="orderHint">Freeship trong bán kính 10km. Shop sẽ gọi xác nhận đơn trong vài phút.</p>
     </form>
   );
 }

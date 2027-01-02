@@ -37,7 +37,7 @@ export const AREAS: Area[] = [
     breadcrumb: "Hoa tươi Tân Phú",
     metaTitle: "Hoa Tươi Tân Phú – Giao Nhanh Trong Ngày | 1998 Flower",
     metaDescription:
-      "Shop hoa tươi 1998 Flower tại 272 Nguyễn Sơn, Tân Phú, mở 6h–22h cả tuần. Giao hoa freeship khu vực Tân Phú, tặng thiệp. Gọi 0976 848 744.",
+      "Shop hoa tươi 1998 Flower tại 272 Nguyễn Sơn, Tân Phú, mở 6h–22h cả tuần. Freeship, tặng thiệp. Gọi 0976 848 744.",
     intro: [
       "1998 Flower là tiệm hoa tươi nằm ngay tại 272 Nguyễn Sơn, Phú Thọ Hòa, Tân Phú, TP.HCM. Cửa hàng mở cửa từ 6h đến 22h tất cả các ngày trong tuần, nên bạn có thể ghé xem hoa, chọn mẫu, hoặc đặt giao tận nơi vào buổi sáng sớm lẫn buổi tối.",
       "Với khách ở Tân Phú, shop giao hoa miễn phí (freeship): bạn chỉ trả tiền hoa, từ một bó nhỏ giá 150.000đ cho tới giỏ hoa, kệ hoa lớn. Đơn đặt trực tiếp thường được giao trong khoảng 60 phút; bạn gửi địa chỉ, giờ muốn nhận và lời chúc, shop sẽ gửi hình hoa thực tế để bạn duyệt trước khi giao.",
@@ -54,7 +54,7 @@ export const AREAS: Area[] = [
       },
       {
         q: "Giao hoa trong Tân Phú có mất phí ship không?",
-        a: "Không. Shop freeship toàn bộ khu vực Tân Phú, bạn chỉ thanh toán tiền hoa.",
+        a: "Shop freeship trong bán kính 10km tính từ tiệm, bạn chỉ thanh toán tiền hoa.",
       },
       {
         q: "Đặt hoa gấp thì bao lâu nhận được?",
@@ -66,7 +66,7 @@ export const AREAS: Area[] = [
       },
       {
         q: "Shop có làm kệ hoa khai trương và hoa chia buồn không?",
-        a: "Có. Bạn xem các mẫu trong danh mục Hoa Khai Trương và Hoa Tang Lễ, chọn mẫu rồi gọi hoặc nhắn Zalo để chốt, kệ hoa giao tới Tân Phú cũng được freeship.",
+        a: "Có. Bạn xem các mẫu trong danh mục Hoa Khai Trương và Hoa Tang Lễ, chọn mẫu rồi gọi hoặc nhắn Zalo để chốt, kệ hoa cũng được freeship.",
       },
       {
         q: "Tôi có thể thanh toán chuyển khoản không?",
@@ -85,22 +85,22 @@ export const AREAS: Area[] = [
     metaDescription:
       "Đặt hoa tươi giao tận nơi Tân Bình từ 1998 Flower (272 Nguyễn Sơn, Tân Phú). Freeship, tặng thiệp, mở 6h–22h cả tuần. Gọi 0976 848 744.",
     intro: [
-      "Ở Tân Bình mà cần một bó hoa đẹp cho kịp giờ? 1998 Flower đặt tại Tân Phú, ngay sát khu vực Tân Bình, nên có thể mang hoa tươi tới tận nơi với freeship (miễn phí giao hoa) cho toàn bộ khu vực Tân Bình.",
+      "Ở Tân Bình mà cần một bó hoa đẹp cho kịp giờ? 1998 Flower đặt tại Tân Phú, ngay sát khu vực Tân Bình, nên có thể mang hoa tươi tới tận nơi với freeship (miễn phí giao hoa).",
       "Dù bạn ở khu dân cư, cư xá hay văn phòng dọc các tuyến Cộng Hòa, Hoàng Văn Thụ, Trường Chinh, Lê Văn Sỹ, Phạm Văn Bạch…, chỉ cần gọi hoặc nhắn Zalo, shop sẽ tư vấn mẫu theo ngân sách, gửi hình hoa thực tế để bạn duyệt rồi mới giao.",
       "Hoa giao đến Tân Bình được gói cẩn thận, kèm thiệp và banner chúc mừng miễn phí. Cửa hàng nhận đặt hoa từ 6h đến 22h mỗi ngày, bạn đặt sớm và báo giờ nhận để shop sắp xếp giao đúng hẹn.",
     ],
     streets: ["Cộng Hòa", "Hoàng Văn Thụ", "Trường Chinh", "Lê Văn Sỹ", "Phạm Văn Bạch", "Nguyễn Hồng Đào", "Hoàng Hoa Thám"],
     productSource: "sale",
     productTitle: "🔥 Hoa Đang Giảm Giá – Giao Tới Tân Bình",
-    productSubtitle: "Mẫu hoa ưu đãi, giao freeship về Tân Bình",
+    productSubtitle: "Mẫu hoa ưu đãi, freeship",
     faqs: [
       {
         q: "Giao hoa đến Tân Bình có mất phí ship không?",
-        a: "Không mất phí. Shop freeship giao hoa về khu vực Tân Bình, bạn chỉ thanh toán tiền hoa.",
+        a: "Shop freeship trong bán kính 10km tính từ tiệm, bạn chỉ thanh toán tiền hoa.",
       },
       {
         q: "Mình ở Tân Bình, muốn tặng hoa cho người ở Tân Phú thì tính phí thế nào?",
-        a: "Shop freeship cả hai khu vực: người nhận ở Tân Phú hay Tân Bình đều được miễn phí giao hoa, bạn chỉ trả tiền hoa.",
+        a: "Shop freeship trong bán kính 10km tính từ tiệm, bạn chỉ trả tiền hoa.",
       },
       {
         q: "Giao hoa đến văn phòng hoặc công ty ở Tân Bình giờ hành chính được không?",
@@ -134,11 +134,11 @@ export const AREAS: Area[] = [
     streets: ["Kinh Dương Vương", "Tên Lửa", "Mã Lò", "An Dương Vương", "Lê Văn Quới", "Hương Lộ 2", "Trần Văn Giàu"],
     productSource: "birthdayCheap",
     productTitle: "🎂 Bó Hoa Giá Tốt – Giao Tới Bình Tân",
-    productSubtitle: "Bó hoa sinh nhật giá tốt, giao freeship về Bình Tân",
+    productSubtitle: "Bó hoa sinh nhật giá tốt, freeship",
     faqs: [
       {
         q: "Giao hoa đến Bình Tân có mất phí ship không?",
-        a: "Không mất phí. Shop freeship giao hoa về khu vực Bình Tân, bạn chỉ thanh toán tiền hoa.",
+        a: "Shop freeship trong bán kính 10km tính từ tiệm, bạn chỉ thanh toán tiền hoa.",
       },
       {
         q: "Bình Tân rộng, đặt hoa gấp có kịp không?",
@@ -150,7 +150,7 @@ export const AREAS: Area[] = [
       },
       {
         q: "Bó hoa nhỏ giá thấp có giao tới Bình Tân được không?",
-        a: "Được. Bạn xem danh mục Hoa Sinh Nhật Giá Rẻ để chọn bó hoa hợp ngân sách; giao về Bình Tân cũng được freeship.",
+        a: "Được. Bạn xem danh mục Hoa Sinh Nhật Giá Rẻ để chọn bó hoa hợp ngân sách; mẫu giá tốt cũng được freeship.",
       },
       {
         q: "Giao hoa đến Bình Tân có được tặng thiệp và banner không?",

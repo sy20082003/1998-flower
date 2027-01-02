@@ -133,7 +133,7 @@ export default function AreaPage({ params }: Props) {
               </tbody>
             </table>
           </div>
-          <p className="areaNote">Shop freeship giao hoa toàn TP.HCM (kể cả ba khu vực trên), bạn chỉ trả tiền hoa.</p>
+          <p className="areaNote">Shop freeship trong bán kính 10km tính từ tiệm. Nếu địa chỉ xa hơn, bạn gọi {SITE.phoneDisplay} để shop báo trước khi chốt đơn.</p>
 
           <h3 className="areaH3">Các tuyến đường giao hoa chính tại {area.name}</h3>
           <ul className="areaChips">

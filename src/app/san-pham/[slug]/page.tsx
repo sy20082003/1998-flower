@@ -69,7 +69,7 @@ export default function ProductPage({ params }: Props) {
       availability: "https://schema.org/InStock",
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@type": "Florist", name: SITE.fullName },
-      // Miễn phí giao hoa trong TP.HCM, giao trong ngày
+      // Freeship trong bán kính 10km từ tiệm, giao trong ngày
       shippingDetails: {
         "@type": "OfferShippingDetails",
         shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "VND" },
